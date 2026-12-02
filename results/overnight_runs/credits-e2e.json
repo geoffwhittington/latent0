@@ -1,0 +1,757 @@
+{
+  "requester_wall_s": 85.22,
+  "payer_runs": 24,
+  "requester_answer": "Quantum computing is a rapidly evolving field that leverages the principles of quantum mechanics to solve complex problems by exploiting the unique properties of quantum bits (qubits) and",
+  "requester_log": "Checking balance...\nPreparing the private client for HuggingFaceTB/SmolLM2-135M-Instruct (verifying the signed model kernel)...\nthin client bundle: none published for HuggingFaceTB/SmolLM2-135M-Instruct (97f0ff6e8b3f), falling back to Hugging Face cache\nverifier cold prep: 2.0s (stream+verify+assemble 0.8s, r^T W (0 set(s)) 0.0s, norms/scales 1.2s), resident true\nlocal i16 LM head: verified & ready 49152x576 (saves 1 WAN round/pass + ~3.5 MB/tok wire)\nlocal LM head: 1.52 ms/row\nspeculative draft HuggingFaceTB/SmolLM2-135M-Instruct: INT8 per-row quantized engine enabled (4x less RAM, fast CPU drafting)\nspeculative decoding: self_draft draft HuggingFaceTB/SmolLM2-135M-Instruct (k adapts to the measured round cost, measured step = 16.95 ms/tok)\nAvailable: 0 credits\nEstimated cost: up to 9 credits\nInsufficient credits.\n✓ Connected to network as requester-laptop-02ef747c3e\nno hardware GPU detected, using CPU kernel (no hardware GPU adapter (Vulkan/Metal/DX12) is visible; refusing software CPU rasterizer in auto mode)\nnote: the process-wide share-arithmetic pool has 5 threads (first contributor's limit); this contributor asked for 4\n✓ Contribution active (1 session slot)\nStarting contribution...\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (1/9)\n✓ Compute task completed (verified by the requester's client)\n✓ Compute task completed: +3 credits (4/9)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (5/9)\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (7/9)\n… waiting for verified work: 7/9 credits after 30s\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (8/9)\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (10/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (12/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (13/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n✓ Compute task completed: +2 credits (15/9)\nBalance sufficient. Running prompt...\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (16/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (18/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +3 credits (21/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (23/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (24/9)\nBalance sufficient. Running prompt...\n… waiting for verified work: 24/9 credits after 60s\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (26/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (28/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +1 credits (29/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\n✓ Compute task completed: +2 credits (31/9)\nBalance sufficient. Running prompt...\nRunning privately on 3 verified workers...\n\n[party 0] w-c2517267782d954c job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n\n✓ Complete: 9 credits claimed; the final charge follows when the workers' attested replies arrive (never above the reservation)\nprompt 37 tokens, generated 32 | wall 4.64s | rounds 1096 | receipts verified 3288 rejected 0 | Freivalds checks on every outsourced map | workers paid: 3\ndecode: prefill 1.88s | 31 tokens after the first in 2.67s (11.60 tok/s, 86 ms/tok) | passes 16 | end-to-end 6.89 tok/s\nspeculative: draft HuggingFaceTB/SmolLM2-135M-Instruct (self_draft) | k 1 (width 2, adaptive) | proposed 16 accepted 16 (100%) | 1.88 tokens/pass\n",
+  "balances": {
+    "requester": "22",
+    "contrib1": "51",
+    "contrib2": "10",
+    "contrib3": "48",
+    "payer": "224"
+  },
+  "ledger": [
+    {
+      "user": "payer",
+      "kind": "grant",
+      "amount": 400,
+      "note": "e2e purchase stand-in",
+      "at": "2026-11-25T09:52:59.401362+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:08.885003+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "791 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:08.885003+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "791 verified replies (hosted)",
+      "at": "2026-11-25T09:53:08.885003+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "791 verified replies (hosted)",
+      "at": "2026-11-25T09:53:08.885003+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (hosted; cost 4)",
+      "at": "2026-11-25T09:53:10.874292+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "303 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:10.874292+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "303 verified replies (hosted)",
+      "at": "2026-11-25T09:53:10.874292+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 1,
+      "note": "303 verified replies (hosted)",
+      "at": "2026-11-25T09:53:10.874292+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:15.205413+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "791 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:15.205413+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "791 verified replies (hosted)",
+      "at": "2026-11-25T09:53:15.205413+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "791 verified replies (hosted)",
+      "at": "2026-11-25T09:53:15.205413+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -6,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 17 completion tokens (hosted; cost 6)",
+      "at": "2026-11-25T09:53:18.864323+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "547 verified replies (hosted)",
+      "at": "2026-11-25T09:53:18.864323+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "547 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:18.864323+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "547 verified replies (hosted)",
+      "at": "2026-11-25T09:53:18.864323+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:22.756841+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1157 verified replies (hosted)",
+      "at": "2026-11-25T09:53:22.756841+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1157 verified replies (hosted)",
+      "at": "2026-11-25T09:53:22.756841+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1157 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:22.756841+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:26.822822+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "732 verified replies (hosted)",
+      "at": "2026-11-25T09:53:26.822822+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "732 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:26.822822+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "732 verified replies (hosted)",
+      "at": "2026-11-25T09:53:26.822822+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (hosted; cost 4)",
+      "at": "2026-11-25T09:53:28.395906+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "305 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:28.395906+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "305 verified replies (hosted)",
+      "at": "2026-11-25T09:53:28.395906+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "305 verified replies (hosted)",
+      "at": "2026-11-25T09:53:28.395906+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:32.509667+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:32.509667+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1037 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:32.509667+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:32.509667+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -6,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 17 completion tokens (hosted; cost 6)",
+      "at": "2026-11-25T09:53:34.868775+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "671 verified replies (hosted)",
+      "at": "2026-11-25T09:53:34.868775+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "671 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:34.868775+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "671 verified replies (hosted)",
+      "at": "2026-11-25T09:53:34.868775+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:38.468027+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1098 verified replies (hosted)",
+      "at": "2026-11-25T09:53:38.468027+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1098 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:38.468027+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1098 verified replies (hosted)",
+      "at": "2026-11-25T09:53:38.468027+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:41.675144+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:41.675144+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1037 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:41.675144+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:41.675144+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (hosted; cost 4)",
+      "at": "2026-11-25T09:53:43.123182+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "248 verified replies (hosted)",
+      "at": "2026-11-25T09:53:43.123182+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "248 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:43.123182+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "248 verified replies (hosted)",
+      "at": "2026-11-25T09:53:43.123182+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:46.634269+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:46.634269+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1037 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:46.634269+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:46.634269+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -6,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 17 completion tokens (hosted; cost 6)",
+      "at": "2026-11-25T09:53:49.289504+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "496 verified replies (hosted)",
+      "at": "2026-11-25T09:53:49.289504+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "496 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:49.289504+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "496 verified replies (hosted)",
+      "at": "2026-11-25T09:53:49.289504+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:53.758405+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1098 verified replies (hosted)",
+      "at": "2026-11-25T09:53:53.758405+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1098 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:53.758405+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1098 verified replies (hosted)",
+      "at": "2026-11-25T09:53:53.758405+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:53:57.109314+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1037 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:57.109314+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:57.109314+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "1037 verified replies (hosted)",
+      "at": "2026-11-25T09:53:57.109314+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (hosted; cost 4)",
+      "at": "2026-11-25T09:53:58.49803+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "248 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:53:58.49803+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "248 verified replies (hosted)",
+      "at": "2026-11-25T09:53:58.49803+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "248 verified replies (hosted)",
+      "at": "2026-11-25T09:53:58.49803+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:54:02.139232+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "744 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:02.139232+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "744 verified replies (hosted)",
+      "at": "2026-11-25T09:54:02.139232+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "744 verified replies (hosted)",
+      "at": "2026-11-25T09:54:02.139232+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -6,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 17 completion tokens (hosted; cost 6)",
+      "at": "2026-11-25T09:54:04.680581+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "496 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:04.680581+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "496 verified replies (hosted)",
+      "at": "2026-11-25T09:54:04.680581+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "496 verified replies (hosted)",
+      "at": "2026-11-25T09:54:04.680581+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:54:08.627847+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "806 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:08.627847+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "806 verified replies (hosted)",
+      "at": "2026-11-25T09:54:08.627847+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "806 verified replies (hosted)",
+      "at": "2026-11-25T09:54:08.627847+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:54:12.2355+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "744 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:12.2355+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "744 verified replies (hosted)",
+      "at": "2026-11-25T09:54:12.2355+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "744 verified replies (hosted)",
+      "at": "2026-11-25T09:54:12.2355+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (hosted; cost 4)",
+      "at": "2026-11-25T09:54:13.582227+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "244 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:13.582227+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "244 verified replies (hosted)",
+      "at": "2026-11-25T09:54:13.582227+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "244 verified replies (hosted)",
+      "at": "2026-11-25T09:54:13.582227+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (hosted; cost 9)",
+      "at": "2026-11-25T09:54:16.938596+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 3,
+      "note": "732 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:16.938596+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 2,
+      "note": "732 verified replies (hosted)",
+      "at": "2026-11-25T09:54:16.938596+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "732 verified replies (hosted)",
+      "at": "2026-11-25T09:54:16.938596+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -6,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 17 completion tokens (hosted; cost 6)",
+      "at": "2026-11-25T09:54:24.879611+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "496 verified replies, anchor (hosted)",
+      "at": "2026-11-25T09:54:24.879611+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 1,
+      "note": "496 verified replies (hosted)",
+      "at": "2026-11-25T09:54:24.879611+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 1,
+      "note": "496 verified replies (hosted)",
+      "at": "2026-11-25T09:54:24.879611+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-25T09:54:34.759957+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 4,
+      "note": "1096 verified replies, anchor",
+      "at": "2026-11-25T09:54:34.759957+00:00"
+    },
+    {
+      "user": "contrib3",
+      "kind": "earn",
+      "amount": 3,
+      "note": "1096 verified replies",
+      "at": "2026-11-25T09:54:34.759957+00:00"
+    }
+  ],
+  "sessions": [
+    {
+      "user": "requester",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 37,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 2,
+        "paid": [
+          {
+            "credits": 4,
+            "worker_id": "contrib1-0977f0656a",
+            "verified_replies": 1096
+          },
+          {
+            "credits": 3,
+            "worker_id": "contrib3-bcc55dfab3",
+            "verified_replies": 1096
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "contrib3-bcc55dfab3",
+          "replies": 1104
+        },
+        {
+          "worker": "contrib1-0977f0656a",
+          "replies": 1104
+        },
+        {
+          "worker": "requester-laptop-02ef747c3e",
+          "replies": 1096
+        }
+      ]
+    }
+  ]
+}

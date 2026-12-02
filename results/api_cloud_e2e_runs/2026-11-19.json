@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-19",
+  "implementation_commit": "8c96b3f",
+  "execution": {
+    "api_service": "services/api/target/release/latent0-api",
+    "api_url": "http://127.0.0.1:18789",
+    "coordinator": "latent0-coordinator on 127.0.0.1:18788",
+    "storage": "Docker Compose PostgreSQL 17 + Redis 7",
+    "workers": [
+      "worker-85978cf2db59",
+      "worker-2f11fd73bb51",
+      "worker-492c6866606e",
+      "worker-88417c5bd360"
+    ],
+    "worker_processes": "four real CLI-managed contributor processes"
+  },
+  "command": "XDG_CONFIG_HOME=/tmp/l0full/xdg LATENT0_API_URL=http://127.0.0.1:18789 scripts/e2e-cloud-api.sh",
+  "models_http_status": 200,
+  "chat_http_status": 200,
+  "request_seconds": 24.186659,
+  "completion": {
+    "object": "chat.completion",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "generated": "A",
+    "verified": true,
+    "shares": 4,
+    "threshold": 2,
+    "freivalds": true,
+    "verified_shards": true,
+    "usage": {
+      "prompt_tokens": 8,
+      "completion_tokens": 1,
+      "total_tokens": 9
+    }
+  },
+  "task": {
+    "id": "7d26ccdf-1d18-4b19-886c-a239f709b6b2",
+    "status": "completed",
+    "attempts": 1,
+    "postgres_elapsed_seconds": 23.94,
+    "completion_result_persisted": true
+  },
+  "worker_reservations_after_completion": 0,
+  "latest_redis_task_event_fields": [
+    "event_id",
+    "kind",
+    "task_id",
+    "type",
+    "user_id"
+  ],
+  "notes": "Same-host integration evidence. Redis event contained task metadata only, no prompt. Does not demonstrate cross-host latency or malicious-worker rejection in this request."
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "cases": [
+    {"name": "decode-64-a", "requests": 1, "max_tokens": 64, "prompt": "Explain how rain forms."},
+    {"name": "decode-64-b", "requests": 1, "max_tokens": 64, "prompt": "Write a short story about a lighthouse keeper."},
+    {"name": "decode-64-c", "requests": 1, "max_tokens": 64, "prompt": "List some tips for learning a new language."}
+  ]
+}

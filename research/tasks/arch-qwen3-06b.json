@@ -1,0 +1,80 @@
+{
+  "name": "arch-qwen3-06b",
+  "goal": "Architecture step toward GLM 5.3: Qwen3 (explicit head_dim 128 != hidden/heads, per-head q/k RMSNorm before RoPE) on the verified tier, identical to plaintext.",
+  "models": [
+    "Qwen/Qwen3-0.6B"
+  ],
+  "env": {
+    "LATENT0_ALLOWED_STATUSES": "stable,beta,alpha"
+  },
+  "stack": {
+    "workers": 3,
+    "mem_mib": 4096,
+    "threads": 1,
+    "cache_mib": 8192
+  },
+  "defaults": {
+    "repeat": 1,
+    "compare_plaintext": true,
+    "max_tokens": 24
+  },
+  "cases": [
+    {
+      "id": "capital",
+      "kind": "chat",
+      "prompt": "What is the capital of France? /no_think",
+      "max_tokens": 24,
+      "repeat": 2,
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0,
+        "contains": "paris",
+        "deterministic": true
+      }
+    },
+    {
+      "id": "object",
+      "kind": "chat",
+      "prompt": "Describe the city of Helsinki. /no_think",
+      "max_tokens": 64,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "city",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "capital": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "city",
+              "capital"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0
+      }
+    },
+    {
+      "id": "decision",
+      "kind": "decision",
+      "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?",
+      "options": [
+        "north",
+        "east"
+      ],
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0
+      }
+    }
+  ]
+}

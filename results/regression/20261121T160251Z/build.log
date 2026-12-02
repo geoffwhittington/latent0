@@ -1,0 +1,34 @@
+warning: output filename collision at /home/jdt/latent0/target/release/examples/hash_bench
+  |
+  = note: the example target `hash_bench` in package `latent0-registry v0.1.0 (/home/jdt/latent0/crates/latent0-registry)` has the same output filename as the example target `hash_bench` in package `latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)`
+  = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
+  = help: consider changing their names to be unique or compiling them separately
+warning: output filename collision at /home/jdt/latent0/target/release/examples/hash_bench.dwp
+  |
+  = note: the example target `hash_bench` in package `latent0-registry v0.1.0 (/home/jdt/latent0/crates/latent0-registry)` has the same output filename as the example target `hash_bench` in package `latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)`
+  = note: this may become a hard error in the future; see <https://github.com/rust-lang/cargo/issues/6313>
+  = help: consider changing their names to be unique or compiling them separately
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+   Compiling latent0-sdk v0.2.0 (/home/jdt/latent0/crates/latent0-sdk)
+   Compiling latent0-cli v0.2.0 (/home/jdt/latent0/apps/cli)
+warning: unused import: `std::path::PathBuf`
+ --> crates/latent0-engine/tests/remote_workers.rs:8:5
+  |
+8 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `latent0-engine` (test "remote_workers") generated 1 warning (run `cargo fix --test "remote_workers" -p latent0-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 14.07s
+warning: unused import: `patch`
+ --> src/main.rs:6:34
+  |
+6 | use axum::routing::{delete, get, patch, post};
+  |                                  ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `latent0-api` (bin "latent0-api") generated 1 warning (run `cargo fix --bin "latent0-api" -p latent0-api` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 0.13s
+    Finished `release` profile [optimized] target(s) in 0.17s

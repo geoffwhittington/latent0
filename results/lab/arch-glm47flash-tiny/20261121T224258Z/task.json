@@ -1,0 +1,61 @@
+{
+  "name": "arch-glm47flash-tiny",
+  "goal": "glm4_moe_lite (GLM-4.7-Flash: MLA with q/kv low rank, interleaved RoPE, sigmoid noaux_tc MoE with shared expert, dense first layer, MTP layer ignored) on the verified tier; the GLM-5 architecture without the DSA indexer. Tiny random-weight model; expect identical to plaintext.",
+  "models": [
+    "tiny-random/glm-4.7-flash"
+  ],
+  "env": {
+    "LATENT0_API_MODELS": "tiny-random/glm-4.7-flash"
+  },
+  "stack": {
+    "workers": 3,
+    "mem_mib": 2048,
+    "cache_mib": 8192,
+    "threads": 1
+  },
+  "defaults": {
+    "repeat": 1,
+    "compare_plaintext": true,
+    "max_tokens": 12
+  },
+  "cases": [
+    {
+      "id": "text",
+      "kind": "chat",
+      "prompt": "Hello there.",
+      "repeat": 2,
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0,
+        "deterministic": true
+      }
+    },
+    {
+      "id": "object",
+      "kind": "chat",
+      "prompt": "Describe a city.",
+      "max_tokens": 32,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "c",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0
+      }
+    }
+  ]
+}

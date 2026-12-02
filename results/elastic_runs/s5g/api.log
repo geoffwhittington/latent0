@@ -1,0 +1,18 @@
+Latent0 API listening on 127.0.0.1:18789
+verifier kernel metadata: 5.1s (read+verify 0.2s, norms/scales 0.3s, assemble 4.6s), resident true
+local LM head: 10.56 ms/row
+latent0 verified client ready for HuggingFaceTB/SmolLM2-135M-Instruct in 6.5s on /tmp/latent0-api-client-333971-dd16977568df4808a805a3fe08921a74/client.sock
+task 0cc843c0-ced1-43d4-a626-9a0998ed2187 quorum at 1795151032306 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task a133b69d-2b25-478c-969a-7bf3b5443bdf quorum at 1795151032324 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task 8b6426f6-a35e-4164-be69-9bebb38084eb quorum at 1795151062638 ms: 3 shares + 0 spare | worker-bdfa415297bc(worker:worker-bdfa415297bc) worker-6e8144de1f52(worker:worker-6e8144de1f52) worker-62ed28ae85a7(worker:worker-62ed28ae85a7)
+task 63fd2b37-804c-466b-a9d3-9a8d197c9cd0 quorum at 1795151062777 ms: 3 shares + 0 spare | worker-bdfa415297bc(worker:worker-bdfa415297bc) worker-6e8144de1f52(worker:worker-6e8144de1f52) worker-62ed28ae85a7(worker:worker-62ed28ae85a7)
+task a133b69d-2b25-478c-969a-7bf3b5443bdf slot 1: no fresh spare available
+task e05190ee-86e7-4383-9c83-07e0080ddd4f quorum at 1795151102098 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+cloud task a133b69d-2b25-478c-969a-7bf3b5443bdf failed: verified inference failed: no replacement worker available (refused or unreachable: [])
+task 0cc843c0-ced1-43d4-a626-9a0998ed2187 slot 1: no fresh spare available
+cloud task 0cc843c0-ced1-43d4-a626-9a0998ed2187 failed: verified inference failed: no replacement worker available (refused or unreachable: [])
+task 4d7c3c11-5867-4611-b4e4-8e26b0ebbd31 quorum at 1795151132533 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task 8b6426f6-a35e-4164-be69-9bebb38084eb verified: setup 0.76s (worker load 0.15s, freivalds 0.003s) | prefill 40 tokens (0 cached) 13.91s | decode 16 tokens 62.17s | client wall 77.03s | receipts 3153 rejected 0 | rounds 1051 | up 41.74 MB down 187.01 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":15,"proposed":0,"stop_in_pass":false,"width":1}
+task 63fd2b37-804c-466b-a9d3-9a8d197c9cd0 verified: setup 1.18s (worker load 0.13s, freivalds 0.001s) | prefill 40 tokens (0 cached) 14.56s | decode 16 tokens 61.97s | client wall 77.83s | receipts 3153 rejected 0 | rounds 1051 | up 41.74 MB down 187.01 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":15,"proposed":0,"stop_in_pass":false,"width":1}
+task e05190ee-86e7-4383-9c83-07e0080ddd4f verified: setup 0.68s (worker load 0.09s, freivalds 0.003s) | prefill 40 tokens (0 cached) 13.06s | decode 16 tokens 63.20s | client wall 77.14s | receipts 3154 rejected 0 | rounds 1051 | up 41.74 MB down 187.10 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":15,"proposed":0,"stop_in_pass":false,"width":1}
+task 4d7c3c11-5867-4611-b4e4-8e26b0ebbd31 verified: setup 1.17s (worker load 0.36s, freivalds 0.003s) | prefill 40 tokens (0 cached) 13.31s | decode 16 tokens 63.18s | client wall 78.10s | receipts 3154 rejected 0 | rounds 1051 | up 41.74 MB down 187.10 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":15,"proposed":0,"stop_in_pass":false,"width":1}

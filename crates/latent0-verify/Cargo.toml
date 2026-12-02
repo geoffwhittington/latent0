@@ -1,0 +1,16 @@
+[package]
+name = "latent0-verify"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 worker identities, receipts, exposure ledger, and checkpoints"
+
+[dependencies]
+anyhow = "1"
+ed25519-dalek = "2.2"
+latent0-registry = { path = "../latent0-registry" }
+rand = "0.10.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+blake3 = { version = "1", features = ["rayon"] }
+sha2 = "0.11"

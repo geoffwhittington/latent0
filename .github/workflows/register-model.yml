@@ -1,0 +1,98 @@
+name: Register Model to Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      hf_model:
+        description: "Hugging Face model ID (e.g. Qwen/Qwen2.5-7B-Instruct)"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: register-model-${{ inputs.hf_model }}
+  cancel-in-progress: false
+
+jobs:
+  register-model:
+    name: Register HF Model to GCS Registry & Emit Catalog JSON
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          HAS_WIF: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+          HAS_SA: ${{ secrets.GCP_DEPLOY_SA_EMAIL != '' }}
+          HAS_SIGNING_KEY: ${{ secrets.COORDINATOR_SIGNING_KEY_HEX != '' }}
+        run: |
+          missing=()
+          [[ "$HAS_WIF" == "true" ]] || missing+=(GCP_WORKLOAD_IDENTITY_PROVIDER)
+          [[ "$HAS_SA" == "true" ]] || missing+=(GCP_DEPLOY_SA_EMAIL)
+          [[ "$HAS_SIGNING_KEY" == "true" ]] || missing+=(COORDINATOR_SIGNING_KEY_HEX)
+          if (( ${#missing[@]} > 0 )); then
+            echo "ERROR: Missing required GitHub secret(s) in 'production' environment: ${missing[*]}" >&2
+            exit 1
+          fi
+
+      - name: Resolve latest main release artifact
+        id: cli
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_ID="$(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')"
+          if [[ -z "$RUN_ID" ]]; then
+            echo "ERROR: No successful Build Release Bundle (main) run found." >&2
+            exit 1
+          fi
+          echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: latent0-release-latest
+          run-id: ${{ steps.cli.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release-artifact
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOY_SA_EMAIL }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+
+      - name: Register model via scripts/register-model-cloud.py
+        env:
+          HF_MODEL: ${{ inputs.hf_model }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          COORDINATOR_SIGNING_KEY_HEX: ${{ secrets.COORDINATOR_SIGNING_KEY_HEX }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          LATENT0_REGISTRY_BUCKET: ${{ vars.LATENT0_REGISTRY_BUCKET || 'gs://registry.latent0.com' }}
+          LATENT0_CDN_HOST: ${{ vars.LATENT0_CDN_HOST || 'registry.latent0.com' }}
+          GCP_REGISTRAR_VM_SA: ${{ vars.GCP_REGISTRAR_VM_SA || vars.GCP_STABLE_VM_SA || '' }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 scripts/register-model-cloud.py \
+            --hf-model "$HF_MODEL" \
+            --tarball "release-artifact/latent0-*.tar.gz" \
+            --summary-out "$GITHUB_STEP_SUMMARY"
+
+      - name: Safety cleanup of ephemeral registrar VM (always runs)
+        if: always()
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          VM_NAME: l0reg-${{ github.run_id }}
+        run: |
+          gcloud compute instances delete "$VM_NAME" \
+            --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" --quiet 2>/dev/null || true

@@ -1,0 +1,94 @@
+{
+  "os": "linux",
+  "kernel": "7.0.0-29-generic",
+  "cpu": {
+    "arch": "x86_64",
+    "model": "Intel(R) Core(TM) i7-7820HQ CPU @ 2.90GHz",
+    "logical_cpus": 8,
+    "physical_cores": 4,
+    "numa_nodes": 1,
+    "simd": [
+      "avx2",
+      "fma"
+    ],
+    "governor": "powersave"
+  },
+  "memory": {
+    "total_bytes": 32811622400,
+    "available_bytes": 22132756480,
+    "swap_total_bytes": 8589930496
+  },
+  "disks": [
+    {
+      "path": ".",
+      "total_bytes": 470306373632,
+      "available_bytes": 263847550976
+    },
+    {
+      "path": "/tmp",
+      "total_bytes": 16405811200,
+      "available_bytes": 9772822528
+    }
+  ],
+  "gpus": [
+    {
+      "vendor": "nvidia",
+      "name": "nvidia 0x1436 @ 0000:01:00.0",
+      "driver": "nouveau",
+      "vram_bytes": null,
+      "backends": [],
+      "accessible": false
+    },
+    {
+      "vendor": "intel",
+      "name": "intel 0x591b @ 0000:00:02.0",
+      "driver": "i915",
+      "vram_bytes": null,
+      "backends": [],
+      "accessible": false
+    }
+  ],
+  "accel": {
+    "cuda": false,
+    "rocm": false,
+    "metal": false,
+    "vulkan_icds": [
+      "asahi_icd.json",
+      "gfxstream_vk_icd.json",
+      "intel_hasvk_icd.json",
+      "intel_icd.json",
+      "lvp_icd.json",
+      "nouveau_icd.json",
+      "radeon_icd.json",
+      "virtio_icd.json"
+    ],
+    "blas": []
+  },
+  "net": [
+    {
+      "name": "enp0s31f6",
+      "up": false,
+      "speed_mbps": null
+    },
+    {
+      "name": "lo",
+      "up": true,
+      "speed_mbps": null
+    },
+    {
+      "name": "tailscale0",
+      "up": true,
+      "speed_mbps": null
+    },
+    {
+      "name": "wlp4s0",
+      "up": true,
+      "speed_mbps": null
+    },
+    {
+      "name": "wwp0s20f0u3i12",
+      "up": true,
+      "speed_mbps": null
+    }
+  ]
+}

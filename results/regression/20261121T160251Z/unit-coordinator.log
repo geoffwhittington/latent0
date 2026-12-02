@@ -1,0 +1,30 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running unittests src/main.rs (target/release/build/latent0-coordinator/9bde968f999addcb/out/latent0_coordinator-9bde968f999addcb)
+
+running 23 tests
+test cluster::tests::peer_urls_are_validated_and_normalized ... ok
+test cluster::tests::leases_are_fenced_by_epoch_and_revoked_on_view_change ... ok
+test cluster::tests::draining_instance_hands_every_worker_to_live_peers ... ok
+test cluster::tests::hrw_ownership_is_balanced_over_10k_ids ... ok
+test cluster_tests::single_instance_mode_has_no_cluster_surface ... ok
+test cluster::tests::hrw_ownership_is_deterministic_and_moves_minimally ... ok
+test tests::authenticated_worker_registration_and_heartbeat_obey_limits ... ok
+test tests::coordinator_registry_survives_restart_and_resets_transient_state ... ok
+test tests::authenticated_websocket_pair_relays_opaque_frames_both_ways ... ok
+test tests::health_is_public_and_registry_requires_bearer_auth ... ok
+test tests::one_worker_serves_concurrent_sessions_through_several_relays ... ok
+test tests::paired_relay_frees_the_slot_without_disturbing_the_live_session ... ok
+test tests::stale_relay_cleanup_preserves_a_newer_session_for_same_worker ... ok
+test ticket_gate_tests::scoped_tickets_open_the_relay_for_one_worker_and_role_only ... ok
+test cluster_tests::redirect_loops_are_cut_by_the_server_hop_limit ... ok
+test ticket_gate_tests::worker_tickets_register_and_heartbeat_only_their_own_worker ... ok
+test ticket_gate_tests::without_a_ticket_key_tickets_are_refused ... ok
+test cluster_tests::wrong_instance_redirects_worker_and_client_and_frames_relay_end_to_end ... ok
+test tests::coordinator_relay_preserves_end_to_end_noise_and_worker_identity_pin ... ok
+test cluster_tests::owner_removed_by_new_view_epoch_hands_workers_over ... ok
+test cluster::tests::minority_partition_stops_serving ... ok
+test cluster_tests::drained_owner_hands_workers_over_and_new_sessions_succeed ... ok
+test cluster_tests::drain_timeout_force_closes_in_flight_sessions ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.09s
+

@@ -1,0 +1,48 @@
+Registered worker-e98e8e590931 with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795285532593,
+  "registered_at_unix_ms": 1795285532593,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:4",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:2147483648",
+      "mem:536870912",
+      "threads:4",
+      "verified-id:w-4cc39fbf9ae381c7"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-e98e8e590931/session",
+    "max_cache_bytes": 2147483648,
+    "max_memory_bytes": 2147483648,
+    "max_threads": 4,
+    "platform": "linux-x86_64",
+    "public_key": "e98e8e590931e40bbcb2020e3d054b97001f59585a0d2362d9325782bdc0f76c",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-e98e8e590931"
+  },
+  "relay_connected": false
+}
+Linked worker worker-e98e8e590931 to account 4db6d4d4-5093-477f-a330-b284052c4bdb: "online"
+Worker worker-e98e8e590931 starting; Ctrl-C stops it
+connected to account API worker event stream
+[party 0] preloaded the last signed piece in 0.0s
+worker active at ws://127.0.0.1:18788/v1/workers/worker-e98e8e590931/session (in-process party host)
+[party 0] preloaded the last signed piece in 0.0s
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 17]): 17 shards (233.0 MB), cache hits 51 misses 0, downloaded 0.0 MB, resident 233.0 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([17, 31]): 18 shards (242.5 MB), cache hits 52 misses 0, downloaded 0.0 MB, resident 242.5 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([17, 31]): 18 shards (242.5 MB), cache hits 52 misses 0, downloaded 0.0 MB, resident 242.5 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 17]): 17 shards (233.0 MB), cache hits 51 misses 0, downloaded 0.0 MB, resident 233.0 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 17]): 17 shards (233.0 MB), cache hits 69 misses 0, downloaded 0.0 MB, resident 233.0 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([17, 31]): 18 shards (242.5 MB), cache hits 69 misses 0, downloaded 0.0 MB, resident 242.5 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([17, 31]): 18 shards (242.5 MB), cache hits 69 misses 0, downloaded 0.0 MB, resident 242.5 MB / budget 0.5 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 17]): 17 shards (233.0 MB), cache hits 69 misses 0, downloaded 0.0 MB, resident 233.0 MB / budget 0.5 GB

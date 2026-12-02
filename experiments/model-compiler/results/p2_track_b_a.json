@@ -1,0 +1,1202 @@
+[
+  {
+    "compile_s": 2.405939258,
+    "decode_1t_tps": 93.49858522615766,
+    "decode_4t_tps": 194.8284282412379,
+    "label": "b4_rtn_orig_q8h",
+    "layer_bpw": 4.4985031022663176,
+    "layer_bytes": 59719680,
+    "layer_mib": 56.953125,
+    "prefill_4t_tps": 220.67839431752154,
+    "quality": {
+      "heldout_ppl": 15.598258044336553,
+      "label": "b4_rtn_orig_q8h",
+      "mean_kl_div": 0.197050516030835,
+      "passage_ppls": [
+        [
+          "science_biology",
+          9.71301263824684
+        ],
+        [
+          "code_algorithms",
+          20.532342584238695
+        ],
+        [
+          "math_probability",
+          14.377379895248842
+        ],
+        [
+          "history_geography",
+          20.502426987343064
+        ]
+      ],
+      "ppl_delta_vs_fp32": 2.2045071131005898,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 42",
+          "passed": true
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's how you can implement this:  ```javascript function get_city_and_country(data) {     const result = [];     for (",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here's a Python function that squares a number:  ```python def square(x):     return x * x ```  You can use this function like this:  ```",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has no positive divisors other than 1 and itself.",
+          "passed": true
+        }
+      ],
+      "probes_passed": 4,
+      "probes_total": 5,
+      "top1_agree_pct": 81.08108108108108,
+      "top5_agree_pct": 98.98648648648648,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 5.349068440006337,
+    "total_bytes": 89941248,
+    "total_mib": 85.774658203125,
+    "ttft_4t_ms": 40.783331
+  },
+  {
+    "compile_s": 5.711182088,
+    "decode_1t_tps": 96.27970171709046,
+    "decode_4t_tps": 192.38029310143952,
+    "label": "b4_gptq_orig_q8h",
+    "layer_bpw": 4.4985031022663176,
+    "layer_bytes": 59719680,
+    "layer_mib": 56.953125,
+    "prefill_4t_tps": 220.27856574276208,
+    "quality": {
+      "heldout_ppl": 16.42911571984355,
+      "label": "b4_gptq_orig_q8h",
+      "mean_kl_div": 0.23916705476361763,
+      "passage_ppls": [
+        [
+          "science_biology",
+          10.554475014703991
+        ],
+        [
+          "code_algorithms",
+          20.696113806954408
+        ],
+        [
+          "math_probability",
+          14.162063373520258
+        ],
+        [
+          "history_geography",
+          24.07361640221263
+        ]
+      ],
+      "ppl_delta_vs_fp32": 3.0353647886075876,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 42",
+          "passed": true
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's a Python function that converts a JSON object to a JSON string and returns a valid JSON object:  ```python import json  def convert_json_to",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here's a Python function that squares each element in a list:  ```python def square(x):     return x ** 2 ```  You can use this function like this",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.",
+          "passed": true
+        }
+      ],
+      "probes_passed": 4,
+      "probes_total": 5,
+      "top1_agree_pct": 79.39189189189189,
+      "top5_agree_pct": 98.64864864864865,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 5.349068440006337,
+    "total_bytes": 89941248,
+    "total_mib": 85.774658203125,
+    "ttft_4t_ms": 40.857357
+  },
+  {
+    "compile_s": 5.7125434760000005,
+    "decode_1t_tps": 96.28267669564144,
+    "decode_4t_tps": 194.1447071413711,
+    "label": "b4_gptq_awq_q8h",
+    "layer_bpw": 4.4985031022663176,
+    "layer_bytes": 59719680,
+    "layer_mib": 56.953125,
+    "prefill_4t_tps": 217.58347154718962,
+    "quality": {
+      "heldout_ppl": 16.75918242137866,
+      "label": "b4_gptq_awq_q8h",
+      "mean_kl_div": 0.24187549241078588,
+      "passage_ppls": [
+        [
+          "science_biology",
+          11.736599772294037
+        ],
+        [
+          "code_algorithms",
+          20.3882767150906
+        ],
+        [
+          "math_probability",
+          13.024382841904718
+        ],
+        [
+          "history_geography",
+          26.67672133321793
+        ]
+      ],
+      "ppl_delta_vs_fp32": 3.365431490142697,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To find 17 + 25, we need to add 25 and 25. Since we",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here is the Python code to achieve this:  ```python import json  def get_json_object(json_data):     return json.loads(json",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here is a simple Python function that squares a given number:  ```python def square(x):     return x * x ```  You can use this function like this: ",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that is divisible only by itself and 1. This means that if you take any two distinct prime numbers, you can only",
+          "passed": false
+        }
+      ],
+      "probes_passed": 2,
+      "probes_total": 5,
+      "top1_agree_pct": 74.32432432432432,
+      "top5_agree_pct": 98.3108108108108,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 5.349068440006337,
+    "total_bytes": 89941248,
+    "total_mib": 85.774658203125,
+    "ttft_4t_ms": 41.363436
+  },
+  {
+    "compile_s": 5.830118016,
+    "decode_1t_tps": 92.1014191355066,
+    "decode_4t_tps": 180.61246353260697,
+    "label": "b4_gptq_quarot_q8h",
+    "layer_bpw": 4.4985031022663176,
+    "layer_bytes": 59719680,
+    "layer_mib": 56.953125,
+    "prefill_4t_tps": 200.97835818144154,
+    "quality": {
+      "heldout_ppl": 15.875269612121276,
+      "label": "b4_gptq_quarot_q8h",
+      "mean_kl_div": 0.1461223538220926,
+      "passage_ppls": [
+        [
+          "science_biology",
+          11.583706773110194
+        ],
+        [
+          "code_algorithms",
+          20.698255499024274
+        ],
+        [
+          "math_probability",
+          11.794449493251399
+        ],
+        [
+          "history_geography",
+          23.375263924381656
+        ]
+      ],
+      "ppl_delta_vs_fp32": 2.481518680885312,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 is equal to 32.",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here is a simple Python function that does this:  ```python import json  def get_city_country(city, country):     return {         \"city",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here is a Python function that squares a given number:  ```python def square(x):     return x * x ```  You can use this function like this:  ",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer that is divisible only by itself and 1.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 2,
+      "probes_total": 5,
+      "top1_agree_pct": 86.48648648648648,
+      "top5_agree_pct": 99.66216216216216,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 7.138074704645597,
+    "total_bytes": 120022272,
+    "total_mib": 114.462158203125,
+    "ttft_4t_ms": 44.780941
+  },
+  {
+    "compile_s": 3.013958608,
+    "decode_1t_tps": 126.66616428917199,
+    "decode_4t_tps": 241.4291461449055,
+    "label": "b3_bal_rtn_orig",
+    "layer_bpw": 3.4988357462071358,
+    "layer_bytes": 46448640,
+    "layer_mib": 44.296875,
+    "prefill_4t_tps": 280.4224033820188,
+    "quality": {
+      "heldout_ppl": 43.212827913637405,
+      "label": "b3_bal_rtn_orig",
+      "mean_kl_div": 1.2762782873253418,
+      "passage_ppls": [
+        [
+          "science_biology",
+          29.57357066242725
+        ],
+        [
+          "code_algorithms",
+          59.02737376736667
+        ],
+        [
+          "math_probability",
+          32.12034201168017
+        ],
+        [
+          "history_geography",
+          64.26528453038077
+        ]
+      ],
+      "ppl_delta_vs_fp32": 29.81907698240144,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finnish is the capital city of Finland.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 is a perfect square number.",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "if \"a.country.country\" == \"a.country\"  if \"a.country.country\" == \"a.country\"  if \"a.",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```  # Python  # square()  # square()  # Python  # 1  # 1  # 1  # 1 ",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a natural number that is divisible by 2.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 51.351351351351354,
+      "top5_agree_pct": 82.77027027027027,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 3.717915669305837,
+    "total_bytes": 62514432,
+    "total_mib": 59.618408203125,
+    "ttft_4t_ms": 32.09444
+  },
+  {
+    "compile_s": 6.284922421,
+    "decode_1t_tps": 127.94540995841773,
+    "decode_4t_tps": 242.86550508122588,
+    "label": "b3_bal_gptq_orig",
+    "layer_bpw": 3.4988357462071358,
+    "layer_bytes": 46448640,
+    "layer_mib": 44.296875,
+    "prefill_4t_tps": 281.73611806321065,
+    "quality": {
+      "heldout_ppl": 56.14946191166717,
+      "label": "b3_bal_gptq_orig",
+      "mean_kl_div": 1.5156344802777597,
+      "passage_ppls": [
+        [
+          "science_biology",
+          63.023090439223004
+        ],
+        [
+          "code_algorithms",
+          47.17382337838073
+        ],
+        [
+          "math_probability",
+          37.34797817402556
+        ],
+        [
+          "history_geography",
+          104.65238585358492
+        ]
+      ],
+      "ppl_delta_vs_fp32": 42.7557109804312,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is the capital city of the capital city of the capital city of the capital city of the capital",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To find 17 + 25, we need to find 25. We are given 25",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "```  let city = \"Paris\" let country = \"France\" let country = \"France\" let country = \"France\" let country = \"France",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here is a Python function named square() that returns x * x.  ``` x = 1 x = 1 x = 1 x = 1 x =",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "To define a prime number, you need to solve the following equation:  (x + 1) * (x + 1) = 1  To solve",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 44.932432432432435,
+      "top5_agree_pct": 78.37837837837837,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 3.717915669305837,
+    "total_bytes": 62514432,
+    "total_mib": 59.618408203125,
+    "ttft_4t_ms": 31.944786000000004
+  },
+  {
+    "compile_s": 6.305735621,
+    "decode_1t_tps": 124.92859810082713,
+    "decode_4t_tps": 233.28313817932715,
+    "label": "b3_bal_gptq_awq",
+    "layer_bpw": 3.4988357462071358,
+    "layer_bytes": 46448640,
+    "layer_mib": 44.296875,
+    "prefill_4t_tps": 280.27175523082855,
+    "quality": {
+      "heldout_ppl": 79.17090843974361,
+      "label": "b3_bal_gptq_awq",
+      "mean_kl_div": 1.8266056066926302,
+      "passage_ppls": [
+        [
+          "science_biology",
+          91.28084732685754
+        ],
+        [
+          "code_algorithms",
+          69.61511769795854
+        ],
+        [
+          "math_probability",
+          47.34996390686442
+        ],
+        [
+          "history_geography",
+          154.74736564595696
+        ]
+      ],
+      "ppl_delta_vs_fp32": 65.77715750850766,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": " -   -   -   -   -   -   -   -  ",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To solve for the answer to follow the problem, I need to know what the answer.  What is 1",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's the JSON string that matches the JSON object that was already created.  ```  {     \"city\": {       \"type\": \"string\",       \"default\":",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```  ```python class Square () Squ () ()() ()() ()() ()() ()() ()() ()() ()() ()",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "One prime is 100.  One prime is 100.  Two.  two.  two.  two.  ",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 38.17567567567568,
+      "top5_agree_pct": 73.98648648648648,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 3.717915669305837,
+    "total_bytes": 62514432,
+    "total_mib": 59.618408203125,
+    "ttft_4t_ms": 32.111691
+  },
+  {
+    "compile_s": 5.226565796,
+    "decode_1t_tps": 102.39032712803757,
+    "decode_4t_tps": 198.28139347994343,
+    "label": "b3_bal_gptq_quarot_q8h",
+    "layer_bpw": 3.4988357462071358,
+    "layer_bytes": 46448640,
+    "layer_mib": 44.296875,
+    "prefill_4t_tps": 219.92998162485003,
+    "quality": {
+      "heldout_ppl": 29.981591151681634,
+      "label": "b3_bal_gptq_quarot_q8h",
+      "mean_kl_div": 0.8615199208954077,
+      "passage_ppls": [
+        [
+          "science_biology",
+          27.636076889349354
+        ],
+        [
+          "code_algorithms",
+          36.48797319819817
+        ],
+        [
+          "math_probability",
+          18.620311085919198
+        ],
+        [
+          "history_geography",
+          46.89404848265357
+        ]
+      ],
+      "ppl_delta_vs_fp32": 16.58784022044567,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Kita.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "The answer is 17. To find the remainder of 17 divided by 25, we divide the",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here is the JSON object with the desired result:  ```python import requests import requests import requests.json import requests import requests.json import requests",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python import math  def square(x):     return x * x  square_squared = square(square) ```  This line calculates the square of the input number",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "The prime number is a number that is divisible by 2, which means it has exactly 2 units of digits.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 60.13513513513514,
+      "top5_agree_pct": 89.1891891891892,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 6.348807234951805,
+    "total_bytes": 106751232,
+    "total_mib": 101.805908203125,
+    "ttft_4t_ms": 40.922115000000005
+  },
+  {
+    "compile_s": 5.142920791,
+    "decode_1t_tps": 107.84016647247786,
+    "decode_4t_tps": 206.01161653020944,
+    "label": "b3_bal_gptq_orig_q8h",
+    "layer_bpw": 3.4988357462071358,
+    "layer_bytes": 46448640,
+    "layer_mib": 44.296875,
+    "prefill_4t_tps": 245.4170412685116,
+    "quality": {
+      "heldout_ppl": 50.24987396396993,
+      "label": "b3_bal_gptq_orig_q8h",
+      "mean_kl_div": 1.384219960800901,
+      "passage_ppls": [
+        [
+          "science_biology",
+          58.577504164658016
+        ],
+        [
+          "code_algorithms",
+          43.95186026055629
+        ],
+        [
+          "math_probability",
+          32.7417560812748
+        ],
+        [
+          "history_geography",
+          87.50284772082499
+        ]
+      ],
+      "ppl_delta_vs_fp32": 36.85612303273397,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is the capital city of Finland.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To find the answer to the problem, we need to find the number of days in the process of 17 and",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "``` const json = {   \"city\": {     \"type\": \"type\",     \"name\": \"type\",     \"description\": \"description\",     \"location\":",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "``` ```  ```  ```  ```  ```  ```  ```  ```  ```  ```  ```  ```  ``` ",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "To find a prime number in one clear sentence, we need to find a number that is divisible by 1 or 1.  We start with the number 1,",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 51.013513513513516,
+      "top5_agree_pct": 79.39189189189189,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 4.559800970312547,
+    "total_bytes": 76670208,
+    "total_mib": 73.118408203125,
+    "ttft_4t_ms": 36.67227
+  },
+  {
+    "compile_s": 1.807352812,
+    "decode_1t_tps": 128.09039256237028,
+    "decode_4t_tps": 245.21195058423382,
+    "label": "b2_bal_rtn_orig_q8h",
+    "layer_bpw": 2.4991683901479544,
+    "layer_bytes": 33177600,
+    "layer_mib": 31.640625,
+    "prefill_4t_tps": 283.9350764149739,
+    "quality": {
+      "heldout_ppl": 13719.01115543451,
+      "label": "b2_bal_rtn_orig_q8h",
+      "mean_kl_div": 7.31917148521523,
+      "passage_ppls": [
+        [
+          "science_biology",
+          13358.84522134592
+        ],
+        [
+          "code_algorithms",
+          27863.117691757565
+        ],
+        [
+          "math_probability",
+          7019.8154157736135
+        ],
+        [
+          "history_geography",
+          13298.180462630806
+        ]
+      ],
+      "ppl_delta_vs_fp32": 13705.617404503273,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "_ WHY CHyl_�ilacl_�il-   _  _    ",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "ep 10  _ ��_�_ �ل_�ilacl_�il_�il",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "_|   epicoken_�ilp_            �какi_ epil_�achment",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "epil_�il-�ilpp  �p(112a_ 1a__a_12           ",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "_/_ Kindle_�il_�ilacl_�il-�ilacl_�il-K_�il-  _ WHY_�il_",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 3.3783783783783785,
+      "top5_agree_pct": 10.81081081081081,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 3.770533500618756,
+    "total_bytes": 63399168,
+    "total_mib": 60.462158203125,
+    "ttft_4t_ms": 31.697387
+  },
+  {
+    "compile_s": 5.069983145,
+    "decode_1t_tps": 127.28831050705242,
+    "decode_4t_tps": 245.78451666824566,
+    "label": "b2_bal_gptq_orig_q8h",
+    "layer_bpw": 2.4991683901479544,
+    "layer_bytes": 33177600,
+    "layer_mib": 31.640625,
+    "prefill_4t_tps": 285.84375024713574,
+    "quality": {
+      "heldout_ppl": 7400.367405341455,
+      "label": "b2_bal_gptq_orig_q8h",
+      "mean_kl_div": 6.529349351859884,
+      "passage_ppls": [
+        [
+          "science_biology",
+          9308.669904817109
+        ],
+        [
+          "code_algorithms",
+          18628.47503434053
+        ],
+        [
+          "math_probability",
+          1858.38098666642
+        ],
+        [
+          "history_geography",
+          10192.7599986395
+        ]
+      ],
+      "ppl_delta_vs_fp32": 7386.973654410219,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "dr elig qualify, test, eliged, 30.iste/r `  S_Ev  ",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "  sef_ 20 >   current___()    _ize   as",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": " elif\\_ and warnings_1_e_e_e_e_e_e_e, e, e_e_e,_e_e,_e",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": " gal_n_y_e_d_e-e-e-e-e-e-e-e-s-s _e-1e _ef_e_e",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": " stoned:                                                                                 e-ivate:     l-v'))): \"ogree: \", \"]]eopgee (ed, 'edeq(op.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 6.418918918918919,
+      "top5_agree_pct": 20.27027027027027,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 3.770533500618756,
+    "total_bytes": 63399168,
+    "total_mib": 60.462158203125,
+    "ttft_4t_ms": 31.485733000000003
+  },
+  {
+    "compile_s": 5.148035204,
+    "decode_1t_tps": 126.47218405482678,
+    "decode_4t_tps": 223.8126797596013,
+    "label": "b2_bal_gptq_quarot_q8h",
+    "layer_bpw": 2.4991683901479544,
+    "layer_bytes": 33177600,
+    "layer_mib": 31.640625,
+    "prefill_4t_tps": 255.90842800286504,
+    "quality": {
+      "heldout_ppl": 668.594280730733,
+      "label": "b2_bal_gptq_quarot_q8h",
+      "mean_kl_div": 4.019353875565599,
+      "passage_ppls": [
+        [
+          "science_biology",
+          1653.4258756371055
+        ],
+        [
+          "code_algorithms",
+          946.3935264518706
+        ],
+        [
+          "math_probability",
+          229.7714340400813
+        ],
+        [
+          "history_geography",
+          614.0840442681024
+        ]
+      ],
+      "ppl_delta_vs_fp32": 655.200529799497,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": " Question: What do the city of the capital of which the seat is the seat of the capital of the capital of which",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "The number of the integer {1-2222222222222222",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "You You Commenton 0  [/user_name] /subject_name_00000000000000",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "You You You  You 2    [+] + 3 2 3 3. 4. 2. 3. 4. 3.",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "The number of prime-num-type-n-type-n-type-n-type-type-type-type-type-type-type-type-type",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 17.905405405405407,
+      "top5_agree_pct": 42.9054054054054,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 5.559539765258015,
+    "total_bytes": 93480192,
+    "total_mib": 89.149658203125,
+    "ttft_4t_ms": 35.16883
+  },
+  {
+    "compile_s": 6.134268047,
+    "decode_1t_tps": 98.10500152655156,
+    "decode_4t_tps": 194.817301308919,
+    "label": "b2_bal_gptq_qr_sp1p",
+    "layer_bpw": 2.8789784697414538,
+    "layer_bytes": 38219752,
+    "layer_mib": 36.449195861816406,
+    "prefill_4t_tps": 219.47065628554208,
+    "quality": {
+      "heldout_ppl": 6155.197848194031,
+      "label": "b2_bal_gptq_qr_sp1p",
+      "mean_kl_div": 6.330746342334631,
+      "passage_ppls": [
+        [
+          "science_biology",
+          29123.06514613269
+        ],
+        [
+          "code_algorithms",
+          5247.756871954435
+        ],
+        [
+          "math_probability",
+          1640.449154086112
+        ],
+        [
+          "history_geography",
+          7375.055316934317
+        ]
+      ],
+      "ppl_delta_vs_fp32": 6141.804097262795,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "you or �asis from: (a) �             | (a) � � <? (a)()?)?",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "you and/nobglob( liongo? What happens* or -> n (aapti(a)()?",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "shippee spat-t-peat| (now or > (can) or or �-step-to-time-to-time-voice-to-self-time",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": ", like yourself or by ( :: Quel�  \\� or -> �     ( ( ) � ) � > ( ( ) � > ( ) � ( ) > ( ) � ( )",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "you You | by | yourself   ||| | | | | � -> | | | | | | | | | | | |, || || ||",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 5.0675675675675675,
+      "top5_agree_pct": 17.22972972972973,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 5.859411256177452,
+    "total_bytes": 98522344,
+    "total_mib": 93.9582290649414,
+    "ttft_4t_ms": 41.00776
+  },
+  {
+    "compile_s": 6.143499663,
+    "decode_1t_tps": 89.05419153292796,
+    "decode_4t_tps": 183.87385118505543,
+    "label": "b2_bal_gptq_qr_sp2p",
+    "layer_bpw": 3.2165680787160906,
+    "layer_bytes": 42701408,
+    "layer_mib": 40.723236083984375,
+    "prefill_4t_tps": 203.9188952018654,
+    "quality": {
+      "heldout_ppl": 21572.56817325588,
+      "label": "b2_bal_gptq_qr_sp2p",
+      "mean_kl_div": 7.470825421387586,
+      "passage_ppls": [
+        [
+          "science_biology",
+          66029.60438154491
+        ],
+        [
+          "code_algorithms",
+          16823.812775248334
+        ],
+        [
+          "math_probability",
+          4506.766552937005
+        ],
+        [
+          "history_geography",
+          64410.725247493036
+        ]
+      ],
+      "ppl_delta_vs_fp32": 21559.174422324646,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "you some �ince from some compiler metavar step at step down:step: compiler:2:ghost-trans ",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "pub Vinax 200 | none | no hardetvity $\\24 | pc 1 2 Hex",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "the, step thatothers metavar ofs-ess orges hardlatex-stepspeidisp pathway--step|latex-stepsstepssteps-steps-steps-",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "visoverning_-- > steps Aeop> metavar LegislatureixixStep: | what as -> ? (pres)  50s & => -> -> -> { ->) -> (",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "what_published stage step output?�|presinct()stepssteps?� steps?stepsstepssteps��3stepsstepsstepsstepsstepsstepsstepsstepsstepsstepsstepssteps",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 4.054054054054054,
+      "top5_agree_pct": 10.135135135135135,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 6.125948414618538,
+    "total_bytes": 103004000,
+    "total_mib": 98.23226928710938,
+    "ttft_4t_ms": 44.135194000000006
+  },
+  {
+    "compile_s": 10.245594957,
+    "decode_1t_tps": 98.38641188595446,
+    "decode_4t_tps": 117.84481913805664,
+    "label": "vq2x4_calib_orig_q8h",
+    "layer_bpw": 2.5032179685579163,
+    "layer_bytes": 33231360,
+    "layer_mib": 31.69189453125,
+    "prefill_4t_tps": 140.4978121602636,
+    "quality": {
+      "heldout_ppl": 127.5111191990682,
+      "label": "vq2x4_calib_orig_q8h",
+      "mean_kl_div": 2.431109472934291,
+      "passage_ppls": [
+        [
+          "science_biology",
+          95.09532057346829
+        ],
+        [
+          "code_algorithms",
+          274.9567357638122
+        ],
+        [
+          "math_probability",
+          60.02386194719983
+        ],
+        [
+          "history_geography",
+          171.17767209784853
+        ]
+      ],
+      "ppl_delta_vs_fp32": 114.11736826783223,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 36.148648648648646,
+      "top5_agree_pct": 62.5,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 3.773730764674229,
+    "total_bytes": 63452928,
+    "total_mib": 60.513427734375,
+    "ttft_4t_ms": 64.057937
+  },
+  {
+    "compile_s": 10.392018852,
+    "decode_1t_tps": 94.10558337595431,
+    "decode_4t_tps": 119.05522353648504,
+    "label": "vq2x4_calib_quarot_q8h",
+    "layer_bpw": 2.5032179685579163,
+    "layer_bytes": 33231360,
+    "layer_mib": 31.69189453125,
+    "prefill_4t_tps": 130.5725423179081,
+    "quality": {
+      "heldout_ppl": 97116.80218807684,
+      "label": "vq2x4_calib_quarot_q8h",
+      "mean_kl_div": 9.048763939689925,
+      "passage_ppls": [
+        [
+          "science_biology",
+          164736.32505306628
+        ],
+        [
+          "code_algorithms",
+          69319.34414157511
+        ],
+        [
+          "math_probability",
+          139128.2294674126
+        ],
+        [
+          "history_geography",
+          52744.53034395788
+        ]
+      ],
+      "ppl_delta_vs_fp32": 97103.4084371456,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": " (rest your past generators cache.  generatorsakistan that  millionsering your generations past pastcernescercer as that",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": " onomologist food food your past your number and and pastomcerom serializer that son Mosomomom fuel Mos",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": " (rest that past past past past Milton or or or or or or  $ past numberakistanor Milton or past Milton or past Milton or past Milton or past Milton or Milton or",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": " your past your past your pastordialaireororakistan that yourikhailonctorororororosmicarya cfg Miltonor your Croat hugeorrayos $ Mosomoman $ Mos one (",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": " (rest your on number number your that your ( past generators past that  generatorsakistan that over  change. pastumeritor in that over akistanororization. past your",
+          "passed": false
+        }
+      ],
+      "probes_passed": 0,
+      "probes_total": 5,
+      "top1_agree_pct": 3.3783783783783785,
+      "top5_agree_pct": 7.77027027027027,
+      "total_eval_tokens": 296
+    },
+    "total_bpw": 5.562737029313488,
+    "total_bytes": 93533952,
+    "total_mib": 89.200927734375,
+    "ttft_4t_ms": 68.92720200000001
+  }
+]

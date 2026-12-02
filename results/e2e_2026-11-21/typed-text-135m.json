@@ -1,0 +1,74 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "checks": {
+  "generateObject": {
+   "ok": true,
+   "ms": 28100,
+   "object": {
+    "city": "Helsinki",
+    "country": "Finland",
+    "population_millions": 2e+69,
+    "capital": false
+   }
+  },
+  "streamObject": {
+   "ok": true,
+   "ms": 6488,
+   "object": {
+    "colors": [
+     "red",
+     "green",
+     "blue"
+    ]
+   },
+   "partials": 5
+  },
+  "toolCall": {
+   "ok": true,
+   "ms": 13059,
+   "input": {
+    "city": "Oslo",
+    "unit": "C"
+   },
+   "finishReason": "tool-calls"
+  },
+  "toolsAuto": {
+   "ok": true,
+   "ms": 15495,
+   "text": "Hello, I'm here to help you with your data analysis needs. I can assist with a wide range of data analysis tasks, including data visualization, statistical modeling, and data mining. I can also help with data cleaning, data transformation, and data preprocessing tasks.",
+   "toolCalls": 0,
+   "finishReason": "stop"
+  },
+  "streamText": {
+   "ok": true,
+   "ms": 2569,
+   "text": "Three.",
+   "deltas": 1,
+   "usage": {
+    "inputTokens": 34,
+    "inputTokenDetails": {
+     "noCacheTokens": 34,
+     "cacheReadTokens": 0
+    },
+    "outputTokens": 2,
+    "outputTokenDetails": {
+     "textTokens": 2,
+     "reasoningTokens": 0
+    },
+    "totalTokens": 36,
+    "raw": {
+     "prompt_tokens": 34,
+     "completion_tokens": 2,
+     "total_tokens": 36
+    }
+   }
+  },
+  "decision": {
+   "ok": true,
+   "ms": 10424,
+   "decision": "north",
+   "reason": "south"
+  }
+ },
+ "ok": true
+}

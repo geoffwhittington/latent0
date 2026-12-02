@@ -1,0 +1,72 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"short-next-token","batch_wall_s":73.11,"requests":[{"elapsed_s":73.11,"first_delta_s":73.05,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-32-token-decode","batch_wall_s":231.65,"requests":[{"elapsed_s":231.65,"first_delta_s":19.93,"completion_tokens":32,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-20T03:30:25.497Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 73.11,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.014,
+      "measurements": [
+        {
+          "elapsed_s": 73.11,
+          "first_delta_s": 73.05,
+          "completion_tokens": 1,
+          "prompt_tokens": 34,
+          "completion_tokens_per_end_to_end_second": 0.014,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "81b8fa62-f6d8-4fd3-8d24-f96965ce6123"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 231.65,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.138,
+      "measurements": [
+        {
+          "elapsed_s": 231.65,
+          "first_delta_s": 19.93,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.138,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, with shorter blue wavelengths being scattered more than longer red wave",
+          "output_chars": 190,
+          "output_sha256": "f18e1bcc6a3ad351d6096ef1507b62f1115a08aef82dedeba2a062aa7798165f",
+          "task_id": "034f8fe9-980e-4c1f-90ea-5fbdb724f11d"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "81b8fa62-f6d8-4fd3-8d24-f96965ce6123",
+    "034f8fe9-980e-4c1f-90ea-5fbdb724f11d"
+  ]
+}
+Benchmark cleanup removed 2 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

@@ -1,0 +1,3040 @@
+{
+  "laya_421m": {
+    "model_id": "convaiinnovations/laya",
+    "num_decisions": 3,
+    "native_ms": 1040.058645,
+    "native_decisions_per_s": 2.884452731989935,
+    "phase7_head_mpc2p_ms": 1269.768323,
+    "phase7_head_rounds": 400,
+    "phase7_head_wire_bytes": 1216512,
+    "phase7_max_prob_diff_vs_native": 0.0016045220313609665,
+    "phase9_compact_head_est_rounds": 14,
+    "phase9_compact_head_est_wire_bytes": 405504,
+    "phase9_fhe_head_rounds": 0,
+    "phase9_fhe_head_wire_bytes": 196652,
+    "phase9_full_encoder_28l_compact_wire_mb": 14.2,
+    "phase9_full_encoder_28l_compact_rounds": 168,
+    "phase9_full_encoder_island_30ms_wan_ms": 254.0,
+    "phase9_full_encoder_island_decisions_per_s_30ms": 11.811023622047244,
+    "native_brier_score": 0.16698421336471705,
+    "protected_brier_score": 0.16746814130550847,
+    "api_boundary_protection_note": "Phase 7 protects ONLY the decision scorer head (API runs ModernBERT encoder); Phase 9 Metro Island + CompactMpcV9 makes COMPLETE protected 28L ModernBERT + Head feasible at ~254 ms (~11.8 batched decisions/s) across 30 ms WAN with 0 coordinator data-plane bytes!"
+  },
+  "diffusion_sd_turbo": {
+    "model_id": "stabilityai/sd-turbo",
+    "pk_sealed_mpc2p_strictly_refused": true,
+    "native_2step_256px_ms": 14482.934344000001,
+    "native_clip_ms": 475.376537,
+    "native_unet_ms": 7273.875164,
+    "native_vae_ms": 6733.677154000001,
+    "est_complete_protected_2pc_wire_mb_per_image": 686.0,
+    "est_complete_protected_2pc_rounds": 430,
+    "est_complete_protected_island_0_2ms_s": 18.6,
+    "est_complete_protected_wan_30ms_s": 36.4,
+    "honest_feasibility_verdict": "NEGATIVE for direct 30ms WAN interactive generation (~36.4 s/image, ~686 MB wire across ~18M spatial UNet+VAE nonlinear activations); FEASIBLE for async Metro Execution Islands (~18.6 s/image on CPU, <3 s on GPU). Partial CLIP-only protection is NOT full privacy (CLIP embeddings are invertible). Strict 422 refusal for PkSealedMpc2P is preserved."
+  },
+  "live_tcp_sweep_smollm2_135m": [
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 128.477867,
+      "measured_tok_s": 7.783441797021739
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 140.03080300000002,
+      "measured_tok_s": 7.1412859069300625
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 172.210473,
+      "measured_tok_s": 5.806847763550362
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 536.6351089999999,
+      "measured_tok_s": 1.8634636147147803
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 1388.5894839999999,
+      "measured_tok_s": 0.7201552449607922
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 3163.307651,
+      "measured_tok_s": 0.31612480047075886
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 5884.712904999999,
+      "measured_tok_s": 0.1699318243971326
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 9512.367936,
+      "measured_tok_s": 0.1051262952324892
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 1398.834069,
+      "measured_tok_s": 0.7148810728601149
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 687.337221,
+      "measured_tok_s": 1.4548899280401404
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 529.418091,
+      "measured_tok_s": 1.888866317566016
+    },
+    {
+      "model": "SmolLM2-135M",
+      "mode": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 479.18965099999997,
+      "measured_tok_s": 2.086856420862061
+    }
+  ],
+  "calibrated_rtt_bw_grid_7b_and_135m": [
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 31668.000000000004,
+      "est_tok_s": 0.03157761778451433
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 13786.8,
+      "est_tok_s": 0.07253314764847536
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 11998.68,
+      "est_tok_s": 0.08334250100844426
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 11819.868,
+      "est_tok_s": 0.08460331367490737
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 31704.600000000006,
+      "est_tok_s": 0.03154116437362401
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 13823.400000000001,
+      "est_tok_s": 0.07234110276777059
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 12035.28,
+      "est_tok_s": 0.08308905152185907
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 11856.468,
+      "est_tok_s": 0.08434214978693486
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 31814.4,
+      "est_tok_s": 0.03143230738282036
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 13933.2,
+      "est_tok_s": 0.07177102173226538
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 12145.08,
+      "est_tok_s": 0.08233786850313049
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 11966.268,
+      "est_tok_s": 0.08356824366627924
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 32400.000000000004,
+      "est_tok_s": 0.030864197530864192
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 14518.8,
+      "est_tok_s": 0.06887621566520649
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 12730.68,
+      "est_tok_s": 0.07855039950733189
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 12551.868,
+      "est_tok_s": 0.07966941653624783
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 35328.0,
+      "est_tok_s": 0.028306159420289856
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 17446.8,
+      "est_tok_s": 0.05731710113029324
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 15658.68,
+      "est_tok_s": 0.06386234344146505
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 15479.868,
+      "est_tok_s": 0.06460003405713795
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 42648.0,
+      "est_tok_s": 0.023447758394297503
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 24766.8,
+      "est_tok_s": 0.04037663323481435
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 22978.68,
+      "est_tok_s": 0.04351860072031988
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 22799.868,
+      "est_tok_s": 0.043859903048561515
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 53628.0,
+      "est_tok_s": 0.018646975460580292
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 35746.8,
+      "est_tok_s": 0.02797453198607987
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 33958.68,
+      "est_tok_s": 0.029447552142780577
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 33779.868,
+      "est_tok_s": 0.029603431250826675
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 68268.0,
+      "est_tok_s": 0.014648151403292904
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 50386.8,
+      "est_tok_s": 0.019846467725674184
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 48598.68,
+      "est_tok_s": 0.020576690560319744
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 48419.868,
+      "est_tok_s": 0.02065267918532946
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 104868.0,
+      "est_tok_s": 0.009535797383377198
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 86986.8,
+      "est_tok_s": 0.011495997093811935
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 85198.68,
+      "est_tok_s": 0.011737271046922324
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 49.67,
+      "wan_rounds": 732,
+      "est_wall_ms": 85019.868,
+      "est_tok_s": 0.011761956628772935
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 14920.0,
+      "est_tok_s": 0.06702412868632708
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 6352.0,
+      "est_tok_s": 0.1574307304785894
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 5495.2,
+      "est_tok_s": 0.18197699810743923
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 5409.52,
+      "est_tok_s": 0.1848592851121726
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 14952.2,
+      "est_tok_s": 0.06687979026497773
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 6384.2,
+      "est_tok_s": 0.15663669684533693
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 5527.4,
+      "est_tok_s": 0.18091688678221227
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 5441.72,
+      "est_tok_s": 0.18376542710760568
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 15048.8,
+      "est_tok_s": 0.06645048110148317
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 6480.8,
+      "est_tok_s": 0.15430193803234168
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 5624.0,
+      "est_tok_s": 0.17780938833570412
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 5538.320000000001,
+      "est_tok_s": 0.1805601698710078
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 15564.0,
+      "est_tok_s": 0.0642508352608584
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 6996.0,
+      "est_tok_s": 0.1429388221841052
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 6139.2,
+      "est_tok_s": 0.16288767266093301
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 6053.52,
+      "est_tok_s": 0.16519314382375871
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 18140.0,
+      "est_tok_s": 0.05512679162072767
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 9572.0,
+      "est_tok_s": 0.10447137484329294
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 8715.2,
+      "est_tok_s": 0.11474205984945841
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 8629.52,
+      "est_tok_s": 0.11588130046630635
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 24580.0,
+      "est_tok_s": 0.04068348250610252
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 16012.0,
+      "est_tok_s": 0.062453160129902575
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 15155.2,
+      "est_tok_s": 0.0659839527027027
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 15069.52,
+      "est_tok_s": 0.06635911429162973
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 34240.0,
+      "est_tok_s": 0.029205607476635514
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 25672.0,
+      "est_tok_s": 0.0389529448426301
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 24815.2,
+      "est_tok_s": 0.04029788194332506
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 24729.52,
+      "est_tok_s": 0.04043750141531255
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 47120.0,
+      "est_tok_s": 0.021222410865874362
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 38552.0,
+      "est_tok_s": 0.02593899149201079
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 37695.2,
+      "est_tok_s": 0.02652857658269488
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 37609.52,
+      "est_tok_s": 0.026589012569158025
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 79320.0,
+      "est_tok_s": 0.012607160867372668
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 70752.0,
+      "est_tok_s": 0.014133876074174581
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 69895.2,
+      "est_tok_s": 0.014307134109352289
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_ExactPretrained",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 23.8,
+      "wan_rounds": 644,
+      "est_wall_ms": 69809.52,
+      "est_tok_s": 0.014324693823994206
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 7240.0,
+      "est_tok_s": 0.13812154696132597
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 1156.0,
+      "est_tok_s": 0.8650519031141869
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 547.6,
+      "est_tok_s": 1.8261504747991233
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 486.76,
+      "est_tok_s": 2.0544005259265345
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 7248.45,
+      "est_tok_s": 0.1379605294925122
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 1164.4499999999998,
+      "est_tok_s": 0.8587745287474775
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 556.05,
+      "est_tok_s": 1.7983994245121844
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 495.21,
+      "est_tok_s": 2.019345328244583
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 7273.8,
+      "est_tok_s": 0.1374797217410432
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 1189.7999999999997,
+      "est_tok_s": 0.840477391158178
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 581.4,
+      "est_tok_s": 1.7199862401100792
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 520.56,
+      "est_tok_s": 1.9210081450745353
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 7409.0,
+      "est_tok_s": 0.13497098123903362
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 1325.0,
+      "est_tok_s": 0.7547169811320755
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 716.6,
+      "est_tok_s": 1.3954786491766675
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 655.76,
+      "est_tok_s": 1.52494815176284
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 8085.0,
+      "est_tok_s": 0.12368583797155226
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 2001.0,
+      "est_tok_s": 0.49975012493753124
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 1392.6,
+      "est_tok_s": 0.7180812868016659
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 1331.76,
+      "est_tok_s": 0.7508860455337298
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 9775.0,
+      "est_tok_s": 0.10230179028132992
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 3691.0,
+      "est_tok_s": 0.270929287455974
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 3082.6,
+      "est_tok_s": 0.3244014792707455
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 3021.76,
+      "est_tok_s": 0.33093296621836277
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 12310.0,
+      "est_tok_s": 0.08123476848090982
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 6226.0,
+      "est_tok_s": 0.16061676839061997
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 5617.6,
+      "est_tok_s": 0.17801196240387354
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 5556.76,
+      "est_tok_s": 0.17996098445856937
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 15690.0,
+      "est_tok_s": 0.06373486297004462
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 9606.0,
+      "est_tok_s": 0.10410160316468874
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 8997.6,
+      "est_tok_s": 0.11114074864408287
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 8936.76,
+      "est_tok_s": 0.11189737667790116
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 24140.0,
+      "est_tok_s": 0.041425020712510356
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 18056.0,
+      "est_tok_s": 0.05538325210456358
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 17447.6,
+      "est_tok_s": 0.057314473050734775
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 16.9,
+      "wan_rounds": 169,
+      "est_wall_ms": 17386.76,
+      "est_tok_s": 0.057515028676993304
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 7834.000000000001,
+      "est_tok_s": 0.12764871074802142
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 1008.4000000000001,
+      "est_tok_s": 0.9916699722332407
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 325.84000000000003,
+      "est_tok_s": 3.068990915786889
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 257.584,
+      "est_tok_s": 3.8822287098577553
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 7841.000000000001,
+      "est_tok_s": 0.1275347532202525
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 1015.4000000000001,
+      "est_tok_s": 0.9848335631278313
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 332.84000000000003,
+      "est_tok_s": 3.0044465809397907
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 264.584,
+      "est_tok_s": 3.7795180358600673
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 7862.000000000001,
+      "est_tok_s": 0.12719409819384378
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 1036.4,
+      "est_tok_s": 0.9648784253184098
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 353.84000000000003,
+      "est_tok_s": 2.826136106714899
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 285.584,
+      "est_tok_s": 3.501596728108017
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 7974.000000000001,
+      "est_tok_s": 0.12540757461750687
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 1148.4,
+      "est_tok_s": 0.8707767328456983
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 465.84000000000003,
+      "est_tok_s": 2.146659797355315
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 397.584,
+      "est_tok_s": 2.515191758219647
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 8534.0,
+      "est_tok_s": 0.11717834544176237
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 1708.4,
+      "est_tok_s": 0.5853430110044485
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 1025.84,
+      "est_tok_s": 0.9748108866879827
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 957.584,
+      "est_tok_s": 1.0442948086016475
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 9934.0,
+      "est_tok_s": 0.10066438494060802
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 3108.4,
+      "est_tok_s": 0.3217089177712006
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 2425.84,
+      "est_tok_s": 0.41222834152293636
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 2357.584,
+      "est_tok_s": 0.42416304148653877
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 12034.0,
+      "est_tok_s": 0.08309788931361144
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 5208.4,
+      "est_tok_s": 0.1919975424314569
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 4525.84,
+      "est_tok_s": 0.2209534583635303
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 4457.584,
+      "est_tok_s": 0.22433677077089295
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 14834.0,
+      "est_tok_s": 0.06741270055278414
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 8008.4,
+      "est_tok_s": 0.12486888766794867
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 7325.84,
+      "est_tok_s": 0.136503117731209
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 7257.584,
+      "est_tok_s": 0.13778689988293624
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 21834.0,
+      "est_tok_s": 0.045800128240359075
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 15008.4,
+      "est_tok_s": 0.06662935422829883
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 14325.84,
+      "est_tok_s": 0.06980393470819163
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "RSS3P_ZeroDealer_CryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 18.96,
+      "wan_rounds": 140,
+      "est_wall_ms": 14257.584,
+      "est_tok_s": 0.07013811035586394
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 587.76,
+      "est_tok_s": 1.701374710766299
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 527.28,
+      "est_tok_s": 1.8965255651646185
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 521.232,
+      "est_tok_s": 1.9185314792645118
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 520.6271999999999,
+      "est_tok_s": 1.9207601907852685
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 587.91,
+      "est_tok_s": 1.7009406201629502
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 527.43,
+      "est_tok_s": 1.8959861972204843
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 521.382,
+      "est_tok_s": 1.9179795236506056
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 520.7771999999999,
+      "est_tok_s": 1.9202069522244833
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 588.36,
+      "est_tok_s": 1.6996396763886055
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 527.88,
+      "est_tok_s": 1.8943699325604304
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 521.832,
+      "est_tok_s": 1.916325560716859
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 521.2271999999999,
+      "est_tok_s": 1.9185491470897915
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 590.76,
+      "est_tok_s": 1.692734782314307
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 530.28,
+      "est_tok_s": 1.8857961831485255
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 524.232,
+      "est_tok_s": 1.907552381388393
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 523.6271999999999,
+      "est_tok_s": 1.909755642945974
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 602.76,
+      "est_tok_s": 1.6590351051828256
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 542.28,
+      "est_tok_s": 1.844065796267611
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 536.232,
+      "est_tok_s": 1.8648644616509273
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 535.6271999999999,
+      "est_tok_s": 1.8669701613360938
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 632.76,
+      "est_tok_s": 1.5803780264239207
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 572.28,
+      "est_tok_s": 1.747396379394702
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 566.232,
+      "est_tok_s": 1.7660605546842991
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 565.6271999999999,
+      "est_tok_s": 1.7679489246627464
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 677.76,
+      "est_tok_s": 1.475448536355052
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 617.28,
+      "est_tok_s": 1.6200103680663558
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 611.232,
+      "est_tok_s": 1.6360399979058688
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 610.6271999999999,
+      "est_tok_s": 1.6376604252152545
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 737.76,
+      "est_tok_s": 1.3554543482975494
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 677.28,
+      "est_tok_s": 1.4764942121426885
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 671.232,
+      "est_tok_s": 1.4897978642257819
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 670.6271999999999,
+      "est_tok_s": 1.4911414270104166
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 887.76,
+      "est_tok_s": 1.1264305668198613
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 827.28,
+      "est_tok_s": 1.2087805821487283
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 821.232,
+      "est_tok_s": 1.217682701112475
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "backend": "HybridExecutionIsland_4x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.168,
+      "wan_rounds": 3,
+      "est_wall_ms": 820.6271999999999,
+      "est_tok_s": 1.218580129929888
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 4640.0,
+      "est_tok_s": 0.21551724137931033
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1680.8,
+      "est_tok_s": 0.5949547834364588
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1384.88,
+      "est_tok_s": 0.722084223903876
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1355.288,
+      "est_tok_s": 0.7378505527976341
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 4679.0,
+      "est_tok_s": 0.21372088053002777
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1719.8,
+      "est_tok_s": 0.5814629608093964
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1423.88,
+      "est_tok_s": 0.7023063741326516
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1394.288,
+      "est_tok_s": 0.7172119389968213
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 4796.0,
+      "est_tok_s": 0.2085070892410342
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1836.8,
+      "est_tok_s": 0.544425087108014
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1540.88,
+      "est_tok_s": 0.6489798037485073
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 1511.288,
+      "est_tok_s": 0.661687249551376
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 5420.0,
+      "est_tok_s": 0.18450184501845018
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 2460.8,
+      "est_tok_s": 0.406371911573472
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 2164.88,
+      "est_tok_s": 0.4619193673552344
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 2135.288,
+      "est_tok_s": 0.46832090097448215
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 8540.0,
+      "est_tok_s": 0.117096018735363
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 5580.8,
+      "est_tok_s": 0.17918577981651376
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 5284.88,
+      "est_tok_s": 0.18921905511572637
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 5255.288,
+      "est_tok_s": 0.19028452864999978
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 16340.0,
+      "est_tok_s": 0.06119951040391677
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 13380.8,
+      "est_tok_s": 0.07473394714815258
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 13084.88,
+      "est_tok_s": 0.07642408642647086
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 13055.288,
+      "est_tok_s": 0.07659731443687799
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 28040.0,
+      "est_tok_s": 0.03566333808844508
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 25080.8,
+      "est_tok_s": 0.039871136486874424
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 24784.88,
+      "est_tok_s": 0.040347179409381845
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 24755.288,
+      "est_tok_s": 0.04039540965954425
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 43640.0,
+      "est_tok_s": 0.022914757103574702
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 40680.8,
+      "est_tok_s": 0.024581620813749972
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 40384.88,
+      "est_tok_s": 0.02476174251353477
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 40355.288,
+      "est_tok_s": 0.024779899972464575
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 82640.0,
+      "est_tok_s": 0.012100677637947725
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 79680.8,
+      "est_tok_s": 0.012550074798445799
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 79384.88,
+      "est_tok_s": 0.012596857235282083
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "Phase5_Baseline",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 8.22,
+      "wan_rounds": 780,
+      "est_wall_ms": 79355.288,
+      "est_tok_s": 0.01260155466892137
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 618.0,
+      "est_tok_s": 1.6181229773462784
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 99.6,
+      "est_tok_s": 10.040160642570282
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 47.76,
+      "est_tok_s": 20.938023450586265
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 42.576,
+      "est_tok_s": 23.487410747839156
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 627.05,
+      "est_tok_s": 1.5947691571645006
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 108.65,
+      "est_tok_s": 9.203865623561896
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 56.809999999999995,
+      "est_tok_s": 17.602534765006162
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 51.626,
+      "est_tok_s": 19.370084840971604
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 654.2,
+      "est_tok_s": 1.528584530724549
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 135.8,
+      "est_tok_s": 7.363770250368188
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 83.96000000000001,
+      "est_tok_s": 11.910433539780847
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 78.776,
+      "est_tok_s": 12.69422159033208
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 799.0,
+      "est_tok_s": 1.2515644555694618
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 280.6,
+      "est_tok_s": 3.563791874554526
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 228.76,
+      "est_tok_s": 4.371393600279769
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 223.576,
+      "est_tok_s": 4.47275199484739
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 1523.0,
+      "est_tok_s": 0.6565988181221274
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 1004.6,
+      "est_tok_s": 0.9954210631096954
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 952.76,
+      "est_tok_s": 1.0495822662580294
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 947.576,
+      "est_tok_s": 1.0553243222707203
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 3333.0,
+      "est_tok_s": 0.3000300030003
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 2814.6,
+      "est_tok_s": 0.3552902721523485
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 2762.76,
+      "est_tok_s": 0.3619568836960141
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 2757.576,
+      "est_tok_s": 0.3626373307571577
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 6048.0,
+      "est_tok_s": 0.16534391534391535
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 5529.6,
+      "est_tok_s": 0.18084490740740738
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 5477.76,
+      "est_tok_s": 0.18255637340810843
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 5472.576,
+      "est_tok_s": 0.18272930334818557
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 9668.0,
+      "est_tok_s": 0.1034340091021928
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 9149.6,
+      "est_tok_s": 0.10929439538340474
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 9097.76,
+      "est_tok_s": 0.10991716642338334
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 9092.576,
+      "est_tok_s": 0.10997983409761987
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 18718.0,
+      "est_tok_s": 0.05342451116572283
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 18199.6,
+      "est_tok_s": 0.054946262555221
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 18147.76,
+      "est_tok_s": 0.055103219350487335
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.44,
+      "wan_rounds": 181,
+      "est_wall_ms": 18142.576,
+      "est_tok_s": 0.055118964363164304
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 82.456,
+      "est_tok_s": 12.12768021732803
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 79.14399999999999,
+      "est_tok_s": 12.635196603659155
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 78.8128,
+      "est_tok_s": 12.68829428722238
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 78.77968,
+      "est_tok_s": 12.693628610829595
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 82.506,
+      "est_tok_s": 12.12033064261993
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 79.19399999999999,
+      "est_tok_s": 12.62721923378034
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 78.8628,
+      "est_tok_s": 12.680249750199081
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.05,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 78.82968,
+      "est_tok_s": 12.685577310474939
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 82.656,
+      "est_tok_s": 12.098335269066975
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 79.344,
+      "est_tok_s": 12.603347449082477
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 79.0128,
+      "est_tok_s": 12.656177226980946
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 0.2,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 78.97968,
+      "est_tok_s": 12.661484574260113
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 83.456,
+      "est_tok_s": 11.982361963190183
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 80.14399999999999,
+      "est_tok_s": 12.477540427230986
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 79.8128,
+      "est_tok_s": 12.529318605536957
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 1.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 79.77968,
+      "est_tok_s": 12.53452006826801
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 87.456,
+      "est_tok_s": 11.434321258690083
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 84.14399999999999,
+      "est_tok_s": 11.884388667046968
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 83.8128,
+      "est_tok_s": 11.931351774430636
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 5.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 83.77968,
+      "est_tok_s": 11.936068507303919
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 97.456,
+      "est_tok_s": 10.261040879986865
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 94.14399999999999,
+      "est_tok_s": 10.622025832766827
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 93.8128,
+      "est_tok_s": 10.659526205379224
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 15.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 93.77968,
+      "est_tok_s": 10.663290810973123
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 112.456,
+      "est_tok_s": 8.89236679234545
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 109.14399999999999,
+      "est_tok_s": 9.162207725573555
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 108.8128,
+      "est_tok_s": 9.190095282907894
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 30.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 108.77968,
+      "est_tok_s": 9.1928933786163
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 132.45600000000002,
+      "est_tok_s": 7.5496768738297995
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 129.144,
+      "est_tok_s": 7.743294307130025
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 128.8128,
+      "est_tok_s": 7.76320365677945
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 50.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 128.77968,
+      "est_tok_s": 7.765200224134738
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 182.45600000000002,
+      "est_tok_s": 5.480773446748804
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 100.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 179.144,
+      "est_tok_s": 5.58210154959139
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 178.8128,
+      "est_tok_s": 5.592440809606471
+    },
+    {
+      "model": "SmolLM2-135M",
+      "backend": "HybridExecutionIsland_2x2_Metro0.2ms",
+      "rtt_ms": 100.0,
+      "bw_mbps": 10000.0,
+      "wire_mb": 0.0092,
+      "wan_rounds": 1,
+      "est_wall_ms": 178.77968,
+      "est_tok_s": 5.593476842558394
+    }
+  ]
+}

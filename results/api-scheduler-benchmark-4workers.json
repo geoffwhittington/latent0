@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T12:28:18.481Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 4,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 25.9,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.039,
+      "measurements": [
+        {
+          "elapsed_s": 25.9,
+          "first_delta_s": 25.83,
+          "completion_tokens": 1,
+          "prompt_tokens": 8,
+          "completion_tokens_per_end_to_end_second": 0.039,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "A",
+          "task_id": "bc658552-05df-414e-9f7c-511c48923ec0"
+        }
+      ]
+    },
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 41.12,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.024,
+      "measurements": [
+        {
+          "elapsed_s": 41.12,
+          "first_delta_s": 41.05,
+          "completion_tokens": 1,
+          "prompt_tokens": 145,
+          "completion_tokens_per_end_to_end_second": 0.024,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Answer",
+          "task_id": "f4dd9502-cf8a-44c1-bae6-fb83bfc2724f"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-four-token-decode",
+      "request_count": 1,
+      "max_tokens": 4,
+      "prompt_chars": 45,
+      "batch_wall_s": 45.67,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 0.088,
+      "measurements": [
+        {
+          "elapsed_s": 45.67,
+          "first_delta_s": 26.14,
+          "completion_tokens": 4,
+          "prompt_tokens": 12,
+          "completion_tokens_per_end_to_end_second": 0.088,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "\nRaindrops form",
+          "task_id": "7e0ac18d-0595-480f-b3e8-1f1b910bc4ad"
+        }
+      ]
+    },
+    {
+      "name": "four-request-burst",
+      "request_count": 4,
+      "max_tokens": 1,
+      "prompt_chars": 35,
+      "batch_wall_s": 105.6,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 0.038,
+      "measurements": [
+        {
+          "elapsed_s": 26.5,
+          "first_delta_s": 26.43,
+          "completion_tokens": 1,
+          "prompt_tokens": 10,
+          "completion_tokens_per_end_to_end_second": 0.038,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "A",
+          "task_id": "656d0ce0-a506-4d69-a968-fd56fef81353"
+        },
+        {
+          "elapsed_s": 52.71,
+          "first_delta_s": 52.65,
+          "completion_tokens": 1,
+          "prompt_tokens": 10,
+          "completion_tokens_per_end_to_end_second": 0.019,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "A",
+          "task_id": "8d4aba5d-1418-41fc-858a-9fb4dc73f194"
+        },
+        {
+          "elapsed_s": 78.99,
+          "first_delta_s": 78.89,
+          "completion_tokens": 1,
+          "prompt_tokens": 10,
+          "completion_tokens_per_end_to_end_second": 0.013,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "A",
+          "task_id": "100eac2c-b204-4f5e-9ffe-673e5c9c78c3"
+        },
+        {
+          "elapsed_s": 105.6,
+          "first_delta_s": 105.53,
+          "completion_tokens": 1,
+          "prompt_tokens": 10,
+          "completion_tokens_per_end_to_end_second": 0.009,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "A",
+          "task_id": "4fae2612-e8ec-4d56-bfa2-40acbb98df9f"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "bc658552-05df-414e-9f7c-511c48923ec0",
+    "f4dd9502-cf8a-44c1-bae6-fb83bfc2724f",
+    "7e0ac18d-0595-480f-b3e8-1f1b910bc4ad",
+    "656d0ce0-a506-4d69-a968-fd56fef81353",
+    "8d4aba5d-1418-41fc-858a-9fb4dc73f194",
+    "100eac2c-b204-4f5e-9ffe-673e5c9c78c3",
+    "4fae2612-e8ec-4d56-bfa2-40acbb98df9f"
+  ]
+}

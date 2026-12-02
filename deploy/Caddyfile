@@ -1,0 +1,73 @@
+# Latent0 TLS + WebSocket + GCS-backed Registry CDN Caddyfile
+# Env vars loaded from /etc/latent0/caddy.env (via caddy.service.d/env.conf)
+
+{$LATENT0_WEB_HOST:latent0.com} {
+  reverse_proxy 127.0.0.1:8080 {
+    flush_interval -1
+  }
+}
+
+{$LATENT0_API_HOST:api.latent0.com} {
+  reverse_proxy 127.0.0.1:8788 {
+    flush_interval -1
+  }
+}
+
+{$LATENT0_COORD_HOST:coord.latent0.com} {
+  reverse_proxy 127.0.0.1:8787
+}
+
+{$LATENT0_CDN_HOST:registry.latent0.com} {
+  # Public immutable quantized base weight shards (addressed by shard_digest),
+  # streamed straight from the GCS registry bucket (zero shard storage on VM disk).
+  handle /shards/* {
+    rewrite * /{$LATENT0_REGISTRY_BUCKET_NAME:registry.latent0.com}{uri}
+    reverse_proxy https://storage.googleapis.com {
+      header_up Host storage.googleapis.com
+      header_up -Authorization
+      header_up -Cookie
+      header_down Cache-Control "public, max-age=31536000, immutable"
+    }
+  }
+
+  # Signed model manifests (content-addressed, immutable)
+  handle /manifests/* {
+    rewrite * /{$LATENT0_REGISTRY_BUCKET_NAME:latent0-registry}{uri}
+    reverse_proxy https://storage.googleapis.com {
+      header_up Host storage.googleapis.com
+      header_up -Authorization
+      header_up -Cookie
+      header_down Cache-Control "public, max-age=31536000, immutable"
+    }
+  }
+
+  # Registry alias map & coordinator signing public key
+  handle /aliases.json {
+    rewrite * /{$LATENT0_REGISTRY_BUCKET_NAME:latent0-registry}/aliases.json
+    reverse_proxy https://storage.googleapis.com {
+      header_up Host storage.googleapis.com
+      header_up -Authorization
+      header_up -Cookie
+      header_down Cache-Control "public, max-age=60"
+    }
+  }
+
+  handle /coordinator.pub {
+    rewrite * /{$LATENT0_REGISTRY_BUCKET_NAME:latent0-registry}/coordinator.pub
+    reverse_proxy https://storage.googleapis.com {
+      header_up Host storage.googleapis.com
+      header_up -Authorization
+      header_up -Cookie
+      header_down Cache-Control "public, max-age=300"
+    }
+  }
+
+  # Protected / authorized artifacts (served locally if present, never publicly cached)
+  handle /protected/* {
+    root * /var/lib/latent0/registry/cdn
+    @unauthorized not header Authorization "Bearer {$LATENT0_CDN_TOKEN}"
+    respond @unauthorized 401
+    header Cache-Control "private, no-store"
+    file_server
+  }
+}

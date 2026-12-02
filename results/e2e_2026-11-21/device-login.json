@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "cli_flow": {
+    "user_code": "FDBL-TZSN",
+    "signed_in_as": "ccb47b8e-592d-4b14-bf83-d1951169b0ca",
+    "scoped_tokens": true,
+    "profile_mode": "600"
+  },
+  "protocol": {
+    "authorization_pending": true,
+    "slow_down_interval": 10,
+    "deny_then_access_denied": true,
+    "single_use": true,
+    "scoped_token_cannot_approve": true,
+    "lookup_shows_clean_name_and_ip": true,
+    "non_tty_approve_needs_yes": true,
+    "wrong_code_statuses": [
+      "404",
+      "404",
+      "404",
+      "404",
+      "404",
+      "404",
+      "404",
+      "404",
+      "404",
+      "429",
+      "429"
+    ],
+    "parallel_wrong_approvals": {
+      "count": 50,
+      "not_found": 9,
+      "rate_limited": 41
+    },
+    "start_statuses": [
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "200",
+      "429",
+      "429"
+    ],
+    "logout_revokes_tokens": true,
+    "foreign_revoke_ignored": true
+  }
+}

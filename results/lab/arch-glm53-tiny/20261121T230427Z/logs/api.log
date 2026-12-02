@@ -1,0 +1,5 @@
+worker version policy: minimum 0.0.0, protocols latent0-ss/3, latest 0.2.0 (0 known workers marked outdated)
+Latent0 API listening on 127.0.0.1:18789
+session 6ff270e1-d7a9-43f3-9b0b-d26cecfafe1a reserved 102 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session e57f35b0-523c-455d-b0a4-7372b9df6db3 reserved 102 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session 62b46ba0-ad37-4e5c-8625-ab2c7259e304 reserved 198 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)

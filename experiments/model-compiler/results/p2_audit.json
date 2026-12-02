@@ -1,0 +1,738 @@
+[
+  {
+    "eff_bpw": 16.0,
+    "label": "fp32_reference",
+    "report": {
+      "heldout_ppl": 13.393750931235964,
+      "label": "fp32_reference",
+      "mean_kl_div": 0.0,
+      "passage_ppls": [
+        [
+          "science_biology",
+          9.413111231735117
+        ],
+        [
+          "code_algorithms",
+          17.65886400932115
+        ],
+        [
+          "math_probability",
+          10.764317892133977
+        ],
+        [
+          "history_geography",
+          18.31703708781746
+        ]
+      ],
+      "ppl_delta_vs_fp32": 0.0,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland's capital city is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 42.",
+          "passed": true
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's how you can implement this:  ```python import json  def get_city_country(json_data):     city_country = json_data",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here's a Python function that squares a given number:  ```python def square(x):     return x * x ```  You can use this function like this:  ",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has no positive divisors other than 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 3,
+      "probes_total": 5,
+      "top1_agree_pct": 100.0,
+      "top5_agree_pct": 100.0,
+      "total_eval_tokens": 296
+    },
+    "weight_mib": 256.6
+  },
+  {
+    "eff_bpw": 4.507183138999627,
+    "label": "p1_q4_0_q8act",
+    "report": {
+      "heldout_ppl": 23.22725583686071,
+      "label": "p1_q4_0_q8act",
+      "mean_kl_div": 0.4439569661957925,
+      "passage_ppls": [
+        [
+          "science_biology",
+          15.562226091703113
+        ],
+        [
+          "code_algorithms",
+          28.886774656587335
+        ],
+        [
+          "math_probability",
+          23.757471285349734
+        ],
+        [
+          "history_geography",
+          26.50845608661403
+        ]
+      ],
+      "ppl_delta_vs_fp32": 9.833504905624746,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland is the capital city of Finland.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To add the numbers, we add the numbers from the top to the bottom.  The sum of the numbers from",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "```python import json  def parse_json(file_name):     with open(file_name, 'r') as f:         data = json.load",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer that has no positive divisors other than 1 and itself. In other words, it is a positive integer that has no positive factors other than",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 70.60810810810811,
+      "top5_agree_pct": 95.94594594594595,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 75785472,
+    "weight_mib": 72.274658203125
+  },
+  {
+    "eff_bpw": 4.507183138999627,
+    "label": "p1_q4_0_f32act",
+    "report": {
+      "heldout_ppl": 23.25650042012547,
+      "label": "p1_q4_0_f32act",
+      "mean_kl_div": 0.4472184632201909,
+      "passage_ppls": [
+        [
+          "science_biology",
+          15.44711424829689
+        ],
+        [
+          "code_algorithms",
+          28.907348583683742
+        ],
+        [
+          "math_probability",
+          23.754581181769638
+        ],
+        [
+          "history_geography",
+          26.865815434897566
+        ]
+      ],
+      "ppl_delta_vs_fp32": 9.862749488889506,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland is the capital city of Finland.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To add the numbers, we add the numbers from the top to the bottom.  The sum of the numbers from",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's the code:  ```python import json  def parse_json(file_name):     with open(file_name, 'r') as file",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer that has no positive divisors other than 1 and itself. In other words, it is a positive integer that has no positive factors other than",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 69.93243243243244,
+      "top5_agree_pct": 95.94594594594595,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 75785472,
+    "weight_mib": 72.274658203125
+  },
+  {
+    "eff_bpw": 4.507183138999627,
+    "label": "p1_bp4_i16_exact",
+    "report": {
+      "heldout_ppl": 23.31180292997751,
+      "label": "p1_bp4_i16_exact",
+      "mean_kl_div": 0.44395688460467503,
+      "passage_ppls": [
+        [
+          "science_biology",
+          15.703098909521467
+        ],
+        [
+          "code_algorithms",
+          28.577432136861795
+        ],
+        [
+          "math_probability",
+          24.149010070245467
+        ],
+        [
+          "history_geography",
+          26.50992100682189
+        ]
+      ],
+      "ppl_delta_vs_fp32": 9.918051998741547,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland is the capital city of the Nordic countries.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To add the numbers, we add the numbers from the two groups.  The sum of the numbers from the two",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's the code:  ```python import json  def parse_json(file_name):     try:         with open(file_name, 'r",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer that has no positive divisors other than 1 and itself. In other words, it is a positive integer that has no positive factors other than",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 70.60810810810811,
+      "top5_agree_pct": 95.94594594594595,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 75785472,
+    "weight_mib": 72.274658203125
+  },
+  {
+    "eff_bpw": 4.507183138999627,
+    "label": "llamacpp_q4_0_all",
+    "report": {
+      "heldout_ppl": 18.92261081791873,
+      "label": "llamacpp_q4_0_all",
+      "mean_kl_div": 0.36904798964432983,
+      "passage_ppls": [
+        [
+          "science_biology",
+          12.282413274433996
+        ],
+        [
+          "code_algorithms",
+          23.73255415688874
+        ],
+        [
+          "math_probability",
+          16.993032518812104
+        ],
+        [
+          "history_geography",
+          26.155379043084604
+        ]
+      ],
+      "ppl_delta_vs_fp32": 5.528859886682767,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 42",
+          "passed": true
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here is a Python function that does this:  ```python import json  def get_city_country(json_str):     data = json.loads(",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```  This function takes an integer argument `x` and returns the result of the square operation.",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number, a number that has only two distinct positive integer divisors: 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 3,
+      "probes_total": 5,
+      "top1_agree_pct": 75.33783783783784,
+      "top5_agree_pct": 96.62162162162163,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 75785472,
+    "weight_mib": 72.274658203125
+  },
+  {
+    "eff_bpw": 4.507183138999627,
+    "label": "q4_0_mse_all",
+    "report": {
+      "heldout_ppl": 17.56817778148393,
+      "label": "q4_0_mse_all",
+      "mean_kl_div": 0.33300347378808265,
+      "passage_ppls": [
+        [
+          "science_biology",
+          10.23613273711722
+        ],
+        [
+          "code_algorithms",
+          20.811303711565902
+        ],
+        [
+          "math_probability",
+          17.313580770383588
+        ],
+        [
+          "history_geography",
+          26.168163643866123
+        ]
+      ],
+      "ppl_delta_vs_fp32": 4.174426850247965,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 equals 42.",
+          "passed": true
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "A JSON string with the following format:  ```json {     \"city\": \"Paris\",     \"country\": \"France\" } ```  You can",
+          "passed": true
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "To write a Python function to square the result of a given expression, you can use the following steps:  1. Initialize the result variable with the value of the expression. 2. Perform the",
+          "passed": false
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has no positive divisors other than 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 3,
+      "probes_total": 5,
+      "top1_agree_pct": 73.3108108108108,
+      "top5_agree_pct": 97.97297297297297,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 75785472,
+    "weight_mib": 72.274658203125
+  },
+  {
+    "eff_bpw": 5.0070525364723615,
+    "label": "q4_1_asym_all",
+    "report": {
+      "heldout_ppl": 18.655736842454484,
+      "label": "q4_1_asym_all",
+      "mean_kl_div": 0.34842150991801285,
+      "passage_ppls": [
+        [
+          "science_biology",
+          13.883909756794667
+        ],
+        [
+          "code_algorithms",
+          22.3316193631854
+        ],
+        [
+          "math_probability",
+          15.4307160138485
+        ],
+        [
+          "history_geography",
+          26.162619873606463
+        ]
+      ],
+      "ppl_delta_vs_fp32": 5.26198591121852,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland is a Nordic country located in the Northern part of Europe.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 32  The answer is 32.",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "```python def get_city_country_json(city_name, country_name):     return {         \"city\": {             \"country\": country_name        ",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```  This function uses the built-in `*` operator to multiply the result of the square operation by itself.",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has no positive integer divisors other than 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 72.63513513513513,
+      "top5_agree_pct": 97.63513513513513,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 84190464,
+    "weight_mib": 80.290283203125
+  },
+  {
+    "eff_bpw": 5.349068440006337,
+    "label": "p1_q4_0_q8embed",
+    "report": {
+      "heldout_ppl": 19.179550080126404,
+      "label": "p1_q4_0_q8embed",
+      "mean_kl_div": 0.29176240140342236,
+      "passage_ppls": [
+        [
+          "science_biology",
+          11.846424573514724
+        ],
+        [
+          "code_algorithms",
+          24.511630788613576
+        ],
+        [
+          "math_probability",
+          20.366034212516105
+        ],
+        [
+          "history_geography",
+          22.037410534409986
+        ]
+      ],
+      "ppl_delta_vs_fp32": 5.78579914889044,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finmark is the capital city of Finland.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To add 17 and 25, we add the 25 to the 17. 1",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "```python import json  def parse_json(file_name):     with open(file_name, 'r') as f:         data = json.load",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer that has no positive divisors other than 1 and itself. In other words, it is the product of two prime numbers. For example,",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 75.67567567567568,
+      "top5_agree_pct": 98.3108108108108,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 89941248,
+    "weight_mib": 85.774658203125
+  },
+  {
+    "eff_bpw": 5.349068440006337,
+    "label": "q4_0_mse_q8embed",
+    "report": {
+      "heldout_ppl": 15.903778761581,
+      "label": "q4_0_mse_q8embed",
+      "mean_kl_div": 0.22920049231399386,
+      "passage_ppls": [
+        [
+          "science_biology",
+          9.512567995294003
+        ],
+        [
+          "code_algorithms",
+          19.201196541710036
+        ],
+        [
+          "math_probability",
+          16.186518593268413
+        ],
+        [
+          "history_geography",
+          21.535610374278217
+        ]
+      ],
+      "ppl_delta_vs_fp32": 2.5100278303450363,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "The capital city of Finland is Helsinki.",
+          "passed": true
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 42",
+          "passed": true
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's how you can do it:  ```python import json  def get_city_and_country(data):     return {         \"city\": data",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "You can use the built-in `**` operator to square the input values.  ```python def square(x):     return x * x ```",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has no positive divisors other than 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 3,
+      "probes_total": 5,
+      "top1_agree_pct": 82.43243243243244,
+      "top5_agree_pct": 97.29729729729729,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 89941248,
+    "weight_mib": 85.774658203125
+  },
+  {
+    "eff_bpw": 5.743702174853233,
+    "label": "q4_1_asym_q8embed",
+    "report": {
+      "heldout_ppl": 18.176610060364034,
+      "label": "q4_1_asym_q8embed",
+      "mean_kl_div": 0.2762049779528684,
+      "passage_ppls": [
+        [
+          "science_biology",
+          12.783299070418567
+        ],
+        [
+          "code_algorithms",
+          22.456342880502753
+        ],
+        [
+          "math_probability",
+          14.565712230664923
+        ],
+        [
+          "history_geography",
+          27.133770038654447
+        ]
+      ],
+      "ppl_delta_vs_fp32": 4.78285912912807,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland is a Nordic country nestled in the northwest of Europe.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "17 + 25 = 32.",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "```python def get_city_country_json(city_name):     return {         \"city\": {             \"country\": \"France\"         }     } ",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "```python def square(x):     return x * x ```  This function uses the built-in `**` operator to square the input value `x`.  You can",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has no positive integer divisors other than 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 76.35135135135135,
+      "top5_agree_pct": 97.29729729729729,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 96576768,
+    "weight_mib": 92.102783203125
+  },
+  {
+    "eff_bpw": 8.506138318781499,
+    "label": "q8_0_all",
+    "report": {
+      "heldout_ppl": 13.385605749835282,
+      "label": "q8_0_all",
+      "mean_kl_div": 0.0040186022044982565,
+      "passage_ppls": [
+        [
+          "science_biology",
+          9.245728450241321
+        ],
+        [
+          "code_algorithms",
+          17.504284122595013
+        ],
+        [
+          "math_probability",
+          10.938835157582025
+        ],
+        [
+          "history_geography",
+          18.461272598663978
+        ]
+      ],
+      "ppl_delta_vs_fp32": -0.008145181400681878,
+      "probes": [
+        {
+          "category": "factual",
+          "name": "factual_finland",
+          "output": "Finland's capital city is Tallinn.",
+          "passed": false
+        },
+        {
+          "category": "math",
+          "name": "math_arithmetic",
+          "output": "To add 17 and 25, we need to follow the order of operations, which is:  ",
+          "passed": false
+        },
+        {
+          "category": "structured_json",
+          "name": "json_output",
+          "output": "Here's how you can implement this:  ```javascript function getCityAndCountry(data) {     const city = data.city;     const country =",
+          "passed": false
+        },
+        {
+          "category": "coding",
+          "name": "code_python",
+          "output": "Here's a Python function that squares a given number:  ```python def square(x):     return x * x ```  You can use this function like this:  ",
+          "passed": true
+        },
+        {
+          "category": "instruction",
+          "name": "science_explain",
+          "output": "A prime number is a positive integer greater than 1 that has exactly two distinct positive divisors: 1 and itself.",
+          "passed": false
+        }
+      ],
+      "probes_passed": 1,
+      "probes_total": 5,
+      "top1_agree_pct": 96.62162162162163,
+      "top5_agree_pct": 100.0,
+      "total_eval_tokens": 296
+    },
+    "weight_bytes": 143025408,
+    "weight_mib": 136.399658203125
+  }
+]

@@ -1,0 +1,10 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 1.29s
+     Running tests/sliced.rs (target/release/build/latent0-engine/8f5df92d7e8b7535/out/sliced-8f5df92d7e8b7535)
+
+running 2 tests
+test a_cheating_cell_is_pinned_and_replaced_alone ... ok
+test three_cells_per_party_hold_only_their_rows_and_match_plaintext ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.30s
+

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T23:17:03.720Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 961.27,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.001,
+      "measurements": [
+        {
+          "elapsed_s": 961.26,
+          "first_delta_s": 961.09,
+          "completion_tokens": 1,
+          "prompt_tokens": 34,
+          "completion_tokens_per_end_to_end_second": 0.001,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "ec784ff6-552a-463a-9d93-1baf50dfca75"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 52.85,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.605,
+      "measurements": [
+        {
+          "elapsed_s": 52.85,
+          "first_delta_s": 10.12,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.605,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, with shorter blue wavelengths being scattered more than longer red wave",
+          "output_chars": 190,
+          "output_sha256": "f18e1bcc6a3ad351d6096ef1507b62f1115a08aef82dedeba2a062aa7798165f",
+          "task_id": "f56666b6-03e7-425d-ba1a-ce222f314b49"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "ec784ff6-552a-463a-9d93-1baf50dfca75",
+    "f56666b6-03e7-425d-ba1a-ce222f314b49"
+  ]
+}

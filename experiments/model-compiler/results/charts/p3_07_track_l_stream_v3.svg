@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480" style="background:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Track L: Self-Contained .latent v3 In-Binary Chunk-Streaming (Isolated VmHWM vs Decode Speed)</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">Zero external files: every layer streams directly out of the compiled executable under strict RAM budgets (1.5B, 7B, 72B)</text>
+  <rect x="80" y="82" width="850" height="330" fill="#1e293b" stroke="#334155"/>
+  <text x="90" y="104.0" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64 | Resident (bud=0M)</text>
+  <rect x="395" y="93.0" width="57" height="15" rx="3" fill="#38bdf8"/>
+  <text x="459" y="104.0" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=706M / File=771M | 34.73 t/s</text>
+  <text x="90" y="131.5" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64 | MmapEvict (bud=0M)</text>
+  <rect x="395" y="120.5" width="16" height="15" rx="3" fill="#22c55e"/>
+  <text x="418" y="131.5" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=201M / File=771M | 31.95 t/s</text>
+  <text x="90" y="159.0" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64 | PreadRing (bud=0M)</text>
+  <rect x="395" y="148.0" width="18" height="15" rx="3" fill="#22c55e"/>
+  <text x="420" y="159.0" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=234M / File=771M | 5.80 t/s</text>
+  <text x="90" y="186.5" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64 | PreadRing (bud=0M)</text>
+  <rect x="395" y="175.5" width="18" height="15" rx="3" fill="#22c55e"/>
+  <text x="420" y="186.5" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=234M / File=771M | 3.16 t/s</text>
+  <text x="90" y="214.0" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64 | Hybrid { ram_budget</text>
+  <rect x="395" y="203.0" width="30" height="15" rx="3" fill="#22c55e"/>
+  <text x="432" y="214.0" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=379M / File=771M | 3.61 t/s</text>
+  <text x="90" y="241.5" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64 | Hybrid { ram_budget</text>
+  <rect x="395" y="230.5" width="51" height="15" rx="3" fill="#38bdf8"/>
+  <text x="453" y="241.5" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=634M / File=771M | 5.13 t/s</text>
+  <text x="90" y="269.0" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64-zstd3 | ZstdRing (bud</text>
+  <rect x="395" y="258.0" width="30" height="15" rx="3" fill="#22c55e"/>
+  <text x="432" y="269.0" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=371M / File=754M | 2.76 t/s</text>
+  <text x="90" y="296.5" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64-zstd3 | ZstdRing (bud</text>
+  <rect x="395" y="285.5" width="30" height="15" rx="3" fill="#22c55e"/>
+  <text x="432" y="296.5" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=371M / File=754M | 2.00 t/s</text>
+  <text x="90" y="324.0" fill="#e2e8f0" font-size="10.5">qwen25-1.5b-bp3g64-zstd3 | Hybrid { ram_</text>
+  <rect x="395" y="313.0" width="62" height="15" rx="3" fill="#f59e0b"/>
+  <text x="464" y="324.0" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=770M / File=754M | 3.26 t/s</text>
+  <text x="90" y="351.5" fill="#e2e8f0" font-size="10.5">qwen25-72b-q4fast-gt-30gb-ram | PreadRin</text>
+  <rect x="395" y="340.5" width="136" height="15" rx="3" fill="#22c55e"/>
+  <text x="538" y="351.5" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=1684M / File=39022M | 0.08 t/s</text>
+  <text x="90" y="379.0" fill="#e2e8f0" font-size="10.5">qwen25-72b-q4fast-gt-30gb-ram | MmapEvic</text>
+  <rect x="395" y="368.0" width="59" height="15" rx="3" fill="#22c55e"/>
+  <text x="461" y="379.0" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=740M / File=39022M | 0.06 t/s</text>
+  <text x="90" y="406.5" fill="#e2e8f0" font-size="10.5">qwen25-72b-q4fast-gt-30gb-ram | Hybrid {</text>
+  <rect x="395" y="395.5" width="365" height="15" rx="3" fill="#22c55e"/>
+  <text x="767" y="406.5" fill="#f8fafc" font-size="10.5" font-weight="700">VmHWM=4510M / File=39022M | 0.08 t/s</text>
+  <text x="80" y="452" fill="#22c55e" font-size="12">Green = VmHWM &lt; 50% of binary size (true sub-RAM in-binary chunk streaming!) | Measured in fresh isolated subprocesses</text>
+</svg>

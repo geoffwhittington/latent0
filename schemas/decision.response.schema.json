@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latent0.com/schemas/decision.response.json",
+  "title": "POST /v1/decisions response",
+  "type": "object",
+  "properties": {
+    "id": {"type": "string"},
+    "object": {"const": "decision"},
+    "created": {"type": "integer"},
+    "model": {"type": "string"},
+    "decision": {"type": "string", "description": "always exactly one of the request's options"},
+    "reason": {"type": "string"},
+    "options": {"type": "array", "items": {"type": "string"}},
+    "usage": {"type": "object", "properties": {"prompt_tokens": {"type": "integer"}, "completion_tokens": {"type": "integer"}, "total_tokens": {"type": "integer"}}},
+    "latent0": {"type": "object", "properties": {"verified": {"const": true}, "job_id": {"type": "string"}, "receipts_verified": {"type": "integer"}, "receipts_rejected": {"type": "integer"}, "round_trips": {"type": "integer"}}}
+  },
+  "required": ["object", "model", "decision", "options", "latent0"]
+}

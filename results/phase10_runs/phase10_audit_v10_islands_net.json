@@ -1,0 +1,569 @@
+{
+  "truncation_audit": {
+    "small_ring_exhaustive_pairs_checked": 108544,
+    "small_ring_wrap_failures": 0,
+    "small_ring_max_lsb_error": 1,
+    "large_ring_2pc_adversarial_trials": 50720,
+    "large_ring_2pc_wrap_failures": 0,
+    "large_ring_2pc_max_lsb_error": 1,
+    "large_ring_rss3p_adversarial_trials": 50000,
+    "large_ring_rss3p_wrap_failures": 0,
+    "large_ring_rss3p_max_lsb_error": 2,
+    "formally_sound_within_output_ring": true
+  },
+  "rlwe_security_estimates": [
+    {
+      "ring_degree_n": 4096,
+      "log2_q": 88,
+      "secret_dist": "ternary {-1,0,+1}",
+      "sigma": 3.2,
+      "est_bkz_blocksize_beta": 459,
+      "classical_bdgl16_gate_bits": 150.428,
+      "classical_core_svp_bits": 134.028,
+      "quantum_core_svp_bits": 121.635,
+      "meets_128bit_classical_bdgl16": true,
+      "meets_128bit_classical_core_svp": true,
+      "meets_128bit_quantum_core_svp": false,
+      "honest_verdict": "Meets >=128-bit HE-Std BDGL16 (150.4b), but CoreSVP-C=134.0b & CoreSVP-Q=121.6b (<128b PQ) -> upgrade to N=8192 for >=128b quantum Core-SVP!"
+    },
+    {
+      "ring_degree_n": 4096,
+      "log2_q": 100,
+      "secret_dist": "ternary {-1,0,+1}",
+      "sigma": 3.2,
+      "est_bkz_blocksize_beta": 382,
+      "classical_bdgl16_gate_bits": 127.94399999999999,
+      "classical_core_svp_bits": 111.544,
+      "quantum_core_svp_bits": 101.23,
+      "meets_128bit_classical_bdgl16": false,
+      "meets_128bit_classical_core_svp": false,
+      "meets_128bit_quantum_core_svp": false,
+      "honest_verdict": "BELOW 128-bit classical (127.9b) — NOT recommended for production!"
+    },
+    {
+      "ring_degree_n": 4096,
+      "log2_q": 109,
+      "secret_dist": "ternary {-1,0,+1}",
+      "sigma": 3.2,
+      "est_bkz_blocksize_beta": 336,
+      "classical_bdgl16_gate_bits": 114.512,
+      "classical_core_svp_bits": 98.112,
+      "quantum_core_svp_bits": 89.04,
+      "meets_128bit_classical_bdgl16": false,
+      "meets_128bit_classical_core_svp": false,
+      "meets_128bit_quantum_core_svp": false,
+      "honest_verdict": "BELOW 128-bit classical (114.5b) — NOT recommended for production!"
+    },
+    {
+      "ring_degree_n": 8192,
+      "log2_q": 100,
+      "secret_dist": "ternary {-1,0,+1}",
+      "sigma": 3.2,
+      "est_bkz_blocksize_beta": 975,
+      "classical_bdgl16_gate_bits": 301.09999999999997,
+      "classical_core_svp_bits": 284.7,
+      "quantum_core_svp_bits": 258.375,
+      "meets_128bit_classical_bdgl16": true,
+      "meets_128bit_classical_core_svp": true,
+      "meets_128bit_quantum_core_svp": true,
+      "honest_verdict": "Meets >=128-bit ALL models: BDGL16=301.1b, CoreSVP-C=284.7b, CoreSVP-Q=258.4b"
+    },
+    {
+      "ring_degree_n": 8192,
+      "log2_q": 160,
+      "secret_dist": "ternary {-1,0,+1}",
+      "sigma": 3.2,
+      "est_bkz_blocksize_beta": 515,
+      "classical_bdgl16_gate_bits": 166.78,
+      "classical_core_svp_bits": 150.38,
+      "quantum_core_svp_bits": 136.475,
+      "meets_128bit_classical_bdgl16": true,
+      "meets_128bit_classical_core_svp": true,
+      "meets_128bit_quantum_core_svp": true,
+      "honest_verdict": "Meets >=128-bit ALL models: BDGL16=166.8b, CoreSVP-C=150.4b, CoreSVP-Q=136.5b"
+    },
+    {
+      "ring_degree_n": 8192,
+      "log2_q": 180,
+      "secret_dist": "ternary {-1,0,+1}",
+      "sigma": 3.2,
+      "est_bkz_blocksize_beta": 435,
+      "classical_bdgl16_gate_bits": 143.42,
+      "classical_core_svp_bits": 127.02,
+      "quantum_core_svp_bits": 115.275,
+      "meets_128bit_classical_bdgl16": true,
+      "meets_128bit_classical_core_svp": false,
+      "meets_128bit_quantum_core_svp": false,
+      "honest_verdict": "Meets >=128-bit HE-Std BDGL16 (143.4b), but CoreSVP-C=127.0b & CoreSVP-Q=115.3b (<128b PQ) -> upgrade to N=8192 for >=128b quantum Core-SVP!"
+    }
+  ],
+  "compact_v10_exact_pretrained": [
+    {
+      "model_name": "SmolLM2-135M",
+      "seq_len": 16,
+      "num_layers": 30,
+      "online_wire_bytes_both_dirs": 3979920,
+      "online_wire_mb": 3.97992,
+      "sequential_rounds": 720,
+      "offline_prep_bytes": 142547160,
+      "wall_ms": 898.5818869999999,
+      "tok_s_0ms": 1.112864630889227,
+      "hidden_cosine_vs_fp64": 0.25762154841368334,
+      "max_abs_err_vs_fp64": 126.08790988498296,
+      "outlier_safe_verified": true,
+      "coordinator_data_plane_bytes": 0,
+      "breakdown_bytes": {
+        "kv_append_and_qk_aby2": 460800,
+        "pv_aby2_and_o_proj": 345600,
+        "rmsnorm_post_v10_u64": 277440,
+        "rmsnorm_pre_v10_u64": 277440,
+        "scores_trunc": 69120,
+        "softmax_exact": 706320,
+        "swiglu_dcf17_u32": 1105920,
+        "swiglu_mul_u32": 737280
+      },
+      "breakdown_rounds": {
+        "kv_append_and_qk_aby2": 30,
+        "pv_aby2_and_o_proj": 60,
+        "rmsnorm_post_v10_u64": 90,
+        "rmsnorm_pre_v10_u64": 90,
+        "scores_trunc": 30,
+        "softmax_exact": 330,
+        "swiglu_dcf17_u32": 60,
+        "swiglu_mul_u32": 30
+      }
+    },
+    {
+      "model_name": "SmolLM2-360M",
+      "seq_len": 16,
+      "num_layers": 32,
+      "online_wire_bytes_both_dirs": 7074048,
+      "online_wire_mb": 7.074048,
+      "sequential_rounds": 768,
+      "offline_prep_bytes": 253180544,
+      "wall_ms": 1543.651052,
+      "tok_s_0ms": 0.647814801605823,
+      "hidden_cosine_vs_fp64": 0.9932675056402633,
+      "max_abs_err_vs_fp64": 42.89901439367759,
+      "outlier_safe_verified": true,
+      "coordinator_data_plane_bytes": 0,
+      "breakdown_bytes": {
+        "kv_append_and_qk_aby2": 819200,
+        "pv_aby2_and_o_proj": 614400,
+        "rmsnorm_post_v10_u64": 492544,
+        "rmsnorm_pre_v10_u64": 492544,
+        "scores_trunc": 122880,
+        "softmax_exact": 1255680,
+        "swiglu_dcf17_u32": 1966080,
+        "swiglu_mul_u32": 1310720
+      },
+      "breakdown_rounds": {
+        "kv_append_and_qk_aby2": 32,
+        "pv_aby2_and_o_proj": 64,
+        "rmsnorm_post_v10_u64": 96,
+        "rmsnorm_pre_v10_u64": 96,
+        "scores_trunc": 32,
+        "softmax_exact": 352,
+        "swiglu_dcf17_u32": 64,
+        "swiglu_mul_u32": 32
+      }
+    },
+    {
+      "model_name": "Qwen2.5-1.5B",
+      "seq_len": 16,
+      "num_layers": 28,
+      "online_wire_bytes_both_dirs": 14069888,
+      "online_wire_mb": 14.069888,
+      "sequential_rounds": 672,
+      "offline_prep_bytes": 750628144,
+      "wall_ms": 4112.514308,
+      "tok_s_0ms": 0.24316024823420507,
+      "hidden_cosine_vs_fp64": 0.0,
+      "max_abs_err_vs_fp64": 0.0,
+      "outlier_safe_verified": true,
+      "coordinator_data_plane_bytes": 0,
+      "breakdown_bytes": {
+        "kv_append_and_qk_aby2": 917504,
+        "pv_aby2_and_o_proj": 774144,
+        "rmsnorm_post_v10_u64": 689024,
+        "rmsnorm_pre_v10_u64": 689024,
+        "scores_trunc": 86016,
+        "softmax_exact": 878976,
+        "swiglu_dcf17_u32": 6021120,
+        "swiglu_mul_u32": 4014080
+      },
+      "breakdown_rounds": {
+        "kv_append_and_qk_aby2": 28,
+        "pv_aby2_and_o_proj": 56,
+        "rmsnorm_post_v10_u64": 84,
+        "rmsnorm_pre_v10_u64": 84,
+        "scores_trunc": 28,
+        "softmax_exact": 308,
+        "swiglu_dcf17_u32": 56,
+        "swiglu_mul_u32": 28
+      }
+    },
+    {
+      "model_name": "Qwen2.5-7B",
+      "seq_len": 16,
+      "num_layers": 28,
+      "online_wire_bytes_both_dirs": 30552704,
+      "online_wire_mb": 30.552704,
+      "sequential_rounds": 672,
+      "offline_prep_bytes": 1589642544,
+      "wall_ms": 11703.858092,
+      "tok_s_0ms": 0.0854419108758278,
+      "hidden_cosine_vs_fp64": 0.0,
+      "max_abs_err_vs_fp64": 0.0,
+      "outlier_safe_verified": true,
+      "coordinator_data_plane_bytes": 0,
+      "breakdown_bytes": {
+        "kv_append_and_qk_aby2": 2064384,
+        "pv_aby2_and_o_proj": 1806336,
+        "rmsnorm_post_v10_u64": 1606528,
+        "rmsnorm_pre_v10_u64": 1606528,
+        "scores_trunc": 200704,
+        "softmax_exact": 2050944,
+        "swiglu_dcf17_u32": 12730368,
+        "swiglu_mul_u32": 8486912
+      },
+      "breakdown_rounds": {
+        "kv_append_and_qk_aby2": 28,
+        "pv_aby2_and_o_proj": 56,
+        "rmsnorm_post_v10_u64": 84,
+        "rmsnorm_pre_v10_u64": 84,
+        "scores_trunc": 28,
+        "softmax_exact": 308,
+        "swiglu_dcf17_u32": 56,
+        "swiglu_mul_u32": 28
+      }
+    }
+  ],
+  "island_plans": [
+    {
+      "model_id": "Qwen2.5-7B",
+      "total_layers": 28,
+      "stages": [
+        {
+          "stage_idx": 0,
+          "layer_start": 0,
+          "layer_end": 28,
+          "island_id": "isl-fra-1",
+          "metro_region": "eu-central",
+          "protocol": "compact_mpc2_p",
+          "assigned_workers": [
+            "isl-fra-1-w0",
+            "isl-fra-1-w1"
+          ],
+          "assigned_operators": [
+            "op-a",
+            "op-b"
+          ],
+          "share_refresh_before_handoff": false,
+          "conversion_on_entry": null
+        }
+      ],
+      "est_cross_island_wan_hops": 0,
+      "est_cross_island_wire_bytes": 0,
+      "est_intra_island_rtt_penalty_ms": 120.96,
+      "coordinator_data_plane_bytes": 0,
+      "global_operator_threshold_verified": true
+    },
+    {
+      "model_id": "Qwen2.5-7B",
+      "total_layers": 28,
+      "stages": [
+        {
+          "stage_idx": 0,
+          "layer_start": 0,
+          "layer_end": 7,
+          "island_id": "isl-fra-1",
+          "metro_region": "eu-central",
+          "protocol": "compact_mpc2_p",
+          "assigned_workers": [
+            "isl-fra-1-w0",
+            "isl-fra-1-w1"
+          ],
+          "assigned_operators": [
+            "op-a",
+            "op-b"
+          ],
+          "share_refresh_before_handoff": true,
+          "conversion_on_entry": null
+        },
+        {
+          "stage_idx": 1,
+          "layer_start": 7,
+          "layer_end": 14,
+          "island_id": "isl-ams-1",
+          "metro_region": "eu-west",
+          "protocol": "compact_mpc2_p",
+          "assigned_workers": [
+            "isl-ams-1-w0",
+            "isl-ams-1-w1"
+          ],
+          "assigned_operators": [
+            "op-d",
+            "op-e"
+          ],
+          "share_refresh_before_handoff": true,
+          "conversion_on_entry": null
+        },
+        {
+          "stage_idx": 2,
+          "layer_start": 14,
+          "layer_end": 21,
+          "island_id": "isl-lon-1",
+          "metro_region": "uk-south",
+          "protocol": "compact_mpc2_p",
+          "assigned_workers": [
+            "isl-lon-1-w0",
+            "isl-lon-1-w1"
+          ],
+          "assigned_operators": [
+            "op-g",
+            "op-h"
+          ],
+          "share_refresh_before_handoff": true,
+          "conversion_on_entry": null
+        },
+        {
+          "stage_idx": 3,
+          "layer_start": 21,
+          "layer_end": 28,
+          "island_id": "isl-dub-1",
+          "metro_region": "eu-north",
+          "protocol": "compact_mpc2_p",
+          "assigned_workers": [
+            "isl-dub-1-w0",
+            "isl-dub-1-w1"
+          ],
+          "assigned_operators": [
+            "op-j",
+            "op-k"
+          ],
+          "share_refresh_before_handoff": false,
+          "conversion_on_entry": null
+        }
+      ],
+      "est_cross_island_wan_hops": 3,
+      "est_cross_island_wire_bytes": 172608,
+      "est_intra_island_rtt_penalty_ms": 159.6,
+      "coordinator_data_plane_bytes": 0,
+      "global_operator_threshold_verified": true
+    },
+    {
+      "model_id": "Qwen2.5-7B",
+      "total_layers": 28,
+      "stages": [
+        {
+          "stage_idx": 0,
+          "layer_start": 0,
+          "layer_end": 14,
+          "island_id": "isl-fra-1",
+          "metro_region": "eu-central",
+          "protocol": "compact_mpc2_p",
+          "assigned_workers": [
+            "isl-fra-1-w0",
+            "isl-fra-1-w1"
+          ],
+          "assigned_operators": [
+            "op-a",
+            "op-b"
+          ],
+          "share_refresh_before_handoff": true,
+          "conversion_on_entry": null
+        },
+        {
+          "stage_idx": 1,
+          "layer_start": 14,
+          "layer_end": 28,
+          "island_id": "isl-ams-1",
+          "metro_region": "eu-west",
+          "protocol": "rss3_p_zero_dealer",
+          "assigned_workers": [
+            "isl-ams-1-w0",
+            "isl-ams-1-w1",
+            "isl-ams-1-w2"
+          ],
+          "assigned_operators": [
+            "op-d",
+            "op-e",
+            "op-f"
+          ],
+          "share_refresh_before_handoff": false,
+          "conversion_on_entry": "2pc_to_rss3p"
+        }
+      ],
+      "est_cross_island_wan_hops": 1,
+      "est_cross_island_wire_bytes": 57536,
+      "est_intra_island_rtt_penalty_ms": 134.4,
+      "coordinator_data_plane_bytes": 0,
+      "global_operator_threshold_verified": true
+    }
+  ],
+  "live_local_tcp_sweep": [
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.1,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 156.047923,
+      "measured_tok_s": 6.408287792462319
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.2,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 171.372168,
+      "measured_tok_s": 5.835253248357108
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 0.5,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 318.43557500000003,
+      "measured_tok_s": 3.1403526443300183
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 1.0,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 559.758685,
+      "measured_tok_s": 1.7864841168118721
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 5.0,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 1352.804822,
+      "measured_tok_s": 0.7392049346199033
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 15.0,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 3170.737924,
+      "measured_tok_s": 0.31538399702819464
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 30.0,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 5891.766063,
+      "measured_tok_s": 0.169728395409307
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-5L-slice (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 50.0,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.334848,
+      "rounds": 31,
+      "measured_wall_ms": 1632.9850769999998,
+      "measured_tok_s": 0.6123754675315995
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-5L-slice (FullCryptoFriendly)",
+      "protocol": "CompactMpcV9_FullCryptoFriendly",
+      "rtt_ms": 100.0,
+      "jitter_pct": 0,
+      "bw_mbps": 1000.0,
+      "wire_mb": 0.334848,
+      "rounds": 31,
+      "measured_wall_ms": 3179.034434,
+      "measured_tok_s": 0.314560921173086
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full",
+      "protocol": "CompactMpcV9_FullCryptoFriendly_jitter15pct",
+      "rtt_ms": 0.2,
+      "jitter_pct": 15,
+      "bw_mbps": 100.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 247.038148,
+      "measured_tok_s": 4.047957807714782
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full",
+      "protocol": "CompactMpcV9_FullCryptoFriendly_jitter15pct",
+      "rtt_ms": 0.2,
+      "jitter_pct": 15,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 177.146111,
+      "measured_tok_s": 5.645057598808929
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full",
+      "protocol": "CompactMpcV9_FullCryptoFriendly_jitter15pct",
+      "rtt_ms": 0.2,
+      "jitter_pct": 15,
+      "bw_mbps": 10000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 162.78597,
+      "measured_tok_s": 6.143035545385146
+    },
+    {
+      "measurement_class": "local_host_os_tcp_controlled_emulation",
+      "model": "SmolLM2-135M-30L-full",
+      "protocol": "CompactMpcV9_FullCryptoFriendly_jitter15pct",
+      "rtt_ms": 5.0,
+      "jitter_pct": 15,
+      "bw_mbps": 1000.0,
+      "wire_mb": 1.986048,
+      "rounds": 181,
+      "measured_wall_ms": 1354.6570259999999,
+      "measured_tok_s": 0.7381942298360029
+    }
+  ],
+  "tcp_disconnect_failover": {
+    "disconnect_detected": true,
+    "reconnect_and_retry_succeeded": true,
+    "failover_recovery_ms": 374.152398,
+    "exact_match_after_failover": true
+  }
+}

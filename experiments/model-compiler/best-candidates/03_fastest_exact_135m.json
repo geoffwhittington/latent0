@@ -1,0 +1,13 @@
+{
+  "id": "bp4_exact_fused",
+  "group": "Phase 2 Exact Bitplane",
+  "total_mib": 72.27,
+  "total_bpw": 4.51,
+  "heldout_ppl": 17.591,
+  "kl_div": 0.3349,
+  "top1_pct": 72.6,
+  "top5_pct": 97.6,
+  "decode_1t_tps": 104.7,
+  "decode_4t_tps": 212.7,
+  "compile_s": 9.0
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latent0.com/schemas/decision.request.json",
+  "title": "POST /v1/decisions request",
+  "type": "object",
+  "properties": {
+    "input": {
+      "description": "The situation: a string, or OpenAI chat messages (content may include one image_url data URL part)",
+      "oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "object"}}]
+    },
+    "options": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}, "minItems": 2, "maxItems": 64, "uniqueItems": true},
+    "explain": {"type": "boolean", "default": false, "description": "also return a short reason (generated before the choice)"},
+    "instructions": {"type": "string"},
+    "image": {"type": "string", "description": "data:image/png|jpeg;base64,... (vision-language models)"},
+    "max_tokens": {"type": "integer", "minimum": 8, "maximum": 1024}
+  },
+  "required": ["input", "options"],
+  "additionalProperties": false
+}

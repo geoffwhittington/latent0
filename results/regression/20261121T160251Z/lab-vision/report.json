@@ -1,0 +1,38 @@
+{
+ "task": "vision-smoke",
+ "goal": "Private image understanding: the vision tower runs on the client, the decoder on verified workers. Synthetic images only.",
+ "started": "2026-11-21T16:30:58.407Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "describe-checkerboard",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolVLM-256M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "color-object",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolVLM-256M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "shape-decision",
+   "kind": "decision",
+   "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolVLM-256M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  }
+ ],
+ "finished": "2026-11-21T16:33:59.793Z",
+ "failures": 3
+}

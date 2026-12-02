@@ -1,0 +1,55 @@
+Registered worker-7ffe5876dec8 with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795323207539,
+  "registered_at_unix_ms": 1795323207539,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:4",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:206158430208",
+      "operator:op2",
+      "mem:402653184",
+      "threads:4",
+      "verified-id:w-ea3726ca81ca772b"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-7ffe5876dec8/session",
+    "max_cache_bytes": 206158430208,
+    "max_memory_bytes": 1610612736,
+    "max_threads": 4,
+    "platform": "linux-x86_64",
+    "public_key": "7ffe5876dec8c874f2aec4ce428d31f54c62419810e6fc003ac9565cfcd8eb5f",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-7ffe5876dec8"
+  },
+  "relay_connected": false
+}
+Linked worker worker-7ffe5876dec8 to account 2ca1529b-f664-4db3-b907-94815e1690fc: "online"
+Worker worker-7ffe5876dec8 starting; Ctrl-C stops it
+connected to account API worker event stream
+shared shard store over its limit (216680130560 + 0 > 2147483648 bytes): shards in use are kept
+[party 0] preloaded the last signed piece in 1.2s
+worker active at ws://127.0.0.1:18788/v1/workers/worker-7ffe5876dec8/session (in-process party host)
+shared shard store over its limit (216680130560 + 0 > 2147483648 bytes): shards in use are kept
+[party 0] preloaded the last signed piece in 0.3s
+shared shard store over its limit (216680130560 + 0 > 2147483648 bytes): shards in use are kept
+[party 0] preloaded the last signed piece in 0.3s
+shared shard store over its limit (216680130560 + 0 > 2147483648 bytes): shards in use are kept
+[party 0] preloaded the last signed piece in 0.3s
+shared shard store over its limit (216797321960 + 2275310800 > 2147483648 bytes): shards in use are kept
+shared shard store over its limit (216864331160 + 2067706800 > 2147483648 bytes): shards in use are kept
+shared shard store over its limit (216864331160 + 2241856000 > 2147483648 bytes): shards in use are kept
+shared shard store over its limit (217203884240 + 2275310800 > 2147483648 bytes): shards in use are kept
+[party 0] w-ea3726ca81ca772b job Some([0, 7]): 140 shards (2275.3 MB), cache hits 3190 misses 138, downloaded 266.4 MB, resident 392.0 MB / budget 0.4 GB
+[party 0] w-ea3726ca81ca772b job Some([21, 28]): 127 shards (2067.7 MB), cache hits 3188 misses 127, downloaded 452.4 MB, resident 397.0 MB / budget 0.4 GB
+[party 0] w-ea3726ca81ca772b job Some([14, 21]): 140 shards (2275.3 MB), cache hits 3188 misses 140, downloaded 909.9 MB, resident 392.1 MB / budget 0.4 GB
+[party 0] w-ea3726ca81ca772b job Some([7, 14]): 140 shards (2275.3 MB), cache hits 3188 misses 140, downloaded 50.3 MB, resident 400.5 MB / budget 0.4 GB

@@ -1,0 +1,13 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 1.26s
+     Running tests/bandwidth.rs (target/release/build/latent0-engine/22fedc2145768407/out/bandwidth-22fedc2145768407)
+
+running 5 tests
+test compact_out_of_bound_or_tampered_is_wrong_not_silent ... ok
+test packing_is_lossless ... ok
+test seeded_shamir_reconstructs_from_any_subset ... ok
+test compact_replies_are_exact_within_the_bound ... ok
+test seeded_shamir_full_shares_look_uniform ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

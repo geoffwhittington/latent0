@@ -1,0 +1,203 @@
+{
+  "cpu_model": "Intel Core i7-7820HQ @ 2.90GHz (Kaby Lake 4C/8T, AVX2+FMA+F16C)",
+  "physical_cores": 4,
+  "logical_threads": 8,
+  "measured_benchmarks": [
+    {
+      "level": "L1d (24 KiB)",
+      "buffer_bytes": 24576,
+      "threads": 1,
+      "op": "read_seq",
+      "bw_gbs": 109.3057068377889,
+      "median_ms": 0.00022483730000000002
+    },
+    {
+      "level": "L2 (192 KiB)",
+      "buffer_bytes": 196608,
+      "threads": 1,
+      "op": "read_seq",
+      "bw_gbs": 88.01932675341767,
+      "median_ms": 0.00223369125
+    },
+    {
+      "level": "L3 (6 MiB)",
+      "buffer_bytes": 6291456,
+      "threads": 1,
+      "op": "read_seq",
+      "bw_gbs": 53.018550372329095,
+      "median_ms": 0.11866518333333333
+    },
+    {
+      "level": "L3 (6 MiB)",
+      "buffer_bytes": 6291456,
+      "threads": 4,
+      "op": "read_seq",
+      "bw_gbs": 148.14371088286404,
+      "median_ms": 0.0424686
+    },
+    {
+      "level": "DRAM (256 MiB)",
+      "buffer_bytes": 268435456,
+      "threads": 1,
+      "op": "read_seq",
+      "bw_gbs": 20.874699988503842,
+      "median_ms": 12.859368333333334
+    },
+    {
+      "level": "DRAM (256 MiB)",
+      "buffer_bytes": 268435456,
+      "threads": 2,
+      "op": "read_seq",
+      "bw_gbs": 29.28482953458435,
+      "median_ms": 9.166365666666668
+    },
+    {
+      "level": "DRAM (256 MiB)",
+      "buffer_bytes": 268435456,
+      "threads": 4,
+      "op": "read_seq",
+      "bw_gbs": 33.18797590142577,
+      "median_ms": 8.088334666666666
+    },
+    {
+      "level": "DRAM (256 MiB)",
+      "buffer_bytes": 268435456,
+      "threads": 4,
+      "op": "read_prefetch",
+      "bw_gbs": 33.36423777240185,
+      "median_ms": 8.045604333333333
+    },
+    {
+      "level": "DRAM (256 MiB)",
+      "buffer_bytes": 268435456,
+      "threads": 8,
+      "op": "read_seq",
+      "bw_gbs": 32.03712059654692,
+      "median_ms": 8.378888333333332
+    },
+    {
+      "level": "DRAM",
+      "buffer_bytes": 134217728,
+      "threads": 4,
+      "op": "stream_copy",
+      "bw_gbs": 28.51154209118983,
+      "median_ms": 9.414975
+    },
+    {
+      "level": "DRAM",
+      "buffer_bytes": 134217728,
+      "threads": 4,
+      "op": "stream_triad",
+      "bw_gbs": 22.673423798443334,
+      "median_ms": 17.758817
+    }
+  ],
+  "peak_dram_read_1t_gbs": 20.874699988503842,
+  "peak_dram_read_2t_gbs": 29.28482953458435,
+  "peak_dram_read_4t_gbs": 33.36423777240185,
+  "peak_dram_read_8t_gbs": 32.03712059654692,
+  "stream_copy_4t_gbs": 28.51154209118983,
+  "stream_triad_4t_gbs": 22.673423798443334,
+  "nvme_seq_read_gbs": 3.000483825588191,
+  "model_roofline": [
+    {
+      "model": "SmolLM2-135M",
+      "config": "q4_mse_fused (4.51 bpw)",
+      "active_bytes_per_token": 75780000,
+      "kv_cache_bytes_at_64": 2949120,
+      "measured_decode_4t_tps": 191.6,
+      "effective_bw_gbs": 15.084499392,
+      "theoretical_ceiling_tps": 423.7852242270948,
+      "pct_of_dram_ceiling": 45.21158101947577,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "SmolLM2-135M",
+      "config": "bp4_exact_fused (4.51 bpw)",
+      "active_bytes_per_token": 75780000,
+      "kv_cache_bytes_at_64": 2949120,
+      "measured_decode_4t_tps": 212.7,
+      "effective_bw_gbs": 16.745683824,
+      "theoretical_ceiling_tps": 423.7852242270948,
+      "pct_of_dram_ceiling": 50.190518177674825,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "SmolLM2-135M",
+      "config": "stair_l375_bp4h (3.92 bpw)",
+      "active_bytes_per_token": 65945000,
+      "kv_cache_bytes_at_64": 2949120,
+      "measured_decode_4t_tps": 214.6,
+      "effective_bw_gbs": 14.784678152,
+      "theoretical_ceiling_tps": 484.2828063178955,
+      "pct_of_dram_ceiling": 44.31295044968644,
+      "regime": "Compute/sync-bound"
+    },
+    {
+      "model": "SmolLM2-360M",
+      "config": "q4_mse_fused (4.50 bpw)",
+      "active_bytes_per_token": 203740000,
+      "kv_cache_bytes_at_64": 5242880,
+      "measured_decode_4t_tps": 85.7,
+      "effective_bw_gbs": 17.909832816,
+      "theoretical_ceiling_tps": 159.6505789010174,
+      "pct_of_dram_ceiling": 53.67973018947435,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "SmolLM2-360M",
+      "config": "bp4_exact_fused (4.50 bpw)",
+      "active_bytes_per_token": 203740000,
+      "kv_cache_bytes_at_64": 5242880,
+      "measured_decode_4t_tps": 91.8,
+      "effective_bw_gbs": 19.184628384,
+      "theoretical_ceiling_tps": 159.6505789010174,
+      "pct_of_dram_ceiling": 57.50057446200403,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "SmolLM2-360M",
+      "config": "b3_bal_gptq_tiedqr (3.64 bpw)",
+      "active_bytes_per_token": 164420000,
+      "kv_cache_bytes_at_64": 5242880,
+      "measured_decode_4t_tps": 100.5,
+      "effective_bw_gbs": 17.05111944,
+      "theoretical_ceiling_tps": 196.65019108718332,
+      "pct_of_dram_ceiling": 51.10597627410599,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "Qwen2.5-1.5B",
+      "config": "q4_mse_fused (4.50 bpw)",
+      "active_bytes_per_token": 868640000,
+      "kv_cache_bytes_at_64": 3670016,
+      "measured_decode_4t_tps": 17.7,
+      "effective_bw_gbs": 15.4398872832,
+      "theoretical_ceiling_tps": 38.24814247278098,
+      "pct_of_dram_ceiling": 46.276757132966864,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "Qwen2.5-1.5B",
+      "config": "bp4_exact_fused (4.50 bpw)",
+      "active_bytes_per_token": 868640000,
+      "kv_cache_bytes_at_64": 3670016,
+      "measured_decode_4t_tps": 25.7,
+      "effective_bw_gbs": 22.418367411200002,
+      "theoretical_ceiling_tps": 38.24814247278098,
+      "pct_of_dram_ceiling": 67.19280555464681,
+      "regime": "Mixed DRAM+compute"
+    },
+    {
+      "model": "Qwen2.5-1.5B",
+      "config": "bp3_bal_fused (3.65 bpw)",
+      "active_bytes_per_token": 704850000,
+      "kv_cache_bytes_at_64": 3670016,
+      "measured_decode_4t_tps": 32.1,
+      "effective_bw_gbs": 22.743492513600003,
+      "theoretical_ceiling_tps": 47.09004265082308,
+      "pct_of_dram_ceiling": 68.16727739667684,
+      "regime": "Mixed DRAM+compute"
+    }
+  ]
+}

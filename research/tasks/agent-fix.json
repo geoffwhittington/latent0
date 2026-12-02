@@ -1,0 +1,52 @@
+{
+  "name": "agent-fix",
+  "goal": "Can `latent0 do` with Qwen2.5-1.5B really fix a one-line bug (checked by running the test, not by the agent's claim)? 0.5B failed this (results/e2e_2026-11-21/do-agent.md).",
+  "models": [
+    "Qwen/Qwen2.5-1.5B-Instruct"
+  ],
+  "stack": {
+    "workers": 3,
+    "mem_mib": 7168,
+    "threads": 2
+  },
+  "defaults": {
+    "repeat": 1,
+    "compare_plaintext": false
+  },
+  "cases": [
+    {
+      "id": "fix-add-1.5b",
+      "kind": "do",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "max_steps": 10,
+      "fixture": {
+        "calc.py": "def add(a, b):\n    return a - b\n",
+        "test_calc.py": "from calc import add\nassert add(2, 3) == 5\nprint('ok')\n"
+      },
+      "task": "calc.py has a bug: add returns a - b. Fix it so add returns a + b, then run python3 test_calc.py.",
+      "check": "python3 test_calc.py",
+      "repeat": 2,
+      "check_files": [
+        "test_calc.py"
+      ],
+      "timeout_s": 3600
+    },
+    {
+      "id": "decide-1.5b",
+      "kind": "decision",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?",
+      "options": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "explain": true,
+      "expect": {
+        "decision": "east",
+        "receipts_rejected": 0
+      }
+    }
+  ]
+}

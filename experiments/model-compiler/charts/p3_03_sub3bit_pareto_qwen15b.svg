@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" style="background:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Sub-3-Bit & Calibrated Bitplane Pareto Frontier: Qwen2.5-1.5B-Instruct</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">Held-out Perplexity (lower is better) vs Total Model Size (MiB) — comparing Latent0 compiled vs llama.cpp GGUF</text>
+  <rect x="80" y="82" width="830" height="325" fill="#1e293b" stroke="#334155"/>
+  <line x1="166.5" y1="82" x2="166.5" y2="407" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="166.5" y="427" text-anchor="middle" fill="#94a3b8" font-size="11">550 MiB</text>
+  <line x1="339.4" y1="82" x2="339.4" y2="407" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="339.4" y="427" text-anchor="middle" fill="#94a3b8" font-size="11">650 MiB</text>
+  <line x1="512.3" y1="82" x2="512.3" y2="407" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="512.3" y="427" text-anchor="middle" fill="#94a3b8" font-size="11">750 MiB</text>
+  <line x1="685.2" y1="82" x2="685.2" y2="407" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="685.2" y="427" text-anchor="middle" fill="#94a3b8" font-size="11">850 MiB</text>
+  <line x1="858.1" y1="82" x2="858.1" y2="407" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="858.1" y="427" text-anchor="middle" fill="#94a3b8" font-size="11">950 MiB</text>
+  <line x1="80" y1="390.8" x2="910" y2="390.8" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="70" y="394.8" text-anchor="end" fill="#94a3b8" font-size="11">8</text>
+  <line x1="80" y1="358.2" x2="910" y2="358.2" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="70" y="362.2" text-anchor="end" fill="#94a3b8" font-size="11">10</text>
+  <line x1="80" y1="325.8" x2="910" y2="325.8" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="70" y="329.8" text-anchor="end" fill="#94a3b8" font-size="11">12</text>
+  <line x1="80" y1="260.8" x2="910" y2="260.8" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="70" y="264.8" text-anchor="end" fill="#94a3b8" font-size="11">16</text>
+  <line x1="80" y1="195.8" x2="910" y2="195.8" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="70" y="199.8" text-anchor="end" fill="#94a3b8" font-size="11">20</text>
+  <line x1="80" y1="130.8" x2="910" y2="130.8" stroke="#334155" stroke-dasharray="3,4"/>
+  <text x="70" y="134.8" text-anchor="end" fill="#94a3b8" font-size="11">24</text>
+  <rect x="836.5" y="370.8" width="10" height="10" fill="#94a3b8"/>
+  <text x="849.5" y="379.8" fill="#cbd5e1" font-size="11">llama Q4_K_M (8.92)</text>
+  <rect x="752.1" y="388.2" width="10" height="10" fill="#94a3b8"/>
+  <text x="765.1" y="397.2" fill="#cbd5e1" font-size="11">llama Q4_0 (7.85)</text>
+  <rect x="569.5" y="364.9" width="10" height="10" fill="#94a3b8"/>
+  <text x="582.5" y="373.9" fill="#cbd5e1" font-size="11">llama Q3_K_M (9.28)</text>
+  <rect x="465.3" y="328.4" width="10" height="10" fill="#94a3b8"/>
+  <text x="478.3" y="337.4" fill="#cbd5e1" font-size="11">llama Q3_K_S (11.53)</text>
+  <circle cx="580.3" cy="380.8" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="576.3" y="370.8" fill="#f59e0b" font-size="11" font-weight="600">bp4_g64_rtn (8.61, 27.2t/s)</text>
+  <circle cx="580.3" cy="392.9" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="576.3" y="408.9" fill="#22c55e" font-size="11" font-weight="600">bp4_g64+GPTQ (7.87, 27.2t/s)</text>
+  <circle cx="310.2" cy="191.9" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="306.2" y="181.9" fill="#f59e0b" font-size="11" font-weight="600">bp3_g64_rtn (20.24, 31.8t/s)</text>
+  <circle cx="310.2" cy="358.9" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="306.2" y="374.9" fill="#22c55e" font-size="11" font-weight="600">bp3_g64+GPTQ (9.96, 32.0t/s)</text>
+  <circle cx="310.2" cy="358.9" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="306.2" y="374.9" fill="#22c55e" font-size="11" font-weight="600">bp3_g64_interleaved+GPTQ (9.96, 30.8t/s)</text>
+  <circle cx="276.5" cy="353.1" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="272.5" y="369.1" fill="#22c55e" font-size="11" font-weight="600">bp3_g128+GPTQ (10.32, 31.9t/s)</text>
+  <circle cx="359.0" cy="365.7" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="355.0" y="355.7" fill="#22c55e" font-size="11" font-weight="600">bp3_g64+GPTQ_sp05 (9.54, 30.0t/s)</text>
+  <circle cx="204.2" cy="265.0" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="200.2" y="281.0" fill="#22c55e" font-size="11" font-weight="600">sub3_mixed_285bpw (15.74, 34.3t/s)</text>
+  <circle cx="139.1" cy="109.4" r="6" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="135.1" y="125.4" fill="#22c55e" font-size="11" font-weight="600">sub3_mixed_265bpw (25.31, 36.1t/s)</text>
+  <text x="80" y="458" fill="#22c55e" font-size="12">Green circles = Latent0 Calibrated (QuaRot + Hadamard-Block-GPTQ) | Grey squares = native llama.cpp GGUF | Orange = uncalibrated RTN</text>
+</svg>

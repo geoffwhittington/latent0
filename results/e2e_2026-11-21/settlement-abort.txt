@@ -1,0 +1,6 @@
+  outcome  | charged | prompt_tokens | completion_tokens | attestations |                                                                                                                  paid                                                                                                                   
+-----------+---------+---------------+-------------------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ aborted   |       4 |            42 |                 7 | 3            | [{"credits": 1, "worker_id": "worker-bf793a80eef1", "verified_replies": 493}, {"credits": 1, "worker_id": "worker-b5df26023792", "verified_replies": 493}, {"credits": 1, "worker_id": "worker-d6b11a28458f", "verified_replies": 493}]
+ completed |       4 |            33 |                 8 | 3            | [{"credits": 1, "worker_id": "worker-bf793a80eef1", "verified_replies": 555}, {"credits": 1, "worker_id": "worker-b5df26023792", "verified_replies": 555}, {"credits": 1, "worker_id": "worker-d6b11a28458f", "verified_replies": 555}]
+(2 rows)
+

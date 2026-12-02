@@ -1,0 +1,642 @@
+{
+  "smollm2_135m": [
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "NativeTeacher",
+        "act": "exact_si_lu",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 11.75627459571109,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 0.0,
+      "mean_kl_divergence": 0.0,
+      "top1_agreement_pct": 100.0,
+      "top5_agreement_pct": 100.0,
+      "mean_logit_cosine": 1.0,
+      "quality_budget_bucket": "exact",
+      "per_category_top1_pct": {
+        "code_python": 100.0,
+        "code_rust": 100.0,
+        "factual_geo": 100.0,
+        "instruction": 100.0,
+        "prose_history": 100.0,
+        "prose_science": 100.0,
+        "reasoning_math": 100.0
+      },
+      "est_2pc_rounds_per_layer": 23.0,
+      "est_dcf_keys_per_layer": 1536,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\" Helsinki\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "UniformPolySiLU2_ZeroShot",
+        "act": "uniform_poly_si_lu2",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 17402.04509851069,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 147923.46574023785,
+      "mean_kl_divergence": 7.421994810077436,
+      "top1_agreement_pct": 4.700854700854701,
+      "top5_agreement_pct": 14.957264957264957,
+      "mean_logit_cosine": 0.21656935653040923,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 5.405405405405405,
+        "code_rust": 3.9215686274509802,
+        "factual_geo": 0.0,
+        "instruction": 11.11111111111111,
+        "prose_history": 0.0,
+        "prose_science": 4.3478260869565215,
+        "reasoning_math": 5.0
+      },
+      "est_2pc_rounds_per_layer": 22.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\" \""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "DwrPolySiLU2_RidgeRecovered",
+        "act": "dwr_poly_si_lu2",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": true,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 2221.141616887235,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 18793.243763611554,
+      "mean_kl_divergence": 5.0067184914136655,
+      "top1_agreement_pct": 30.34188034188034,
+      "top5_agreement_pct": 45.72649572649573,
+      "mean_logit_cosine": 0.10522327029536666,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 43.24324324324324,
+        "code_rust": 27.45098039215686,
+        "factual_geo": 27.272727272727273,
+        "instruction": 25.0,
+        "prose_history": 40.0,
+        "prose_science": 21.73913043478261,
+        "reasoning_math": 27.5
+      },
+      "est_2pc_rounds_per_layer": 22.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\" \""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "DwrPolySiLU3_RidgeRecovered",
+        "act": "dwr_poly_si_lu3",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": true,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 871.7768633780373,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 7315.4176672266385,
+      "mean_kl_divergence": 4.183885468765917,
+      "top1_agreement_pct": 30.34188034188034,
+      "top5_agreement_pct": 50.85470085470085,
+      "mean_logit_cosine": 0.1969027420218734,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 37.83783783783784,
+        "code_rust": 35.294117647058826,
+        "factual_geo": 13.636363636363637,
+        "instruction": 22.22222222222222,
+        "prose_history": 44.0,
+        "prose_science": 26.08695652173913,
+        "reasoning_math": 27.5
+      },
+      "est_2pc_rounds_per_layer": 23.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\" H\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "DwrPolySiLU4_RidgeRecovered",
+        "act": "dwr_poly_si_lu4",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": true,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 1877.1612427211317,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 15867.313688010956,
+      "mean_kl_divergence": 4.923348706181548,
+      "top1_agreement_pct": 23.931623931623932,
+      "top5_agreement_pct": 38.034188034188034,
+      "mean_logit_cosine": 0.37232130297931576,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 43.24324324324324,
+        "code_rust": 47.05882352941177,
+        "factual_geo": 0.0,
+        "instruction": 11.11111111111111,
+        "prose_history": 0.0,
+        "prose_science": 13.043478260869565,
+        "reasoning_math": 22.5
+      },
+      "est_2pc_rounds_per_layer": 23.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\"The\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "ConstNormAll_ZeroShot",
+        "act": "exact_si_lu",
+        "attn": "exact_softmax",
+        "norm": "const_norm_all",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 1000000000000.063,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 8506095973235.649,
+      "mean_kl_divergence": 25.52998143655087,
+      "top1_agreement_pct": 0.0,
+      "top5_agreement_pct": 0.0,
+      "mean_logit_cosine": null,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 0.0,
+        "code_rust": 0.0,
+        "factual_geo": 0.0,
+        "instruction": 0.0,
+        "prose_history": 0.0,
+        "prose_science": 0.0,
+        "reasoning_math": 0.0
+      },
+      "est_2pc_rounds_per_layer": 17.0,
+      "est_dcf_keys_per_layer": 1536,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\"ectable\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "HybridConstNormMiddle",
+        "act": "exact_si_lu",
+        "attn": "exact_softmax",
+        "norm": "hybrid_const_norm_middle",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 1000000000000.063,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 8506095973235.649,
+      "mean_kl_divergence": 25.52998143655087,
+      "top1_agreement_pct": 0.0,
+      "top5_agreement_pct": 0.0,
+      "mean_logit_cosine": null,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 0.0,
+        "code_rust": 0.0,
+        "factual_geo": 0.0,
+        "instruction": 0.0,
+        "prose_history": 0.0,
+        "prose_science": 0.0,
+        "reasoning_math": 0.0
+      },
+      "est_2pc_rounds_per_layer": 17.8,
+      "est_dcf_keys_per_layer": 1536,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\"ectable\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "QuadAttn_ZeroShot",
+        "act": "exact_si_lu",
+        "attn": "quad_attn",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 37.42318032248566,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 218.32516345048916,
+      "mean_kl_divergence": 1.1267572479621857,
+      "top1_agreement_pct": 47.43589743589744,
+      "top5_agreement_pct": 82.90598290598291,
+      "mean_logit_cosine": 0.7674812627749396,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 54.054054054054056,
+        "code_rust": 27.45098039215686,
+        "factual_geo": 50.0,
+        "instruction": 38.888888888888886,
+        "prose_history": 64.0,
+        "prose_science": 65.21739130434783,
+        "reasoning_math": 52.5
+      },
+      "est_2pc_rounds_per_layer": 13.0,
+      "est_dcf_keys_per_layer": 1536,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\" Finland\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "QuadAttn_RidgeRecovered",
+        "act": "exact_si_lu",
+        "attn": "quad_attn",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": true
+      },
+      "heldout_perplexity": 104.2923530589461,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 787.1207644043454,
+      "mean_kl_divergence": 2.0944954441871313,
+      "top1_agreement_pct": 35.8974358974359,
+      "top5_agreement_pct": 67.09401709401709,
+      "mean_logit_cosine": 0.7341610579536814,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 29.72972972972973,
+        "code_rust": 31.372549019607842,
+        "factual_geo": 50.0,
+        "instruction": 8.333333333333334,
+        "prose_history": 44.0,
+        "prose_science": 65.21739130434783,
+        "reasoning_math": 42.5
+      },
+      "est_2pc_rounds_per_layer": 13.0,
+      "est_dcf_keys_per_layer": 1536,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\"\\n\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "spec": {
+        "name": "FullCryptoFriendly_Recovered",
+        "act": "dwr_poly_si_lu2",
+        "attn": "quad_attn",
+        "norm": "hybrid_const_norm_middle",
+        "ridge_recover_down": true,
+        "ridge_recover_o": true
+      },
+      "heldout_perplexity": 1000000000000.063,
+      "teacher_perplexity": 11.75627459571109,
+      "perplexity_delta_pct": 8506095973235.649,
+      "mean_kl_divergence": 25.52998143655087,
+      "top1_agreement_pct": 0.0,
+      "top5_agreement_pct": 0.0,
+      "mean_logit_cosine": null,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 0.0,
+        "code_rust": 0.0,
+        "factual_geo": 0.0,
+        "instruction": 0.0,
+        "prose_history": 0.0,
+        "prose_science": 0.0,
+        "reasoning_math": 0.0
+      },
+      "est_2pc_rounds_per_layer": 6.8,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" Helsinki\" vs student=\"ectable\""
+    }
+  ],
+  "smollm2_360m": [
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "NativeTeacher",
+        "act": "exact_si_lu",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 7.672967164557191,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 0.0,
+      "mean_kl_divergence": 0.0,
+      "top1_agreement_pct": 100.0,
+      "top5_agreement_pct": 100.0,
+      "mean_logit_cosine": 1.0,
+      "quality_budget_bucket": "exact",
+      "per_category_top1_pct": {
+        "code_python": 100.0,
+        "code_rust": 100.0,
+        "factual_geo": 100.0,
+        "instruction": 100.0,
+        "prose_history": 100.0,
+        "prose_science": 100.0,
+        "reasoning_math": 100.0
+      },
+      "est_2pc_rounds_per_layer": 23.0,
+      "est_dcf_keys_per_layer": 2560,
+      "sample_next_token_match": "teacher=\" The\" vs student=\" The\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "UniformPolySiLU2_ZeroShot",
+        "act": "uniform_poly_si_lu2",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 7763.429428809792,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 101078.97369182631,
+      "mean_kl_divergence": 7.329950152922622,
+      "top1_agreement_pct": 10.256410256410257,
+      "top5_agreement_pct": 23.504273504273506,
+      "mean_logit_cosine": 0.29535874080829877,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 5.405405405405405,
+        "code_rust": 1.9607843137254901,
+        "factual_geo": 18.181818181818183,
+        "instruction": 13.88888888888889,
+        "prose_history": 4.0,
+        "prose_science": 17.391304347826086,
+        "reasoning_math": 17.5
+      },
+      "est_2pc_rounds_per_layer": 22.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"shown\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "DwrPolySiLU2_RidgeRecovered",
+        "act": "dwr_poly_si_lu2",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": true,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 847.8349859605681,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 10949.63657184498,
+      "mean_kl_divergence": 4.992709407057876,
+      "top1_agreement_pct": 19.23076923076923,
+      "top5_agreement_pct": 38.034188034188034,
+      "mean_logit_cosine": 0.5040630569862693,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 5.405405405405405,
+        "code_rust": 15.686274509803921,
+        "factual_geo": 18.181818181818183,
+        "instruction": 19.444444444444443,
+        "prose_history": 24.0,
+        "prose_science": 0.0,
+        "reasoning_math": 45.0
+      },
+      "est_2pc_rounds_per_layer": 22.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" The\" vs student=\" in\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "DwrPolySiLU3_RidgeRecovered",
+        "act": "dwr_poly_si_lu3",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": true,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 93.45776414512488,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 1118.0133466075945,
+      "mean_kl_divergence": 2.719259147789723,
+      "top1_agreement_pct": 32.47863247863248,
+      "top5_agreement_pct": 62.39316239316239,
+      "mean_logit_cosine": 0.5960405019401456,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 35.13513513513514,
+        "code_rust": 21.568627450980394,
+        "factual_geo": 18.181818181818183,
+        "instruction": 27.77777777777778,
+        "prose_history": 24.0,
+        "prose_science": 43.47826086956522,
+        "reasoning_math": 55.0
+      },
+      "est_2pc_rounds_per_layer": 23.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"\\n\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "DwrPolySiLU4_RidgeRecovered",
+        "act": "dwr_poly_si_lu4",
+        "attn": "exact_softmax",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": true,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 78259.04166038477,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 1019831.9244043855,
+      "mean_kl_divergence": 9.584283940232247,
+      "top1_agreement_pct": 12.393162393162394,
+      "top5_agreement_pct": 21.794871794871796,
+      "mean_logit_cosine": 0.03413490695609394,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 10.81081081081081,
+        "code_rust": 0.0,
+        "factual_geo": 31.818181818181817,
+        "instruction": 5.555555555555555,
+        "prose_history": 32.0,
+        "prose_science": 30.434782608695652,
+        "reasoning_math": 2.5
+      },
+      "est_2pc_rounds_per_layer": 23.0,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" The\" vs student=\",\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "ConstNormAll_ZeroShot",
+        "act": "exact_si_lu",
+        "attn": "exact_softmax",
+        "norm": "const_norm_all",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 1000000000000.063,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 13032767879049.047,
+      "mean_kl_divergence": 26.119233977199784,
+      "top1_agreement_pct": 0.0,
+      "top5_agreement_pct": 1.7094017094017093,
+      "mean_logit_cosine": null,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 0.0,
+        "code_rust": 0.0,
+        "factual_geo": 0.0,
+        "instruction": 0.0,
+        "prose_history": 0.0,
+        "prose_science": 0.0,
+        "reasoning_math": 0.0
+      },
+      "est_2pc_rounds_per_layer": 17.0,
+      "est_dcf_keys_per_layer": 2560,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"ectable\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "HybridConstNormMiddle",
+        "act": "exact_si_lu",
+        "attn": "exact_softmax",
+        "norm": "hybrid_const_norm_middle",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 1000000000000.063,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 13032767879049.047,
+      "mean_kl_divergence": 26.119233977199784,
+      "top1_agreement_pct": 0.0,
+      "top5_agreement_pct": 1.7094017094017093,
+      "mean_logit_cosine": null,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 0.0,
+        "code_rust": 0.0,
+        "factual_geo": 0.0,
+        "instruction": 0.0,
+        "prose_history": 0.0,
+        "prose_science": 0.0,
+        "reasoning_math": 0.0
+      },
+      "est_2pc_rounds_per_layer": 17.75,
+      "est_dcf_keys_per_layer": 2560,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"ectable\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "QuadAttn_ZeroShot",
+        "act": "exact_si_lu",
+        "attn": "quad_attn",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": false
+      },
+      "heldout_perplexity": 37.9327992826453,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 394.3693680570365,
+      "mean_kl_divergence": 1.7469180561096151,
+      "top1_agreement_pct": 45.2991452991453,
+      "top5_agreement_pct": 75.64102564102564,
+      "mean_logit_cosine": 0.6454488048229117,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 37.83783783783784,
+        "code_rust": 25.49019607843137,
+        "factual_geo": 59.09090909090909,
+        "instruction": 33.333333333333336,
+        "prose_history": 64.0,
+        "prose_science": 60.869565217391305,
+        "reasoning_math": 60.0
+      },
+      "est_2pc_rounds_per_layer": 13.0,
+      "est_dcf_keys_per_layer": 2560,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"\\n\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "QuadAttn_RidgeRecovered",
+        "act": "exact_si_lu",
+        "attn": "quad_attn",
+        "norm": "exact_rms_norm",
+        "ridge_recover_down": false,
+        "ridge_recover_o": true
+      },
+      "heldout_perplexity": 861.8456659409651,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 11132.234511858524,
+      "mean_kl_divergence": 4.771046348111431,
+      "top1_agreement_pct": 29.914529914529915,
+      "top5_agreement_pct": 49.572649572649574,
+      "mean_logit_cosine": 0.5460409885566097,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 16.216216216216218,
+        "code_rust": 49.01960784313726,
+        "factual_geo": 50.0,
+        "instruction": 33.333333333333336,
+        "prose_history": 60.0,
+        "prose_science": 0.0,
+        "reasoning_math": 2.5
+      },
+      "est_2pc_rounds_per_layer": 13.0,
+      "est_dcf_keys_per_layer": 2560,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"\\n\""
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "spec": {
+        "name": "FullCryptoFriendly_Recovered",
+        "act": "dwr_poly_si_lu2",
+        "attn": "quad_attn",
+        "norm": "hybrid_const_norm_middle",
+        "ridge_recover_down": true,
+        "ridge_recover_o": true
+      },
+      "heldout_perplexity": 1000000000000.063,
+      "teacher_perplexity": 7.672967164557191,
+      "perplexity_delta_pct": 13032767879049.047,
+      "mean_kl_divergence": 26.119233977199784,
+      "top1_agreement_pct": 0.0,
+      "top5_agreement_pct": 1.7094017094017093,
+      "mean_logit_cosine": null,
+      "quality_budget_bucket": "REJECTED(>10%)",
+      "per_category_top1_pct": {
+        "code_python": 0.0,
+        "code_rust": 0.0,
+        "factual_geo": 0.0,
+        "instruction": 0.0,
+        "prose_history": 0.0,
+        "prose_science": 0.0,
+        "reasoning_math": 0.0
+      },
+      "est_2pc_rounds_per_layer": 6.75,
+      "est_dcf_keys_per_layer": 0,
+      "sample_next_token_match": "teacher=\" The\" vs student=\"ectable\""
+    }
+  ],
+  "granite_moe_track_s": {
+    "model_id": "ibm-granite/granite-3.1-1b-a400m-instruct",
+    "num_layers": 24,
+    "hidden_size": 1024,
+    "num_experts": 32,
+    "experts_per_tok": 8,
+    "inter_per_expert": 512,
+    "private_all_expert_wire_mb_per_tok": 10.637184,
+    "revealed_topk_wire_mb_per_tok": 3.559296,
+    "revealed_topk_speedup_x": 2.988564030639767,
+    "shared_basis_rank50_energy_pct": 12.106260548952614,
+    "shared_basis_zero_round_share_check_max_err": 0.000047475928292711744,
+    "routing_entropy_bits_per_token": 4.78094757640537,
+    "domain_classifier_accuracy_from_expert_ids_pct": 66.66666666666667,
+    "privacy_verdict": "Revealing top-8 of 32 expert indices cuts MoE wire 2.99x (10.64->3.56 MB/tok) but LEAKS token domain with 66.7% single-token prose-vs-code accuracy (router entropy 4.78 bits). Therefore Revealed-Routing MoE MUST be an explicit opt-in weaker privacy mode, NEVER silently substituted for Private-Routing MoE!"
+  }
+}

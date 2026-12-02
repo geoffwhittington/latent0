@@ -1,0 +1,285 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "manifest": "4bec2372736421a4ed2c2d8af24658f8f2da0c27caea187c06f84a94d85e9e2c",
+ "kernel": {
+  "protocol": "latent0-ss/3",
+  "kernel": "latent0-limb-f64-exact/1",
+  "field_modulus": "2^61-1",
+  "weight_format": "i16-per-row-pow2",
+  "fused_rounds": true,
+  "wbits": 19,
+  "granularity": "max:16777216"
+ },
+ "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+ "threads": 1,
+ "groups": [
+  {
+   "group": "plain",
+   "shard_indices": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ],
+   "operations": [
+    "pack[layers.0.qkv[0..1152],layers.0.o[0..896]]",
+    "pack[layers.0.gu[0..9341]]",
+    "pack[layers.0.gu[9341..9728],layers.0.down[0..896]]",
+    "pack[layers.1.gu[0..9341]]",
+    "pack[layers.1.gu[9341..9728],layers.1.down[0..896]]"
+   ],
+   "bytes": 56060928,
+   "order0_entropy_bits": {
+    "low_byte": 7.509,
+    "high_byte": 6.444,
+    "i16_sampled": 13.192,
+    "i16_bound_ratio": 1.213
+   },
+   "raw": [
+    {
+     "level": 1,
+     "src_bytes": 56060928,
+     "dst_bytes": 50881762,
+     "ratio": 1.102,
+     "compress_MBps": 332.7,
+     "decompress_MBps": 1295.4
+    },
+    {
+     "level": 3,
+     "src_bytes": 56060928,
+     "dst_bytes": 50945943,
+     "ratio": 1.1,
+     "compress_MBps": 252.9,
+     "decompress_MBps": 1278.8
+    },
+    {
+     "level": 9,
+     "src_bytes": 56060928,
+     "dst_bytes": 50845392,
+     "ratio": 1.103,
+     "compress_MBps": 142.5,
+     "decompress_MBps": 1252.3
+    },
+    {
+     "level": 19,
+     "src_bytes": 56060928,
+     "dst_bytes": 50700047,
+     "ratio": 1.106,
+     "compress_MBps": 4.29,
+     "decompress_MBps": 685.5
+    }
+   ],
+   "byte_split": [
+    {
+     "level": 1,
+     "src_bytes": 56060928,
+     "dst_bytes": 47533837,
+     "ratio": 1.179,
+     "compress_MBps": 452.2,
+     "decompress_MBps": 1902.1
+    },
+    {
+     "level": 3,
+     "src_bytes": 56060928,
+     "dst_bytes": 47631667,
+     "ratio": 1.177,
+     "compress_MBps": 245.6,
+     "decompress_MBps": 1703.5
+    },
+    {
+     "level": 9,
+     "src_bytes": 56060928,
+     "dst_bytes": 47810454,
+     "ratio": 1.173,
+     "compress_MBps": 127.5,
+     "decompress_MBps": 1423.6
+    },
+    {
+     "level": 19,
+     "src_bytes": 56060928,
+     "dst_bytes": 47845440,
+     "ratio": 1.172,
+     "compress_MBps": 4.52,
+     "decompress_MBps": 1260.5
+    }
+   ]
+  },
+  {
+   "group": "fused",
+   "shard_indices": [
+    3,
+    4,
+    7,
+    8
+   ],
+   "operations": [
+    "pack[layers.0.fused_gu_o[0..9341]]",
+    "pack[layers.0.fused_gu_o[9341..9728],layers.0.fused_qkvnext_down[0..1152],layers.1.qkv[0..1152],layers.1.o[0..896]]",
+    "pack[layers.1.fused_gu_o[0..9341]]",
+    "pack[layers.1.fused_gu_o[9341..9728],layers.1.fused_qkvnext_down[0..1152],layers.2.qkv[0..1152],layers.2.o[0..896]]"
+   ],
+   "bytes": 64721920,
+   "order0_entropy_bits": {
+    "low_byte": 7.979,
+    "high_byte": 4.092,
+    "i16_sampled": 11.619,
+    "i16_bound_ratio": 1.377
+   },
+   "raw": [
+    {
+     "level": 1,
+     "src_bytes": 64721920,
+     "dst_bytes": 53682528,
+     "ratio": 1.206,
+     "compress_MBps": 354.0,
+     "decompress_MBps": 903.4
+    },
+    {
+     "level": 3,
+     "src_bytes": 64721920,
+     "dst_bytes": 53656467,
+     "ratio": 1.206,
+     "compress_MBps": 117.8,
+     "decompress_MBps": 667.4
+    },
+    {
+     "level": 9,
+     "src_bytes": 64721920,
+     "dst_bytes": 53621729,
+     "ratio": 1.207,
+     "compress_MBps": 29.7,
+     "decompress_MBps": 349.5
+    },
+    {
+     "level": 19,
+     "src_bytes": 64721920,
+     "dst_bytes": 53717501,
+     "ratio": 1.205,
+     "compress_MBps": 2.55,
+     "decompress_MBps": 438.3
+    }
+   ],
+   "byte_split": [
+    {
+     "level": 1,
+     "src_bytes": 64721920,
+     "dst_bytes": 47682889,
+     "ratio": 1.357,
+     "compress_MBps": 162.3,
+     "decompress_MBps": 1166.7
+    },
+    {
+     "level": 3,
+     "src_bytes": 64721920,
+     "dst_bytes": 48995643,
+     "ratio": 1.321,
+     "compress_MBps": 63.7,
+     "decompress_MBps": 428.9
+    },
+    {
+     "level": 9,
+     "src_bytes": 64721920,
+     "dst_bytes": 48883792,
+     "ratio": 1.324,
+     "compress_MBps": 21.0,
+     "decompress_MBps": 256.0
+    },
+    {
+     "level": 19,
+     "src_bytes": 64721920,
+     "dst_bytes": 47920452,
+     "ratio": 1.351,
+     "compress_MBps": 2.57,
+     "decompress_MBps": 1258.2
+    }
+   ]
+  },
+  {
+   "group": "lm_head",
+   "shard_indices": [
+    100,
+    101
+   ],
+   "operations": [
+    "pack[lm_head[28023..37364]]",
+    "pack[lm_head[37364..46705]]"
+   ],
+   "bytes": 33552872,
+   "order0_entropy_bits": {
+    "low_byte": 7.992,
+    "high_byte": 6.556,
+    "i16_sampled": 13.939,
+    "i16_bound_ratio": 1.148
+   },
+   "raw": [
+    {
+     "level": 1,
+     "src_bytes": 33552872,
+     "dst_bytes": 32170442,
+     "ratio": 1.043,
+     "compress_MBps": 351.4,
+     "decompress_MBps": 1316.3
+    },
+    {
+     "level": 3,
+     "src_bytes": 33552872,
+     "dst_bytes": 32240598,
+     "ratio": 1.041,
+     "compress_MBps": 225.1,
+     "decompress_MBps": 1223.6
+    },
+    {
+     "level": 9,
+     "src_bytes": 33552872,
+     "dst_bytes": 32168567,
+     "ratio": 1.043,
+     "compress_MBps": 138.4,
+     "decompress_MBps": 596.1
+    },
+    {
+     "level": 19,
+     "src_bytes": 33552872,
+     "dst_bytes": 32198256,
+     "ratio": 1.042,
+     "compress_MBps": 1.72,
+     "decompress_MBps": 557.2
+    }
+   ],
+   "byte_split": [
+    {
+     "level": 1,
+     "src_bytes": 33552872,
+     "dst_bytes": 30622684,
+     "ratio": 1.096,
+     "compress_MBps": 590.6,
+     "decompress_MBps": 2119.0
+    },
+    {
+     "level": 3,
+     "src_bytes": 33552872,
+     "dst_bytes": 30627526,
+     "ratio": 1.096,
+     "compress_MBps": 384.2,
+     "decompress_MBps": 1519.4
+    },
+    {
+     "level": 9,
+     "src_bytes": 33552872,
+     "dst_bytes": 30621809,
+     "ratio": 1.096,
+     "compress_MBps": 177.7,
+     "decompress_MBps": 1138.5
+    },
+    {
+     "level": 19,
+     "src_bytes": 33552872,
+     "dst_bytes": 30625464,
+     "ratio": 1.096,
+     "compress_MBps": 3.48,
+     "decompress_MBps": 2052.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "ec902663-e2eb-4cd6-8fc4-1ebad447d099",
+  "http_status": 200,
+  "request_seconds": 37.282610,
+  "generated": "A",
+  "usage": {
+    "completion_tokens": 1,
+    "prompt_tokens": 8,
+    "total_tokens": 9
+  },
+  "verified": true,
+  "worker_count": 4,
+  "api_dispatcher_count": 1
+}

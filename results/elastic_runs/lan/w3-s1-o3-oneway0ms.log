@@ -1,0 +1,116 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"burst-6x16","batch_wall_s":29.26,"requests":[{"elapsed_s":7.07,"first_delta_s":3.56,"completion_tokens":16,"verified":true},{"elapsed_s":29.25,"first_delta_s":25.61,"completion_tokens":16,"verified":true},{"elapsed_s":20.6,"first_delta_s":16.83,"completion_tokens":16,"verified":true},{"elapsed_s":16.17,"first_delta_s":11.96,"completion_tokens":16,"verified":true},{"elapsed_s":24.93,"first_delta_s":21.17,"completion_tokens":16,"verified":true},{"elapsed_s":11.31,"first_delta_s":7.72,"completion_tokens":16,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T18:45:43.969Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "burst-6x16",
+      "request_count": 6,
+      "max_tokens": 16,
+      "prompt_chars": 45,
+      "batch_wall_s": 29.26,
+      "aggregate_completion_tokens": 96,
+      "aggregate_completion_tokens_per_wall_second": 3.281,
+      "measurements": [
+        {
+          "elapsed_s": 7.07,
+          "first_delta_s": 3.56,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 2.264,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "de34cc4a-6b83-4fbd-8215-cf9050cc456b"
+        },
+        {
+          "elapsed_s": 29.25,
+          "first_delta_s": 25.61,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.547,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "a9f555db-2a2d-4128-9ad0-1299cc8d8804"
+        },
+        {
+          "elapsed_s": 20.6,
+          "first_delta_s": 16.83,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.777,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "51a51582-a896-4d1d-b9c4-a7ccf2bc6620"
+        },
+        {
+          "elapsed_s": 16.17,
+          "first_delta_s": 11.96,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.989,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "deb65768-9d25-46c5-9df4-ed0869169e06"
+        },
+        {
+          "elapsed_s": 24.93,
+          "first_delta_s": 21.17,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.642,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "d4706638-4d62-46ee-8491-73c2d0e4c570"
+        },
+        {
+          "elapsed_s": 11.31,
+          "first_delta_s": 7.72,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 1.415,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "a1af1416-d12f-49be-b70d-141dffe5a5bf"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "de34cc4a-6b83-4fbd-8215-cf9050cc456b",
+    "a1af1416-d12f-49be-b70d-141dffe5a5bf",
+    "deb65768-9d25-46c5-9df4-ed0869169e06",
+    "51a51582-a896-4d1d-b9c4-a7ccf2bc6620",
+    "d4706638-4d62-46ee-8491-73c2d0e4c570",
+    "a9f555db-2a2d-4128-9ad0-1299cc8d8804"
+  ]
+}
+Benchmark cleanup removed 6 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

@@ -1,0 +1,13 @@
+{
+  "id": "b4_gptq_tiedqr_q8h",
+  "group": "Tied-QuaRot GPTQ",
+  "total_mib": 85.77,
+  "total_bpw": 5.35,
+  "heldout_ppl": 14.615,
+  "kl_div": 0.1009,
+  "top1_pct": 85.5,
+  "top5_pct": 100.0,
+  "decode_1t_tps": 91.6,
+  "decode_4t_tps": 177.7,
+  "compile_s": 105.7
+}

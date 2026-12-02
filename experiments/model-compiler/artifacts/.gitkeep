@@ -1,0 +1,2 @@
+# Generated artifacts directory (large .latent / .so / bundled binaries are gitignored).
+# Run `scripts/run_all.sh` or `latent-compile` to regenerate `compiled-smollm2` and `*.latent`.

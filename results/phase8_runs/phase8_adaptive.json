@@ -1,0 +1,164 @@
+{
+  "adaptive_decoding": {
+    "approx_confidence_escalation_rate": 0.20833333333333334,
+    "approx_confidence_ms": 2739.8837,
+    "approx_confidence_speedup_vs_target": 1.0586376724676307,
+    "approx_confidence_text": " its iconic landmarks like the Eiffel Tower, Louvre Museum, and Notre-Dame Cathedral. The city is also",
+    "approx_confidence_tok_s": 8.759495886631976,
+    "approx_confidence_token_agreement_vs_target": 0.4583333333333333,
+    "distribution_guarantee_note": "Exact speculative decoding is provably identical to target-only greedy decoding (exact_match=true). Confidence-driven escalation is an APPROXIMATE latency/cost optimization that only invokes the target on high-entropy/low-margin steps and does NOT guarantee target-distribution identity.",
+    "draft_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "exact_speculative_acceptance_rate": 0.64,
+    "exact_speculative_exact_match": true,
+    "exact_speculative_ms": 3644.6869739999997,
+    "exact_speculative_speedup_vs_target": 0.7958280433111347,
+    "exact_speculative_text": " its iconic landmarks like the Eiffel Tower and Louvre Museum. The city is also known for its rich history, art",
+    "exact_speculative_tok_s": 6.5849276415802285,
+    "max_new_tokens": 24,
+    "prompt": "The capital of France is Paris, which is famous for",
+    "target_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "target_only_ms": 2900.544103,
+    "target_only_text": " its iconic landmarks like the Eiffel Tower and Louvre Museum. The city is also known for its rich history, art",
+    "target_only_tok_s": 8.274309628726924
+  },
+  "coordinator_data_plane_bytes": 0,
+  "progressive_family": {
+    "base_artifact_id": "fam-huggingfacetb-smollm2-135m-instruct-q4-base",
+    "base_q4_bytes": 497664,
+    "base_rel_frob_error": 0.11063322263546213,
+    "cols": 576,
+    "error_reduction_factor": 14.326776589671631,
+    "family_id": "fam-huggingfacetb-smollm2-135m-instruct",
+    "fp32_bytes": 3538944,
+    "progressive_total_bytes": 995328,
+    "refined_artifact_id": "fam-huggingfacetb-smollm2-135m-instruct-q4-residual",
+    "refined_rel_frob_error": 0.007722129394773918,
+    "residual_q4_bytes": 497664,
+    "rows": 1536,
+    "separate_q4_plus_q8_bytes": 1388544,
+    "storage_saved_vs_separate_pct": 28.31858407079646
+  },
+  "virtual_model_routing": [
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": true,
+      "laya_confidence": 0.44790133769636065,
+      "laya_probabilities": {
+        "creative_media": 0.12324152559704889,
+        "decision": 0.06531988219525946,
+        "fast": 0.7713753532172278,
+        "reasoning": 0.04006323899046387
+      },
+      "laya_route_choice": "fast",
+      "policy_override_reason": null,
+      "requested_model": "latent0-auto",
+      "resolved_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "resolved_security_mode": "native_local",
+      "router_latency_ms": 769.416396,
+      "used_laya_router": true
+    },
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": true,
+      "laya_confidence": 0.247439240858915,
+      "laya_probabilities": {
+        "creative_media": 0.08559673128008437,
+        "decision": 0.09472625195738953,
+        "fast": 0.19237155128215766,
+        "reasoning": 0.6273054654803684
+      },
+      "laya_route_choice": "reasoning",
+      "policy_override_reason": null,
+      "requested_model": "latent0-auto",
+      "resolved_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "resolved_security_mode": "native_local",
+      "router_latency_ms": 866.334578,
+      "used_laya_router": true
+    },
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": true,
+      "laya_confidence": 0.8548435303705555,
+      "laya_probabilities": {
+        "creative_media": 0.9602800695722322,
+        "decision": 0.0053097790729400495,
+        "fast": 0.026498153331465775,
+        "reasoning": 0.007911998023361885
+      },
+      "laya_route_choice": "creative_media",
+      "policy_override_reason": null,
+      "requested_model": "latent0-auto",
+      "resolved_model": "stabilityai/sd-turbo",
+      "resolved_security_mode": "native_local",
+      "router_latency_ms": 797.08011,
+      "used_laya_router": true
+    },
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": true,
+      "laya_confidence": 0.17161306694581369,
+      "laya_probabilities": {
+        "creative_media": 0.09379898545380147,
+        "decision": 0.4849698139176036,
+        "fast": 0.33664134113070854,
+        "reasoning": 0.0845898594978864
+      },
+      "laya_route_choice": "decision",
+      "policy_override_reason": null,
+      "requested_model": "latent0-auto",
+      "resolved_model": "convaiinnovations/laya",
+      "resolved_security_mode": "native_local",
+      "router_latency_ms": 758.304579,
+      "used_laya_router": true
+    },
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": true,
+      "laya_confidence": 0.5933519313273874,
+      "laya_probabilities": {
+        "creative_media": 0.8428633020642172,
+        "decision": 0.02263465070690036,
+        "fast": 0.10985214916868308,
+        "reasoning": 0.024649898060199363
+      },
+      "laya_route_choice": "creative_media",
+      "policy_override_reason": "deterministic privacy guardrail: creative_media has no 2PC support; kept on 2PC-capable LLM under PkSealedMpc2P",
+      "requested_model": "latent0-private",
+      "resolved_model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "resolved_security_mode": "pk_sealed_mpc2_p",
+      "router_latency_ms": 770.344299,
+      "used_laya_router": true
+    },
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": true,
+      "laya_confidence": 0.06830565788979082,
+      "laya_probabilities": {
+        "creative_media": 0.1787418737355207,
+        "decision": 0.13734899701139858,
+        "fast": 0.25431413402860564,
+        "reasoning": 0.42959499522447503
+      },
+      "laya_route_choice": "reasoning",
+      "policy_override_reason": "deterministic cost guardrail: clamped to tier-1 fast model",
+      "requested_model": "latent0-auto",
+      "resolved_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "resolved_security_mode": "native_local",
+      "router_latency_ms": 770.010719,
+      "used_laya_router": true
+    },
+    {
+      "coordinator_prompt_bytes": 0,
+      "is_virtual": false,
+      "laya_confidence": null,
+      "laya_probabilities": null,
+      "laya_route_choice": null,
+      "policy_override_reason": null,
+      "requested_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "resolved_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "resolved_security_mode": "native_local",
+      "router_latency_ms": 0.00039999999999999996,
+      "used_laya_router": false
+    }
+  ]
+}

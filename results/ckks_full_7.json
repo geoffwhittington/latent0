@@ -1,0 +1,59 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": "<|im_end|>",
+      "encrypted_top1": "<|im_end|>",
+      "max_abs_logit_err": 0.000033647107988699076,
+      "mean_abs_logit_err": 6.061997239505613e-6,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.00005384547133746587,
+      "mean_abs_logit_err": 0.000011042586598329007,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "<|im_start|>",
+      "encrypted_top1": "<|im_start|>",
+      "max_abs_logit_err": 0.00005072334234634823,
+      "mean_abs_logit_err": 8.998022073184964e-6,
+      "position": 8,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "Explain why the sky appears blue.<|im_end|>\n<|im_start|>",
+  "generated": "<|im_end|>\n<|im_start|>",
+  "prompt": "Explain why the sky appears blue.",
+  "stats": {
+    "bytes_down": 462531384,
+    "bytes_up": 419833993,
+    "client_crypto_s": 5.259481320999996,
+    "client_keygen_s": 1.5717393240000002,
+    "client_plain_s": 0.011125361999999995,
+    "generated_tokens": 3,
+    "per_generated_token_wall_s": [
+      51.687353996,
+      51.941063643
+    ],
+    "prefill_wall_s": 212.67984668,
+    "prompt_tokens": 7,
+    "rotation_key_bytes": 65019214,
+    "rotation_keys": 62,
+    "round_trips": 363,
+    "server_compute_s": 310.41071647099983,
+    "server_ready": {
+      "encode_s": 17.294836248,
+      "key_prepare_s": 0.331362754,
+      "matrices": 121,
+      "rss_bytes": 10757595136
+    },
+    "wall_s": 338.966680997
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "arch-deepseekv2-noqlora-tiny",
+  "goal": "Regression for real DeepSeek-V2-Lite: deepseek_v2 WITHOUT a q low rank (q_lora_rank null: stage 1 is q_proj itself, the client must not expand q). Tiny random model generated locally with transformers (latent0-test/tiny-deepseek-v2-noqlora in the HF cache; matches HF token for token). Expect identical to plaintext.",
+  "models": [
+    "latent0-test/tiny-deepseek-v2-noqlora"
+  ],
+  "env": {
+    "LATENT0_API_MODELS": "latent0-test/tiny-deepseek-v2-noqlora"
+  },
+  "stack": {
+    "workers": 3,
+    "mem_mib": 2048,
+    "cache_mib": 8192,
+    "threads": 1
+  },
+  "defaults": {
+    "repeat": 1,
+    "compare_plaintext": true,
+    "max_tokens": 12
+  },
+  "cases": [
+    {
+      "id": "text",
+      "kind": "chat",
+      "prompt": "Hello there.",
+      "repeat": 2,
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0,
+        "deterministic": true
+      }
+    },
+    {
+      "id": "object",
+      "kind": "chat",
+      "prompt": "Describe a city.",
+      "max_tokens": 32,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "c",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0
+      }
+    }
+  ]
+}

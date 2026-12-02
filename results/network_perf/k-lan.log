@@ -1,0 +1,48 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+contributors online: 3/3 (RAM available 28383 MiB)
+k:1 p0 r1: 48 tokens, decode 19.083 s, passes 24
+k:1 p1 r1: 48 tokens, decode 19.021 s, passes 25
+k:1 p2 r1: 48 tokens, decode 20.792 s, passes 26
+k:2 p0 r1: 48 tokens, decode 17.554 s, passes 16
+k:2 p1 r1: 48 tokens, decode 21.12 s, passes 19
+k:2 p2 r1: 48 tokens, decode 23.532 s, passes 20
+adaptive p0 r1: 48 tokens, decode 15.085 s, passes 8
+adaptive p1 r1: 48 tokens, decode 20.806 s, passes 11
+adaptive p2 r1: 48 tokens, decode 26.005 s, passes 14
+{
+ "adaptive": {
+  "runs": 3,
+  "median_s_per_token": 0.4334581393541667,
+  "mean_s_per_token": 0.4298349882847222,
+  "median_prefill_s": 8.216871933,
+  "identical_to_base": "0/0",
+  "receipts_rejected": 0,
+  "passes": 33,
+  "tokens": 144,
+  "speedup_vs_base": null
+ },
+ "k_1": {
+  "runs": 3,
+  "median_s_per_token": 0.39755855372916665,
+  "mean_s_per_token": 0.4089932214861111,
+  "median_prefill_s": 8.347178386,
+  "identical_to_base": "0/0",
+  "receipts_rejected": 0,
+  "passes": 75,
+  "tokens": 144,
+  "speedup_vs_base": null
+ },
+ "k_2": {
+  "runs": 3,
+  "median_s_per_token": 0.4400007695208333,
+  "mean_s_per_token": 0.4319883278333333,
+  "median_prefill_s": 8.349580595,
+  "identical_to_base": "0/0",
+  "receipts_rejected": 0,
+  "passes": 55,
+  "tokens": 144,
+  "speedup_vs_base": null
+ }
+}
+wrote /home/jdt/projects/latent0/results/network_perf/k-lan.json

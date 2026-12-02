@@ -1,0 +1,253 @@
+{
+ "task": "elastic-many-05b",
+ "goal": "S8 CP7: a model none of the nodes can hold, run by 12 small uneven nodes (768 MiB-2.3 GiB RAM, 1-3 slots) in 3 operators: each party spreads the model over several of its nodes. Outputs identical to plaintext, 0 rejected receipts.",
+ "started": "2026-11-21T18:34:42.197Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "cache_mib": 3072,
+  "mem_mib_list": [
+   1536,
+   768,
+   2304,
+   768,
+   1536,
+   768,
+   768,
+   768,
+   768,
+   768,
+   768,
+   768
+  ],
+  "sessions_list": [
+   2,
+   1,
+   3,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "threads_list": [
+   2,
+   1,
+   3,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 11346,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 0.53,
+     "finish": "stop",
+     "answer": "\"Hello, how are you?\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-9b02744f0352ab52",
+      "receipts_rejected": 0,
+      "receipts_verified": 1191,
+      "round_trips": 397,
+      "verified": true,
+      "wall_s": 11.218525336,
+      "workers_paid": 12
+     }
+    },
+    {
+     "wall_ms": 4309,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 1.39,
+     "finish": "stop",
+     "answer": "\"Hello, how are you?\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-3ba8fff95a739e35",
+      "receipts_rejected": 0,
+      "receipts_verified": 1050,
+      "round_trips": 350,
+      "verified": true,
+      "wall_s": 4.123437058,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Hello, how are you?\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 4309,
+    "p90": 11346
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2241,
+   "plaintext": "\"Hello, how are you?\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 16553,
+     "first_delta_ms": null,
+     "completion_tokens": 10,
+     "tok_per_s": 0.6,
+     "finish": "stop",
+     "answer": "\"{\\\"capital\\\":true,\\\"city\\\":\\\"Helsinki\\\"}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-d4726b8113c13e90",
+      "receipts_rejected": 0,
+      "receipts_verified": 1791,
+      "round_trips": 597,
+      "verified": true,
+      "wall_s": 16.402057594,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"capital\\\":true,\\\"city\\\":\\\"Helsinki\\\"}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 16553,
+    "p90": 16553
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1791,
+   "plaintext": "\"{\\\"capital\\\":true,\\\"city\\\":\\\"Helsinki\\\"}\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decision",
+   "kind": "decision",
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 17288,
+     "first_delta_ms": null,
+     "completion_tokens": 5,
+     "tok_per_s": 0.29,
+     "answer": "{\"decision\":\"north\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-23d1987c6f76036c",
+      "receipts_rejected": 0,
+      "receipts_verified": 1041,
+      "round_trips": 347,
+      "verified": true,
+      "wall_s": 17.213773428,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "{\"decision\":\"north\"}"
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 17288,
+    "p90": 17288
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1041,
+   "plaintext": "{\"decision\":\"north\"}",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decode-4",
+   "kind": "tests.json",
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 5535,
+     "first_delta_ms": null,
+     "completion_tokens": 4,
+     "tok_per_s": 0.72,
+     "finish": "length",
+     "answer": "\"Rain forms when water\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-3bb6dc7094bacf48",
+      "receipts_rejected": 0,
+      "receipts_verified": 600,
+      "round_trips": 200,
+      "verified": true,
+      "wall_s": 5.498048825,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Rain forms when water\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 5535,
+    "p90": 5535
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 600,
+   "plaintext": "\"Rain forms when water\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T18:35:49.124Z",
+ "failures": 0
+}

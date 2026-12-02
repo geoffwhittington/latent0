@@ -1,0 +1,61 @@
+name: Desktop builds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Desktop (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-24.04 }
+          - { platform: macos-arm64, runner: macos-15 }
+          - { platform: macos-x64, runner: macos-15-intel }
+          - { platform: windows-x64, runner: windows-2025 }
+    env:
+      CARGO_BUILD_JOBS: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/web/package-lock.json
+      - run: cd services/web && npm ci && npm run build
+      - uses: dtolnay/rust-toolchain@stable
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libfreetype-dev libwayland-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libxcb1-dev libx11-xcb-dev
+      - if: runner.os == 'macOS'
+        run: |
+          if ! xcrun metal --version >/dev/null 2>&1; then
+            xcodebuild -downloadComponent MetalToolchain
+          fi
+      - run: cargo test --locked --release --manifest-path apps/desktop/Cargo.toml
+      - run: cargo build --locked --release --manifest-path apps/desktop/Cargo.toml
+      - if: runner.os == 'macOS'
+        run: apps/desktop/package-macos.sh dist
+      - if: runner.os == 'Linux'
+        run: |
+          mkdir -p dist
+          tar -czf dist/Latent0-Linux-x64.tar.gz \
+            -C apps/desktop/target/release latent0-desktop \
+            -C ../.. README.md
+      - if: runner.os == 'Windows'
+        run: |
+          New-Item -ItemType Directory -Force -Path dist
+          Compress-Archive -Path apps/desktop/target/release/latent0-desktop.exe,apps/desktop/README.md -DestinationPath dist/Latent0-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latent0-desktop-${{ matrix.platform }}
+          path: dist/Latent0-*.*
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+:root {
+  --latent-violet: #7628F5;
+  --latent-indigo: #4F00D7;
+  --latent-ink: #0B071F;
+  --latent-lavender: #F3EDFF;
+  --latent-white: #FFFFFF;
+  --latent-display-font: "Sora", Arial, sans-serif;
+  --latent-body-font: "Inter", Arial, sans-serif;
+  --latent-radius-card: 18px;
+  --latent-radius-button: 12px;
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" style="background:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">MoE Shared-Activation Bitplane LUT Amortization (Granite-3.1-1B 32E & DeepSeek-V2-Lite 64E)</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">Speedup of Shared-LUT BP4_g64 and BP3_g64 over unsigned-maddubs Q4Repack4x32 (higher is better)</text>
+  <rect x="75" y="82" width="810" height="290" fill="#1e293b" stroke="#334155"/>
+  <line x1="75" y1="219.4" x2="885" y2="219.4" stroke="#f59e0b" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <text x="879" y="213.4" text-anchor="end" fill="#f59e0b" font-size="11">1.00x Q4Repack Parity</text>
+  <rect x="108.9" y="250.2" width="22" height="121.8" rx="3" fill="#38bdf8"/>
+  <text x="119.9" y="245.2" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">0.80x</text>
+  <rect x="136.9" y="224.6" width="22" height="147.4" rx="3" fill="#22c55e"/>
+  <text x="147.9" y="219.6" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">0.97x</text>
+  <text x="132.9" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">Granite</text>
+  <text x="132.9" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=1 4T</text>
+  <rect x="224.6" y="207.8" width="22" height="164.2" rx="3" fill="#38bdf8"/>
+  <text x="235.6" y="202.8" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">1.08x</text>
+  <rect x="252.6" y="176.3" width="22" height="195.7" rx="3" fill="#22c55e"/>
+  <text x="263.6" y="171.3" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">1.28x</text>
+  <text x="248.6" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">Granite</text>
+  <text x="248.6" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=2 4T</text>
+  <rect x="340.3" y="233.1" width="22" height="138.9" rx="3" fill="#38bdf8"/>
+  <text x="351.3" y="228.1" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">0.91x</text>
+  <rect x="368.3" y="201.5" width="22" height="170.5" rx="3" fill="#22c55e"/>
+  <text x="379.3" y="196.5" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">1.12x</text>
+  <text x="364.3" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">Granite</text>
+  <text x="364.3" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=4 4T</text>
+  <rect x="456.0" y="242.8" width="22" height="129.2" rx="3" fill="#38bdf8"/>
+  <text x="467.0" y="237.8" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">0.85x</text>
+  <rect x="484.0" y="208.4" width="22" height="163.6" rx="3" fill="#22c55e"/>
+  <text x="495.0" y="203.4" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">1.07x</text>
+  <text x="480.0" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">Granite</text>
+  <text x="480.0" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=6 4T</text>
+  <rect x="571.7" y="247.0" width="22" height="125.0" rx="3" fill="#38bdf8"/>
+  <text x="582.7" y="242.0" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">0.82x</text>
+  <rect x="599.7" y="192.4" width="22" height="179.6" rx="3" fill="#22c55e"/>
+  <text x="610.7" y="187.4" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">1.18x</text>
+  <text x="595.7" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">Granite</text>
+  <text x="595.7" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=8 4T</text>
+  <rect x="687.4" y="164.7" width="22" height="207.3" rx="3" fill="#38bdf8"/>
+  <text x="698.4" y="159.7" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">1.36x</text>
+  <rect x="715.4" y="107.7" width="22" height="264.3" rx="3" fill="#22c55e"/>
+  <text x="726.4" y="102.7" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">1.73x</text>
+  <text x="711.4" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">DeepSeek</text>
+  <text x="711.4" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=6 1T</text>
+  <rect x="803.1" y="198.5" width="22" height="173.5" rx="3" fill="#38bdf8"/>
+  <text x="814.1" y="193.5" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">1.14x</text>
+  <rect x="831.1" y="147.5" width="22" height="224.5" rx="3" fill="#22c55e"/>
+  <text x="842.1" y="142.5" text-anchor="middle" fill="#22c55e" font-size="10.5" font-weight="700">1.47x</text>
+  <text x="827.1" y="390" text-anchor="middle" fill="#cbd5e1" font-size="11">DeepSeek</text>
+  <text x="827.1" y="404" text-anchor="middle" fill="#cbd5e1" font-size="11">k=6 4T</text>
+  <text x="75" y="422" fill="#38bdf8" font-size="12">Blue = BP4_g64 Shared-LUT (up to 1.36x on DeepSeek 64E 1T)   |   <tspan fill="#22c55e">Green = BP3_g64 Shared-LUT (up to 1.73x 1T / 1.47x 4T!)</tspan></text>
+</svg>

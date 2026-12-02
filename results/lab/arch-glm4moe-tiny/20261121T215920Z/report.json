@@ -1,0 +1,125 @@
+{
+ "task": "arch-glm4moe-tiny",
+ "goal": "Architecture step A toward GLM 5.3: glm4_moe (GLM-4.5: partial RoPE, qkv bias, q/k norm, sigmoid noaux_tc routing with correction bias and scaling, shared expert, dense first layer padded into the dense view) on the verified tier, identical to plaintext. Tiny random-weight test model.",
+ "started": "2026-11-21T21:59:23.230Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "trl-internal-testing/tiny-Glm4MoeForCausalLM",
+   "runs": [
+    {
+     "wall_ms": 1563,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 7.68,
+     "finish": "length",
+     "answer": "\"代价.vote;\\\"\\n ARR.vote;\\\"\\n的最佳.vote;\\\"\\n;\\\"\\n的最佳.vote\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-06fdbcdec91a8e51",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 1.3490653479999999,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 798,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 15.04,
+     "finish": "length",
+     "answer": "\"代价.vote;\\\"\\n ARR.vote;\\\"\\n的最佳.vote;\\\"\\n;\\\"\\n的最佳.vote\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-b6c8646ea904420e",
+      "receipts_rejected": 0,
+      "receipts_verified": 216,
+      "round_trips": 72,
+      "verified": true,
+      "wall_s": 0.628140616,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"代价.vote;\\\"\\n ARR.vote;\\\"\\n的最佳.vote;\\\"\\n;\\\"\\n的最佳.vote\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 798,
+    "p90": 1563
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 441,
+   "plaintext": "\"代价.vote;\\\"\\n ARR.vote;\\\"\\n的最佳.vote;\\\"\\n;\\\"\\n的最佳.vote\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "trl-internal-testing/tiny-Glm4MoeForCausalLM",
+   "runs": [
+    {
+     "wall_ms": 1038,
+     "first_delta_ms": null,
+     "completion_tokens": 8,
+     "tok_per_s": 7.71,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":true}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-c89132e87ca95176",
+      "receipts_rejected": 0,
+      "receipts_verified": 171,
+      "round_trips": 57,
+      "verified": true,
+      "wall_s": 0.779691125,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":true}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 1038,
+    "p90": 1038
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 171,
+   "plaintext": "\"{\\\"ok\\\":true}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T21:59:28.452Z",
+ "failures": 0
+}

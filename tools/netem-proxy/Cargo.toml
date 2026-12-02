@@ -1,0 +1,10 @@
+[package]
+name = "latent0-netem-proxy"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Userspace TCP proxy that adds one-way delay, jitter and a bandwidth cap (WAN simulation without root)"
+
+[[bin]]
+name = "latent0-netem-proxy"
+path = "src/main.rs"

@@ -1,0 +1,361 @@
+{
+ "task": "smoke",
+ "goal": "The whole product surface on one small model: text, streaming, typed structured output, tool calls, decisions and catalog tests through the private verified client, each compared with plaintext.",
+ "started": "2026-11-21T22:38:34.079Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "hello",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 6042,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 1.99,
+     "finish": "length",
+     "answer": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-69ca9e42aab72afa",
+      "receipts_rejected": 0,
+      "receipts_verified": 2409,
+      "round_trips": 803,
+      "verified": true,
+      "wall_s": 5.871980307,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 3017,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 3.98,
+     "finish": "length",
+     "answer": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-a3107615aefafe8e",
+      "receipts_rejected": 0,
+      "receipts_verified": 2232,
+      "round_trips": 744,
+      "verified": true,
+      "wall_s": 2.875968112,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 3283,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 3.66,
+     "finish": "length",
+     "answer": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-f63ca2500bd596d7",
+      "receipts_rejected": 0,
+      "receipts_verified": 2232,
+      "round_trips": 744,
+      "verified": true,
+      "wall_s": 3.162108007,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Hello, I'm a helpful AI assistant named SmolLM\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 3283,
+    "p90": 6042
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 6873,
+   "plaintext": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "stream",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 7037,
+     "first_delta_ms": 1348,
+     "completion_tokens": 24,
+     "tok_per_s": 3.41,
+     "finish": "length",
+     "answer": "\"I'm sorry for the confusion, but as a helpful AI, I don't have the capability to count from one to\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-ac3867db75499dd2",
+      "receipts_rejected": 0,
+      "receipts_verified": 4641,
+      "round_trips": 1547,
+      "verified": true,
+      "wall_s": 6.758910476,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"I'm sorry for the confusion, but as a helpful AI, I don't have the capability to count from one to\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 7037,
+    "p90": 7037
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 4641,
+   "plaintext": "\"I'm sorry for the confusion, but as a helpful AI, I don't have the capability to count from one to\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 9522,
+     "first_delta_ms": null,
+     "completion_tokens": 16,
+     "tok_per_s": 1.68,
+     "finish": "stop",
+     "answer": "\"{\\\"city\\\":\\\"Helsinki\\\",\\\"country\\\":\\\"Finland\\\",\\\"capital\\\":false}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-5a88acac1236b7ba",
+      "receipts_rejected": 0,
+      "receipts_verified": 3339,
+      "round_trips": 1113,
+      "verified": true,
+      "wall_s": 9.369053567,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"city\\\":\\\"Helsinki\\\",\\\"country\\\":\\\"Finland\\\",\\\"capital\\\":false}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 9522,
+    "p90": 9522
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 3339,
+   "plaintext": "\"{\\\"city\\\":\\\"Helsinki\\\",\\\"country\\\":\\\"Finland\\\",\\\"capital\\\":false}\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "tool",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 13031,
+     "first_delta_ms": null,
+     "completion_tokens": 25,
+     "tok_per_s": 1.92,
+     "finish": "tool_calls",
+     "answer": "[{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Oslo\\\",\\\"unit\\\":\\\"C\\\"}\"}]",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-3c16701df108b6b9",
+      "receipts_rejected": 0,
+      "receipts_verified": 5013,
+      "round_trips": 1671,
+      "verified": true,
+      "wall_s": 12.837085921,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "[{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Oslo\\\",\\\"unit\\\":\\\"C\\\"}\"}]"
+    },
+    "tool": {
+     "ok": true,
+     "detail": "weather"
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 13031,
+    "p90": 13031
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 5013,
+   "plaintext": "[{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Oslo\\\",\\\"unit\\\":\\\"C\\\"}\"}]",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decide",
+   "kind": "decision",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 11525,
+     "first_delta_ms": null,
+     "completion_tokens": 11,
+     "tok_per_s": 0.95,
+     "answer": "{\"decision\":\"north\",\"reason\":\"south\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-98a3a7dcc62bc892",
+      "receipts_rejected": 0,
+      "receipts_verified": 2409,
+      "round_trips": 803,
+      "verified": true,
+      "wall_s": 11.440091933,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "{\"decision\":\"north\",\"reason\":\"south\"}"
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 11525,
+    "p90": 11525
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2409,
+   "plaintext": "{\"decision\":\"north\",\"reason\":\"south\"}",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "catalog-decode-4",
+   "kind": "tests.json",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 2269,
+     "first_delta_ms": null,
+     "completion_tokens": 4,
+     "tok_per_s": 1.76,
+     "finish": "length",
+     "answer": "\"Rain forms when warm\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-5cc304bab430f75d",
+      "receipts_rejected": 0,
+      "receipts_verified": 921,
+      "round_trips": 307,
+      "verified": true,
+      "wall_s": 2.009923784,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Rain forms when warm\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 2269,
+    "p90": 2269
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 921,
+   "plaintext": "\"Rain forms when warm\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "catalog-long-prefill",
+   "kind": "tests.json",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 10274,
+     "first_delta_ms": null,
+     "completion_tokens": 1,
+     "tok_per_s": 0.1,
+     "finish": "length",
+     "answer": "\"Water\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-2710eb65ad555db6",
+      "receipts_rejected": 0,
+      "receipts_verified": 363,
+      "round_trips": 121,
+      "verified": true,
+      "wall_s": 10.196230652,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Water\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 10274,
+    "p90": 10274
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 363,
+   "plaintext": "\"Water\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T22:39:52.530Z",
+ "failures": 0
+}

@@ -1,0 +1,132 @@
+{
+  "architectural_recommendation": {
+    "fast_and_secure_pure_crypto": "Backend A (PkSealedMpc2P): X25519/HPKE-sealed L0PKSH01 compiled shards + Z_{2^32} 2-party non-colluding P2P shards + FSS/Beaver nonlinearities + 2x Freivalds + baked-in recipient_pk. ~500x-1500x faster than pure FHE, 1 client RTT, 0B coordinator payload relay, 64B ciphertext overhead.",
+    "hardware_attested_max_speed": "Backend C (AttestedTeePkShard): Same L0PKSH01 binary + X25519 HPKE sealing + native BP3_g64 AVX2 (~8.1 tok/s on 7B) when hardware TEE trust (Intel TDX / AMD SEV-SNP / NVIDIA CC) is acceptable; can be layered WITH Backend A for defense-in-depth.",
+    "zero_collusion_pure_fhe": "Backend B (LeveledRnsBgv): 2-limb RNS BGV (N=4096, Q=90b, >=128-bit PQ) with exact inter-shard modulus switching achieves 0 integer error across shards without non-collusion, best paired with Track M compact cores (128x128/256x256) or GPU acceleration."
+  },
+  "backend_a_pk_sealed_mpc_2p": [
+    {
+      "client_intermediate_rtts": 0,
+      "cols": 576,
+      "compile_and_write_ms": 19.824315,
+      "exact_0_error": true,
+      "final_encrypted_response_bytes": 4752,
+      "inter_shard_binary_handoff_bytes": 14256,
+      "model": "SmolLM2-135M",
+      "parallel_4shard_exec_with_freivalds_ms": 3.514995,
+      "prompt_enc_ms": 0.40720300000000004,
+      "prompt_wire_bytes": 4736,
+      "recipient_decrypt_ms": 0.233349,
+      "rows": 576,
+      "shards": 4,
+      "single_lane_disk_bytes": 665565
+    },
+    {
+      "client_intermediate_rtts": 0,
+      "cols": 1536,
+      "compile_and_write_ms": 105.473976,
+      "exact_0_error": true,
+      "final_encrypted_response_bytes": 12432,
+      "inter_shard_binary_handoff_bytes": 37296,
+      "model": "Qwen2.5-1.5B",
+      "parallel_4shard_exec_with_freivalds_ms": 8.236406,
+      "prompt_enc_ms": 0.250297,
+      "prompt_wire_bytes": 12416,
+      "recipient_decrypt_ms": 0.14181,
+      "rows": 1536,
+      "shards": 4,
+      "single_lane_disk_bytes": 4720613
+    },
+    {
+      "client_intermediate_rtts": 0,
+      "cols": 3584,
+      "compile_and_write_ms": 606.9746190000001,
+      "exact_0_error": true,
+      "final_encrypted_response_bytes": 28816,
+      "inter_shard_binary_handoff_bytes": 86448,
+      "model": "Qwen2.5-7B",
+      "parallel_4shard_exec_with_freivalds_ms": 42.41675,
+      "prompt_enc_ms": 0.317134,
+      "prompt_wire_bytes": 28800,
+      "recipient_decrypt_ms": 0.206398,
+      "rows": 3584,
+      "shards": 4,
+      "single_lane_disk_bytes": 25692125
+    }
+  ],
+  "backend_b_leveled_rns_bgv_modswitch": [
+    {
+      "client_intermediate_rtts": 0,
+      "collusion_assumption": "NONE (Single-path pure post-quantum FHE!)",
+      "compile_shard0_ms": 27.055241000000002,
+      "compile_shard1_ms": 18.437754,
+      "decrypt_ms": 1.841617,
+      "galois_keygen_ms": 2050.8942380000003,
+      "galois_keys_bytes": 52297728,
+      "handoff_ct_bytes": 65536,
+      "input_ct_bytes": 131072,
+      "max_abs_integer_error": 0,
+      "mod_switch_only_ms": 0.592028,
+      "pk_encrypt_ms": 6.523479,
+      "q0_bits": 59,
+      "q1_bits": 50,
+      "rlwe_n": 4096,
+      "security_bits": ">=128 (HE Std N=4096 log2Q=109<=109 RNS-BGV)",
+      "shape": "128x128 -> 128x128",
+      "shard0_lvl1_plus_modswitch_ms": 874.398119,
+      "shard1_lvl0_ms": 273.054677,
+      "total_2shard_ms": 1147.452796,
+      "total_log2_q": 109
+    },
+    {
+      "client_intermediate_rtts": 0,
+      "collusion_assumption": "NONE (Single-path pure post-quantum FHE!)",
+      "compile_shard0_ms": 51.57822,
+      "compile_shard1_ms": 35.78271,
+      "decrypt_ms": 2.316063,
+      "galois_keygen_ms": 2911.760883,
+      "galois_keys_bytes": 74711040,
+      "handoff_ct_bytes": 65536,
+      "input_ct_bytes": 131072,
+      "max_abs_integer_error": 0,
+      "mod_switch_only_ms": 0.62575,
+      "pk_encrypt_ms": 6.302323,
+      "q0_bits": 59,
+      "q1_bits": 50,
+      "rlwe_n": 4096,
+      "security_bits": ">=128 (HE Std N=4096 log2Q=109<=109 RNS-BGV)",
+      "shape": "256x256 -> 256x256",
+      "shard0_lvl1_plus_modswitch_ms": 1274.033319,
+      "shard1_lvl0_ms": 422.305682,
+      "total_2shard_ms": 1696.3390009999998,
+      "total_log2_q": 109
+    }
+  ],
+  "track": "N11_PublicKey_Bound_Compiled_Shards",
+  "x25519_hpke_microbench": [
+    {
+      "open_us": 55.19894,
+      "payload_bytes": 1024,
+      "seal_us": 101.80562,
+      "sealed_bytes": 1088
+    },
+    {
+      "open_us": 69.69806,
+      "payload_bytes": 4096,
+      "seal_us": 132.24876,
+      "sealed_bytes": 4160
+    },
+    {
+      "open_us": 107.3373,
+      "payload_bytes": 14336,
+      "seal_us": 157.93338,
+      "sealed_bytes": 14400
+    },
+    {
+      "open_us": 292.85534,
+      "payload_bytes": 65536,
+      "seal_us": 345.80121999999994,
+      "sealed_bytes": 65600
+    }
+  ]
+}

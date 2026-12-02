@@ -1,0 +1,5 @@
+Preparing the private client for tiny-random/glm-5.3 (verifying the signed model kernel)...
+verifier kernel metadata: 25.0s (read+verify 1.0s, norms/scales 1.9s, assemble 22.1s), resident true
+local LM head: not possible (untied or bf16 table)
+Latent0 private OpenAI-compatible endpoint: http://127.0.0.1:18800/v1 (model tiny-random/glm-5.3); prompts stay on this machine
+API key (any request spends this account's credits): /home/jdt/latent0/.latent0-workers/lab/xdg/latent0/serve.key

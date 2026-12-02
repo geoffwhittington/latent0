@@ -1,0 +1,24 @@
+{
+ "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+ "checks": {
+  "decision": {
+   "ok": true,
+   "ms": 12143,
+   "decision": "dark"
+  },
+  "imageText": {
+   "ok": true,
+   "ms": 12515,
+   "text": " The image is a grid of squares, each square containing a different color. The squares are arranged in a grid pattern,"
+  },
+  "imageObject": {
+   "ok": true,
+   "ms": 16084,
+   "object": {
+    "shapes": true,
+    "main_color": "black"
+   }
+  }
+ },
+ "ok": true
+}

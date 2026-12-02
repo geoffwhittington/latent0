@@ -1,0 +1,57 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+contributors online: 6/6 (RAM available 28567 MiB)
+base p0 r1: 32 tokens, decode 69.987 s, passes 31
+base p1 r1: 32 tokens, decode 69.876 s, passes 31
+base p2 r1: 32 tokens, decode 69.716 s, passes 31
+region:near p0 r1: 32 tokens, decode 6.655 s, passes 31
+region:near p1 r1: 32 tokens, decode 6.731 s, passes 31
+region:near p2 r1: 32 tokens, decode 6.734 s, passes 31
+region:far p0 r1: 32 tokens, decode 73.51 s, passes 31
+region:far p1 r1: 32 tokens, decode 73.188 s, passes 31
+region:far p2 r1: 32 tokens, decode 73.672 s, passes 31
+base p0 r2: 32 tokens, decode 70.162 s, passes 31
+base p1 r2: 32 tokens, decode 70.271 s, passes 31
+base p2 r2: 32 tokens, decode 69.934 s, passes 31
+region:near p0 r2: 32 tokens, decode 6.638 s, passes 31
+region:near p1 r2: 32 tokens, decode 6.71 s, passes 31
+region:near p2 r2: 32 tokens, decode 6.694 s, passes 31
+region:far p0 r2: 32 tokens, decode 73.006 s, passes 31
+region:far p1 r2: 32 tokens, decode 73.494 s, passes 31
+region:far p2 r2: 32 tokens, decode 73.32 s, passes 31
+{
+ "base": {
+  "runs": 6,
+  "median_s_per_token": 2.18627015540625,
+  "mean_s_per_token": 2.1872228386197916,
+  "median_prefill_s": 5.186282869499999,
+  "identical_to_base": "6/6",
+  "receipts_rejected": 0,
+  "passes": 186,
+  "tokens": 192,
+  "speedup_vs_base": 1.0
+ },
+ "region_far": {
+  "runs": 6,
+  "median_s_per_token": 2.2939660489375,
+  "mean_s_per_token": 2.292655888984375,
+  "median_prefill_s": 6.2047421305,
+  "identical_to_base": "6/6",
+  "receipts_rejected": 0,
+  "passes": 186,
+  "tokens": 192,
+  "speedup_vs_base": 0.9530525338066221
+ },
+ "region_near": {
+  "runs": 6,
+  "median_s_per_token": 0.209431530328125,
+  "mean_s_per_token": 0.20917298901041667,
+  "median_prefill_s": 4.190018202999999,
+  "identical_to_base": "6/6",
+  "receipts_rejected": 0,
+  "passes": 186,
+  "tokens": 192,
+  "speedup_vs_base": 10.439068806788216
+ }
+}
+wrote /home/jdt/projects/latent0/results/network_perf/region.json

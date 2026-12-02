@@ -1,0 +1,73 @@
+   Compiling latent0-api v0.2.0 (/home/jdt/latent0/services/api)
+warning: unused import: `patch`
+ --> src/main.rs:6:34
+  |
+6 | use axum::routing::{delete, get, patch, post};
+  |                                  ^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `super::*`
+    --> src/main.rs:3511:9
+     |
+3511 |     use super::*;
+     |         ^^^^^^^^
+
+warning: field `class` is never read
+  --> src/sched_sim.rs:25:5
+   |
+12 | struct Sim {
+   |        --- field in this struct
+...
+25 |     class: &'static str,
+   |     ^^^^^
+   |
+   = note: `Sim` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `latent0-api` (bin "latent0-api" test) generated 3 warnings (run `cargo fix --bin "latent0-api" -p latent0-api --tests` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 6.13s
+     Running unittests src/main.rs (target/release/build/latent0-api/be471ca93d322a9b/out/latent0_api-be471ca93d322a9b)
+
+running 38 tests
+test credits::tests::a_client_claiming_zero_still_pays_for_attested_work ... ok
+test credits::tests::cost_rounds_up_and_scales_with_model_size ... ok
+test credits::tests::one_worker_cannot_inflate_its_own_pay_or_the_charge ... ok
+test device::tests::names_cannot_hide_characters ... ok
+test device::tests::client_ip_uses_the_proxy_header_only_from_loopback ... ok
+test network::tests::cached_summary_reports_staleness_and_carries_no_identifiers ... ok
+test network::tests::capability_sql_only_accepts_bounded_integers ... ok
+test network::tests::history_ranges_are_whitelisted ... ok
+test network::tests::small_user_activity_counts_are_suppressed ... ok
+test reputation::tests::new_workers_start_on_probation_and_graduate_with_samples ... ok
+test reputation::tests::one_fast_sample_does_not_dominate ... ok
+test reputation::tests::partial_profiles_parse_with_defaults ... ok
+test reputation::tests::tier_order_and_bounded_exploration ... ok
+test reputation::tests::transient_faults_recover_but_verification_failures_are_durable ... ok
+test sched_sim::sched_sim_compare_strategies ... ignored
+test reputation::tests::weights_are_configurable ... ok
+test scheduler::tests::a_party_is_judged_by_its_slowest_cell ... ok
+test scheduler::tests::advertised_memory_is_parsed_but_optional ... ok
+test scheduler::tests::an_operator_never_spans_two_parties_even_when_it_has_the_fastest_workers ... ok
+test scheduler::tests::pieces_are_contiguous_balanced_and_end_with_the_head ... ok
+test scheduler::tests::reputation_orders_only_within_security_constraints ... ok
+test scheduler::tests::spares_come_from_operators_outside_the_job ... ok
+test scheduler::tests::piece_count_grows_until_pieces_fit_worker_memory ... ok
+test scheduler::tests::workers_holding_the_exact_piece_are_preferred ... ok
+test tests::chat_completion_stream_chunks_match_openai_shape ... ok
+test tests::chat_markers_cannot_be_reassembled_from_fragments ... ok
+test tests::cloud_chat_rejects_non_text_and_unknown_roles_before_queueing ... ok
+test tests::cloud_threshold_is_a_majority_and_less_than_party_count ... ok
+test tests::e2ee_chat_tasks_require_ciphertext_envelopes ... ok
+test device::tests::user_codes_are_well_formed_and_normalise ... ok
+test tests::outcomes_are_attributed_by_pinned_key_not_by_self_declared_labels ... ok
+test tests::quorums_never_contain_two_workers_of_one_operator ... ok
+test tests::task_push_event_contains_no_request_payload ... ok
+test tests::token_classes_are_distinct ... ok
+test tests::tokens_are_opaque_and_stored_as_one_way_digests ... ok
+test tests::worker_allocation_fills_available_t_two_quorums_before_reserving_replacements ... ok
+test versions::tests::policy_refuses_old_and_foreign_workers ... ok
+test versions::tests::versions_parse_and_compare ... ok
+
+test result: ok. 37 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

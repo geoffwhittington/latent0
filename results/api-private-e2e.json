@@ -1,0 +1,31 @@
+{
+  "task_id": "94a5d80e-07f9-4000-a89a-67ee2d1d3216",
+  "status": "completed",
+  "verified": true,
+  "usage": {
+    "completion_tokens": 1,
+    "prompt_tokens": 34,
+    "total_tokens": 35
+  },
+  "timings_ms": {
+    "api_claim": 9,
+    "api_create": 18,
+    "api_result_upload": 17,
+    "total": 25570,
+    "verified_inference": 25522
+  },
+  "inference_metrics": {
+    "bytes_down": 102719460,
+    "bytes_up": 51227652,
+    "per_generated_token_wall_s": [],
+    "prefill_wall_s": 8.093199321,
+    "round_trips": 62
+  },
+  "privacy_check": {
+    "api_process_uid": 65534,
+    "client_profile_mounted": false,
+    "prompt_sentinel_found_in_api_task_response": false,
+    "prompt_sentinel_found_in_postgres_task_data": false,
+    "prompt_sentinel_found_in_redis_task_events": false
+  }
+}

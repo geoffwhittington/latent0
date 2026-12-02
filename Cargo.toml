@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/latent0-field",
+    "crates/latent0-kernel",
+    "crates/latent0-client",
+    "crates/latent0-proto",
+    "crates/latent0-registry",
+    "crates/latent0-research",
+    "crates/latent0-verify",
+    "crates/latent0-worker",
+    "apps/cli",
+    "tools/netem-proxy",
+    "crates/latent0-sysinfo",
+    "crates/latent0-gpu",
+    "crates/latent0-engine",
+    "crates/latent0-sdk",
+    "crates/latent0-platform",
+    "crates/latent0-pkshard",
+    "crates/latent0-universal",
+    "crates/latent0-ffi",
+]
+default-members = ["apps/cli"]
+
+[profile.release]
+debug = false
+opt-level = 3
+
+[profile.dev]
+opt-level = 2

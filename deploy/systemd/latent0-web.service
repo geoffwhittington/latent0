@@ -1,0 +1,17 @@
+[Unit]
+Description=Latent0 Web Frontend
+After=network-online.target latent0-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=latent0
+WorkingDirectory=/opt/latent0/current/web
+Environment=PORT=8080
+Environment=LATENT0_API_URL=http://127.0.0.1:8788
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 1.07s
+     Running tests/sharding.rs (target/release/build/latent0-engine/a400d3c4e510e356/out/sharding-a400d3c4e510e356)
+
+running 3 tests
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.7s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+test links_hide_shares_from_eavesdropper ... ok
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.5s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 1-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 19..30 + LM head in 3.5s, RSS 0.24 GB
+[party 2-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 19..30 + LM head in 3.6s, RSS 0.24 GB
+[party 0-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 19..30 + LM head in 3.6s, RSS 0.24 GB
+[party 1-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..19 in 4.4s, RSS 0.31 GB
+[party 0-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..19 in 4.4s, RSS 0.31 GB
+[party 2-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..19 in 4.4s, RSS 0.31 GB
+[party 1-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..4 in 1.1s, RSS 0.24 GB
+[party 2-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..4 in 1.1s, RSS 0.24 GB
+[party 0-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..4 in 1.2s, RSS 0.24 GB
+[party 1-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 4..30 + LM head in 4.4s, RSS 0.46 GB
+[party 0-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 4..30 + LM head in 4.4s, RSS 0.51 GB
+[party 2-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 4..30 + LM head in 4.5s, RSS 0.51 GB
+test pieces_can_be_reassigned_mid_session ... ok
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 4.6s, RSS 0.56 GB
+[party 0-s2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 26..30 + LM head in 2.4s, RSS 0.19 GB
+[party 2-s2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 26..30 + LM head in 2.5s, RSS 0.19 GB
+[party 1-s2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 26..30 + LM head in 2.6s, RSS 0.19 GB
+[party 2-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 13..26 in 4.2s, RSS 0.23 GB
+[party 1-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..13 in 4.3s, RSS 0.23 GB
+[party 1-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 13..26 in 4.4s, RSS 0.23 GB
+[party 2-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..13 in 4.4s, RSS 0.23 GB
+[party 0-s0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..13 in 4.5s, RSS 0.23 GB
+[party 0-s1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 13..26 in 4.5s, RSS 0.23 GB
+test sharded_parties_are_exact_and_hold_only_their_piece ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 56.36s
+

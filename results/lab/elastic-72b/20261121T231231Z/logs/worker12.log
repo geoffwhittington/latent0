@@ -1,0 +1,40 @@
+Registered worker-09dbf2a26616 with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795302753101,
+  "registered_at_unix_ms": 1795302753101,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:1",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:429496729600",
+      "operator:op0",
+      "mem:1610612736",
+      "threads:1",
+      "verified-id:w-53bae0b57f5f4a43"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-09dbf2a26616/session",
+    "max_cache_bytes": 429496729600,
+    "max_memory_bytes": 1610612736,
+    "max_threads": 1,
+    "platform": "linux-x86_64",
+    "public_key": "09dbf2a26616bae804147bcf4d7d3e95d7c05482c32ba232e60b1f2ce3c4df09",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-09dbf2a26616"
+  },
+  "relay_connected": false
+}
+Linked worker worker-09dbf2a26616 to account 2ca1529b-f664-4db3-b907-94815e1690fc: "online"
+Worker worker-09dbf2a26616 starting; Ctrl-C stops it
+connected to account API worker event stream
+[party 0] preloaded the last signed piece in 0.5s
+worker active at ws://127.0.0.1:18788/v1/workers/worker-09dbf2a26616/session (in-process party host)

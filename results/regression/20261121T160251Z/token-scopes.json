@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "matrix": [
+    {
+      "scope": "account",
+      "account_inference_contribute": "1 0 0"
+    },
+    {
+      "scope": "inference",
+      "account_inference_contribute": "0 1 0"
+    },
+    {
+      "scope": "contribute",
+      "account_inference_contribute": "0 0 1"
+    },
+    {
+      "scope": "account,inference",
+      "account_inference_contribute": "1 1 0"
+    },
+    {
+      "scope": "account,contribute",
+      "account_inference_contribute": "1 0 1"
+    },
+    {
+      "scope": "inference,contribute",
+      "account_inference_contribute": "0 1 1"
+    },
+    {
+      "scope": "account,inference,contribute",
+      "account_inference_contribute": "1 1 1"
+    },
+    {
+      "scope": "both",
+      "account_inference_contribute": "0 1 1"
+    },
+    {
+      "scope": "all",
+      "account_inference_contribute": "1 1 1"
+    }
+  ],
+  "login_token": "1 1 1",
+  "legacy_api": "0 1 0",
+  "legacy_contributor": "0 0 1",
+  "account_token_mints": true,
+  "inference_token_cannot_mint": true,
+  "revoke_by_id": true
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "a1bb2fd0-afa1-4c59-83ab-98dbe0c91ee9",
+  "http_status": 200,
+  "request_seconds": 24.445225,
+  "generated": "A",
+  "usage": {
+    "completion_tokens": 1,
+    "prompt_tokens": 8,
+    "total_tokens": 9
+  },
+  "verified": true,
+  "api_processes": 2,
+  "chat_dispatchers": 1
+}

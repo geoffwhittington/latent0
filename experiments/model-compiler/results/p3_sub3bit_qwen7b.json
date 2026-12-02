@@ -1,0 +1,34 @@
+[
+  {
+    "decode_1t_tps": 3.345835341240569,
+    "decode_4t_tps": 8.101789202469462,
+    "heldout_ppl": 7.65073424508604,
+    "label": "bp3_g64_gptq_qr",
+    "layer_bpw": 3.25,
+    "layer_bytes": 2650898432,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "prefill64_4t_tps": 13.406034492607114,
+    "quant_s": 318.528438791,
+    "total_bpw": 3.4297740963855423,
+    "total_bytes": 3264837632,
+    "total_compile_s": 796.0378184540001,
+    "total_mib": 3113.591796875,
+    "ttft_4t_ms": 4326.409874
+  },
+  {
+    "decode_1t_tps": 3.5622398516552236,
+    "decode_4t_tps": 8.80014723130326,
+    "heldout_ppl": 10.98103422112441,
+    "label": "sub3_mixed_285bpw_qr",
+    "layer_bpw": 2.852568319750698,
+    "layer_bytes": 2326728888,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "prefill64_4t_tps": 13.817229178184379,
+    "quant_s": 334.497666926,
+    "total_bpw": 3.089227818080357,
+    "total_bytes": 2940668088,
+    "total_compile_s": 812.0070465890001,
+    "total_mib": 2804.439628601074,
+    "ttft_4t_ms": 4197.657812
+  }
+]

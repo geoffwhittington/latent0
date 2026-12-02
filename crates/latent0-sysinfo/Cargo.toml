@@ -1,0 +1,15 @@
+[package]
+name = "latent0-sysinfo"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Resource and accelerator inventory for Latent0 workers and benchmarks (no user data)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+
+[[bin]]
+name = "latent0-sysinfo"
+path = "src/main.rs"

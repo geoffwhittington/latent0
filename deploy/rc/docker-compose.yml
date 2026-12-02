@@ -1,0 +1,59 @@
+# Latent0 v1.0.0-rc1 Production Release Candidate Stack
+# Coordinator (control-plane ONLY, 0 B inference data) + Trusted API Gateway + 2 Independent Worker Containers
+services:
+  coordinator:
+    build:
+      context: ../..
+      dockerfile: deploy/rc/Dockerfile
+    command: ["engine", "coordinator", "--bind", "0.0.0.0:9090"]
+    environment:
+      - RUST_LOG=info
+      - LATENT0_CONTROL_PLANE_ONLY=1
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/rc/Dockerfile
+    command: ["serve", "--bind", "0.0.0.0:8080"]
+    environment:
+      - RUST_LOG=info
+      - LATENT0_COORDINATOR_URL=http://coordinator:9090
+      - LATENT0_DEFAULT_SECURITY_MODE=single_worker_fhe
+      - LATENT0_REFUSE_SILENT_DOWNGRADE=1
+    ports:
+      - "8080:8080"
+    depends_on:
+      - coordinator
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+  worker-operator-a:
+    build:
+      context: ../..
+      dockerfile: deploy/rc/Dockerfile
+    command: ["contribute", "--coordinator", "http://coordinator:9090", "--pool", "public", "--memory-mib", "4096"]
+    environment:
+      - LATENT0_OPERATOR_DOMAIN=operator-a.example
+      - LATENT0_REGION=eu-west
+    depends_on:
+      - coordinator
+    restart: unless-stopped
+
+  worker-operator-b:
+    build:
+      context: ../..
+      dockerfile: deploy/rc/Dockerfile
+    command: ["contribute", "--coordinator", "http://coordinator:9090", "--pool", "public", "--memory-mib", "4096"]
+    environment:
+      - LATENT0_OPERATOR_DOMAIN=operator-b.example
+      - LATENT0_REGION=eu-west
+    depends_on:
+      - coordinator
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "worker_lease_s": 30,
+  "workers_held_at_kill": 3,
+  "freed_after_kill_s": 45,
+  "next_request_ok": true,
+  "live_client_run_s": 74,
+  "live_client_ok": true
+}

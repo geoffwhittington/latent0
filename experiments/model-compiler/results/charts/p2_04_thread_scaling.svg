@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460">
+<style>
+  text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #1f2937; }
+  .title { font-size: 16px; font-weight: 700; }
+  .sub { font-size: 11px; fill: #4b5563; }
+  .axis { font-size: 11px; fill: #374151; }
+  .tick { font-size: 10px; fill: #6b7280; }
+  .lbl { font-size: 9.5px; font-weight: 600; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; stroke-dasharray: 3,3; }
+</style>
+<rect width="820" height="460" fill="#ffffff" rx="6"/>
+<text x="24" y="28" class="title">Chart 4: Thread Scaling (1T / 2T / 4T / 8T) — Physical Cores Beat Hyperthreading</text>
+<text x="24" y="45" class="sub">Intel i7-7820HQ (4C/8T): 4T beats 8T by 11-18% across every kernel; bp4_exact_fused wins at all thread counts</text>
+<line x1="68" y1="406.0" x2="625" y2="406.0" class="grid"/>
+<text x="60" y="410.0" text-anchor="end" class="tick">0</text>
+<line x1="68" y1="349.0" x2="625" y2="349.0" class="grid"/>
+<text x="60" y="353.0" text-anchor="end" class="tick">40</text>
+<line x1="68" y1="292.0" x2="625" y2="292.0" class="grid"/>
+<text x="60" y="296.0" text-anchor="end" class="tick">80</text>
+<line x1="68" y1="235.0" x2="625" y2="235.0" class="grid"/>
+<text x="60" y="239.0" text-anchor="end" class="tick">120</text>
+<line x1="68" y1="178.0" x2="625" y2="178.0" class="grid"/>
+<text x="60" y="182.0" text-anchor="end" class="tick">160</text>
+<line x1="68" y1="121.0" x2="625" y2="121.0" class="grid"/>
+<text x="60" y="125.0" text-anchor="end" class="tick">200</text>
+<line x1="68" y1="64.0" x2="625" y2="64.0" class="grid"/>
+<text x="60" y="68.0" text-anchor="end" class="tick">240</text>
+<line x1="112.6" y1="64" x2="112.6" y2="406" class="grid"/>
+<text x="112.6" y="424" text-anchor="middle" class="tick">1T (phys)</text>
+<line x1="268.5" y1="64" x2="268.5" y2="406" class="grid"/>
+<text x="268.5" y="424" text-anchor="middle" class="tick">2T (phys)</text>
+<line x1="424.5" y1="64" x2="424.5" y2="406" class="grid"/>
+<text x="424.5" y="424" text-anchor="middle" class="tick">4T (phys)</text>
+<line x1="580.4" y1="64" x2="580.4" y2="406" class="grid"/>
+<text x="580.4" y="424" text-anchor="middle" class="tick">8T (HT)</text>
+<rect x="68" y="64" width="557" height="342" fill="none" stroke="#9ca3af"/>
+<text x="18" y="235.0" text-anchor="middle" class="axis" transform="rotate(-90 18 235.0)">Decode Throughput (tok/s)</text>
+<line x1="68" y1="252.8" x2="625" y2="252.8" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="74" y="247.8" class="lbl" fill="#4b5563">Phase 1 Best (8T Q4): 107.5 tok/s</text>
+<polyline points="112.6,256.8 268.5,173.9 424.5,103.0 580.4,156.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="112.6" cy="256.8" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.5" cy="173.9" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<circle cx="424.5" cy="103.0" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<text x="424.5" y="94.0" text-anchor="middle" class="lbl" fill="#2563eb">212.7</text>
+<circle cx="580.4" cy="156.0" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>
+<line x1="639" y1="82" x2="657" y2="82" stroke="#2563eb" stroke-width="2.5"/>
+<text x="663" y="86" class="tick">bp4_exact_fused (Exact i16)</text>
+<polyline points="112.6,254.3 268.5,181.4 424.5,122.1 580.4,186.2" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+<circle cx="112.6" cy="254.3" r="4.5" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.5" cy="181.4" r="4.5" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/>
+<circle cx="424.5" cy="122.1" r="4.5" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/>
+<text x="424.5" y="113.1" text-anchor="middle" class="lbl" fill="#7c3aed">199.2</text>
+<circle cx="580.4" cy="186.2" r="4.5" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/>
+<line x1="639" y1="106" x2="657" y2="106" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="663" y="110" class="tick">bp4_tmac_fused (Approx i8)</text>
+<polyline points="112.6,282.7 268.5,210.7 424.5,132.9 580.4,163.2" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="112.6" cy="282.7" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.5" cy="210.7" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<circle cx="424.5" cy="132.9" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<text x="424.5" y="123.9" text-anchor="middle" class="lbl" fill="#d97706">191.6</text>
+<circle cx="580.4" cy="163.2" r="4.5" fill="#d97706" stroke="#fff" stroke-width="1.2"/>
+<line x1="639" y1="130" x2="657" y2="130" stroke="#d97706" stroke-width="2.5"/>
+<text x="663" y="134" class="tick">q4_mse_fused (Q4_0xQ8_0)</text>
+<polyline points="112.6,275.9 268.5,200.5 424.5,127.7 580.4,174.8" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="112.6" cy="275.9" r="4.5" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<circle cx="268.5" cy="200.5" r="4.5" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<circle cx="424.5" cy="127.7" r="4.5" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<text x="424.5" y="118.7" text-anchor="middle" class="lbl" fill="#059669">195.3</text>
+<circle cx="580.4" cy="174.8" r="4.5" fill="#059669" stroke="#fff" stroke-width="1.2"/>
+<line x1="639" y1="154" x2="657" y2="154" stroke="#059669" stroke-width="2.5"/>
+<text x="663" y="158" class="tick">bp4_exact_fused_q8head</text>
+</svg>

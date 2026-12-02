@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "tests": [
+    {
+      "id": "text-short-next-token",
+      "modality": "text",
+      "description": "Single-token deterministic factual completion",
+      "inputs": {
+        "prompt": "The capital of Finland is",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 1,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.001,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "text-long-prefill",
+      "modality": "text",
+      "description": "Long-context prefill + next-token prediction",
+      "inputs": {
+        "prompt": "Read the passage and answer with the next likely word: Water covers most of Earth's surface. Sunlight warms the ocean and gives some liquid water enough energy to evaporate into the air. The invisible vapor rises, cools at higher altitude, and condenses around tiny particles of dust or salt. Many small droplets gather inside clouds while winds move the clouds across land and sea. When droplets collide, they grow larger and heavier. Air currents can hold some droplets aloft, but eventually gravity pulls the largest drops downward. The falling water may pass through warmer air, colder air, or both before it reaches the ground. The whole process continually moves water between oceans, atmosphere, rivers, soil, plants, and ice.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 1,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.001,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "text-decode-4",
+      "modality": "text",
+      "description": "Short prompt with 4-token autoregressive decode",
+      "inputs": {
+        "prompt": "Explain how rain forms in one short sentence.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 4,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.001,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "text-burst-4",
+      "modality": "text",
+      "description": "4-request concurrent burst",
+      "inputs": {
+        "prompt": "Give one useful word about weather.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 1,
+        "requests": 4,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.001,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "text-decode-32",
+      "modality": "text",
+      "description": "Standard 32-token decode throughput benchmark",
+      "inputs": {
+        "prompt": "Explain in two sentences why the sky is blue.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 32,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.001,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "vision-synthetic-grid",
+      "modality": "image",
+      "description": "Synthetic geometric grid image VQA",
+      "inputs": {
+        "prompt": "List the shapes visible in this synthetic test image.",
+        "messages": null,
+        "image_ref": "tests/assets/synthetic-grid.png",
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 16,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.005,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "file-synthetic-summary",
+      "modality": "file",
+      "description": "Synthetic structured document extraction",
+      "inputs": {
+        "prompt": "Extract the total amount from the attached synthetic invoice.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": null,
+        "file_ref": "tests/assets/synthetic-invoice.txt"
+      },
+      "generation": {
+        "max_tokens": 16,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.001,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "audio-synthetic-tone",
+      "modality": "audio",
+      "description": "Synthetic speech/tone audio transcription check",
+      "inputs": {
+        "prompt": "Transcribe the spoken synthetic phrase.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": "tests/assets/synthetic-phrase.wav",
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 24,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.005,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "video-synthetic-motion",
+      "modality": "video",
+      "description": "Synthetic 4-frame motion clip QA",
+      "inputs": {
+        "prompt": "Describe the direction the synthetic square moves across frames.",
+        "messages": null,
+        "image_ref": null,
+        "audio_ref": null,
+        "video_ref": "tests/assets/synthetic-motion.mp4",
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 16,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.005,
+        "min_tok_per_s": null
+      }
+    },
+    {
+      "id": "omni-synthetic-av",
+      "modality": "omni",
+      "description": "Synthetic combined audio + image + text prompt",
+      "inputs": {
+        "prompt": "Combine what is shown in the image and heard in the audio clip.",
+        "messages": null,
+        "image_ref": "tests/assets/synthetic-grid.png",
+        "audio_ref": "tests/assets/synthetic-phrase.wav",
+        "video_ref": null,
+        "file_ref": null
+      },
+      "generation": {
+        "max_tokens": 24,
+        "requests": 1,
+        "temperature": 0
+      },
+      "assertions": {
+        "rejected_receipts": 0,
+        "match_plaintext": true,
+        "max_logit_err": 0.005,
+        "min_tok_per_s": null
+      }
+    }
+  ]
+}

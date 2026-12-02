@@ -1,0 +1,246 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.010382334439782426,
+      "mean_abs_logit_err": 0.0037089833093720457,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.0091623303196684,
+      "mean_abs_logit_err": 0.002721895239925646,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.008648751132568577,
+      "mean_abs_logit_err": 0.003074341126214445,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.007014386355876923,
+      "mean_abs_logit_err": 0.0011703304340072347,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.\n\n",
+  "generated": " Helsinki.\n\n",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 18776980,
+    "bytes_up": 6241828,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.43851546399999985,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 0.028403017999999988,
+    "generated_tokens": 4,
+    "per_generated_token_wall_s": [
+      1.984277053,
+      2.050991564,
+      2.019850735
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 2.857938583,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 248,
+    "secret_sharing": {
+      "bad_frames": 0,
+      "bytes_down": 18776980,
+      "bytes_down_wire": 18776980,
+      "bytes_up": 6241828,
+      "cheaters_identified": [],
+      "client_share_s": 0.43851546399999985,
+      "compact_bits_sum": 12629,
+      "compact_rounds": 248,
+      "escalations": 0,
+      "freivalds_check_s": 0.017160377999999987,
+      "freivalds_setup_s": 10.721231211,
+      "late_responses_ignored": 0,
+      "links_encrypted": true,
+      "load_wall_s": 4.70961816,
+      "loads": 1,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 2,
+      "party_compute_max_s": 1.971048664,
+      "party_compute_sum_s": 3.672751869000002,
+      "rounds": 248,
+      "rounds_recovered": 0,
+      "shard_ranges": [
+        [
+          0,
+          31
+        ]
+      ],
+      "shards": 1,
+      "simulated_latency_s": 4.959999999999982,
+      "threshold": 1,
+      "verified": {
+        "cdn": "file:///home/jdt/projects/latent0/.latent0-registry/cdn",
+        "cheaters": [],
+        "checkpoint_bytes": 194463,
+        "checkpoint_ledger": "/home/jdt/projects/latent0/.latent0-ledger/bench/checkpoints-job-f63037c51268e7ea.jsonl",
+        "checkpoints": 248,
+        "execution_plan_digest": "sha256:754fe8c2d3881abe991c52fc43b9389928ffcb229adfa68011b2e1599a65009e",
+        "exposure_refusals": [],
+        "failed_attempts": 0,
+        "job_id": "job-f63037c51268e7ea",
+        "load_receipts_verified": 2,
+        "manifest_bytes": 107222,
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "per_party_checks": 0,
+        "ready": [
+          [
+            1,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 0,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 0.0,
+                "hits": 34,
+                "misses": 0,
+                "retries": 0,
+                "verify_s": 4.172688507
+              },
+              "job_s": 4.617623688,
+              "manifest_verify_s": 0.004515867,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20668231270,
+                "evictions": 0,
+                "load_s": 2.452097862,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-e79aee940f620c46"
+            }
+          ],
+          [
+            0,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 0,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 0.0,
+                "hits": 34,
+                "misses": 0,
+                "retries": 0,
+                "verify_s": 4.174568321
+              },
+              "job_s": 4.618992375,
+              "manifest_verify_s": 0.004565007,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20668231270,
+                "evictions": 0,
+                "load_s": 2.451421081,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-a040216d3eb4eb9e"
+            }
+          ]
+        ],
+        "receipt_reject_reasons": [],
+        "receipt_verify_s": 0.13412543000000002,
+        "receipts_rejected": 0,
+        "receipts_verified": 496,
+        "replacements": [],
+        "resident": [
+          [
+            34,
+            0,
+            461951232
+          ],
+          [
+            34,
+            0,
+            461951232
+          ]
+        ],
+        "retried_rounds": 0,
+        "stale_rejected": 0,
+        "worker_sign_s": 0.12749961900000006,
+        "workers": [
+          {
+            "cached_bytes": 461951232,
+            "cached_shards": 34,
+            "challenge": "c43847e5c94a23e62bd28455bba01d1b",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20668231270,
+            "operator": "op-0",
+            "ram_available_bytes": 29526044672,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-a040216d3eb4eb9e",
+            "worker_key": "2d93979b0deb1cd2741319a52734bbf3891fc5a361186e6b22a9be108a6dec3d"
+          },
+          {
+            "cached_bytes": 461951232,
+            "cached_shards": 34,
+            "challenge": "bf2678ecf2039ee332e112cddba647ac",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20668231270,
+            "operator": "op-1",
+            "ram_available_bytes": 29525901312,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-e79aee940f620c46",
+            "worker_key": "d2bef88b46ee58d87f70edf9fa869a78821d13dcbcb7a78b8a16602a57ed4b8c"
+          }
+        ]
+      },
+      "worker_rss_bytes": [
+        492867584,
+        492851200
+      ]
+    },
+    "server_compute_s": 8.882493683999995,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "shard_ranges": [],
+    "shard_rss_bytes": [],
+    "wall_s": 26.322026251,
+    "worker_compute_critical_path_s": 1.971048664,
+    "worker_compute_sum_s": 3.672751869000002,
+    "worker_stats": {},
+    "workers": 2
+  }
+}

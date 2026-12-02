@@ -1,0 +1,2439 @@
+{
+  "phase": "Phase 14 — Native GPU and Cryptographic Hardware Acceleration",
+  "host_arch": "x86_64",
+  "host_os": "linux",
+  "contract_magic": "L0PTEN14",
+  "golden_vector_sha256": "3cbb6782f9343e9446fc047409514f5eecb5ba7afac66f6ba39f6c74f0662fdf",
+  "backend_matrix": [
+    {
+      "backend": "nvidia_cuda",
+      "target_id": "nvidia-cuda",
+      "kernel_language": "CUDA C++ (.cu / PTX sm_75..sm_90)",
+      "validation_status": "implemented",
+      "host_device_used": "not installed on notebook (standalone CUDA bench kit provided)",
+      "supports_64bit_int_native": true,
+      "supports_gpu_resident_kv": true,
+      "supports_async_stream_overlap": true,
+      "min_consumer_vram_mb": 4096,
+      "standalone_bench_kit": "scripts/gpu-bench-nvidia",
+      "notes": "Native 64/128-bit __umul64hi, warp-shuffle NTT, DP4A/Q8/Q4 matmul, CUDA Streams overlap; run scripts/gpu-bench-nvidia on RTX/Quadro/A100/H100."
+    },
+    {
+      "backend": "amd_rocm_hip",
+      "target_id": "amd-rocm-hip",
+      "kernel_language": "ROCm HIP (.hip / RDNA3+CDNA2/3)",
+      "validation_status": "implemented",
+      "host_device_used": "not installed on notebook (standalone ROCm/HIP bench kit provided)",
+      "supports_64bit_int_native": true,
+      "supports_gpu_resident_kv": true,
+      "supports_async_stream_overlap": true,
+      "min_consumer_vram_mb": 4096,
+      "standalone_bench_kit": "scripts/gpu-bench-amd",
+      "notes": "Native HIP wave32/wave64 kernels, LDS NTT, Q8/Q4 share matmul, hipStream async overlap; run scripts/gpu-bench-amd on RX 7000/MI200/MI300."
+    },
+    {
+      "backend": "apple_metal",
+      "target_id": "apple-metal",
+      "kernel_language": "Metal Shading Language 3.1 (.metal) + wgpu Metal",
+      "validation_status": "implemented",
+      "host_device_used": "Linux x86_64 host (standalone Apple Metal + wgpu bench kit provided)",
+      "supports_64bit_int_native": true,
+      "supports_gpu_resident_kv": true,
+      "supports_async_stream_overlap": true,
+      "min_consumer_vram_mb": 4096,
+      "standalone_bench_kit": "scripts/gpu-bench-apple-metal",
+      "notes": "Unified memory zero-copy (MTLResourceStorageModeShared), simd_shuffle_xor NTT, native uint64_t/mulhi; run scripts/gpu-bench-apple-metal on M1/M2/M3/M4."
+    },
+    {
+      "backend": "vulkan_compute",
+      "target_id": "vulkan-compute",
+      "kernel_language": "WGSL -> SPIR-V (wgpu 30 Vulkan 1.4)",
+      "validation_status": "functionally_tested",
+      "host_device_used": "llvmpipe (LLVM 21.1.8, 256 bits) (Cpu)",
+      "supports_64bit_int_native": false,
+      "supports_gpu_resident_kv": true,
+      "supports_async_stream_overlap": true,
+      "min_consumer_vram_mb": 4096,
+      "standalone_bench_kit": "crates/latent0-gpu (cargo test --release -p latent0-gpu)",
+      "notes": "7 WGSL compute pipelines compiled & executed LIVE via wgpu Vulkan; exact 64-bit u32x2 arithmetic; bit-exact parity verified on host llvmpipe Vulkan 1.4 (hardware GPU render node restricted by OS permissions)."
+    },
+    {
+      "backend": "web_gpu",
+      "target_id": "webgpu-wgsl",
+      "kernel_language": "WebGPU WGSL (shared shader suite with VulkanCompute)",
+      "validation_status": "functionally_tested",
+      "host_device_used": "Validated via wgpu WGSL validator + Vulkan SPIR-V execution",
+      "supports_64bit_int_native": false,
+      "supports_gpu_resident_kv": true,
+      "supports_async_stream_overlap": false,
+      "min_consumer_vram_mb": 2048,
+      "standalone_bench_kit": null,
+      "notes": "Uses strictly WebGPU-1.0-compliant WGSL (no native u64 extension, <= 8 storage bindings, workgroup_size 64) for browser/edge workers; synchronous host-mapped readback."
+    },
+    {
+      "backend": "cpu_simd",
+      "target_id": "cpu-simd-exact",
+      "kernel_language": "Rust AVX2/FMA / ARM NEON exact reference",
+      "validation_status": "hardware_performance_validated",
+      "host_device_used": "x86_64 (linux)",
+      "supports_64bit_int_native": true,
+      "supports_gpu_resident_kv": false,
+      "supports_async_stream_overlap": true,
+      "min_consumer_vram_mb": 0,
+      "standalone_bench_kit": "scripts/apple-silicon-bench",
+      "notes": "Always-available bit-exact fallback with identical cryptographic security guarantees."
+    }
+  ],
+  "live_wgpu_adapter": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+  "is_software_vulkan": true,
+  "live_kernel_parity_suite": [
+    {
+      "kernel_name": "q8_z64_secret_share_matmul",
+      "category": "protected_linear",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "256x256 (Z_{2^64})",
+      "cpu_ref_ms": 0.036241,
+      "gpu_exec_ms": 1.9824170000000003,
+      "bit_exact": true,
+      "max_abs_err": 0.0,
+      "elements_verified": 256
+    },
+    {
+      "kernel_name": "beaver_mul_z64_party1",
+      "category": "mpc_beaver",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "16384 shares (Z_{2^64})",
+      "cpu_ref_ms": 0.022799999999999997,
+      "gpu_exec_ms": 2.069505,
+      "bit_exact": true,
+      "max_abs_err": 0.0,
+      "elements_verified": 16384
+    },
+    {
+      "kernel_name": "fss_bgi19_dcf_batch_eval",
+      "category": "fss_nonlinear",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "8192 8-level DCF gates",
+      "cpu_ref_ms": 0.537459,
+      "gpu_exec_ms": 1.255062,
+      "bit_exact": true,
+      "max_abs_err": 0.0,
+      "elements_verified": 8192
+    },
+    {
+      "kernel_name": "crypto_preprocessing_beaver_prg",
+      "category": "preprocessing",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "16384 Beaver triples",
+      "cpu_ref_ms": 0.29875700000000005,
+      "gpu_exec_ms": 1.224506,
+      "bit_exact": true,
+      "max_abs_err": 0.0,
+      "elements_verified": 16384
+    },
+    {
+      "kernel_name": "ckks_bfv_negacyclic_ntt_intt_n4096",
+      "category": "fhe_ntt",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "N=4096, q=1073707009",
+      "cpu_ref_ms": 0.32104,
+      "gpu_exec_ms": 3.9076470000000003,
+      "bit_exact": true,
+      "max_abs_err": 0.0,
+      "elements_verified": 4096
+    },
+    {
+      "kernel_name": "diffusion_conv2d_3x3_denoise_step",
+      "category": "image_video_denoise",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "128x128 latent feature map",
+      "cpu_ref_ms": 0.14089,
+      "gpu_exec_ms": 0.655832,
+      "bit_exact": true,
+      "max_abs_err": 0.0,
+      "elements_verified": 16384
+    },
+    {
+      "kernel_name": "audio_wavenet_fir16_tanh_block",
+      "category": "audio_generation",
+      "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+      "problem_size": "16000 samples (1.0s @ 16kHz)",
+      "cpu_ref_ms": 0.438851,
+      "gpu_exec_ms": 0.7977000000000001,
+      "bit_exact": true,
+      "max_abs_err": 1.4901161193847656e-7,
+      "elements_verified": 16000
+    }
+  ],
+  "gpu_resident_pipeline": {
+    "backend_executed": "llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+    "layers_simulated": 4,
+    "dim": 128,
+    "kv_seq_len": 256,
+    "naive_host_transfers": 16,
+    "resident_host_transfers": 2,
+    "transfer_reduction_factor": 8.0,
+    "naive_total_ms": 2.1738999999999997,
+    "resident_total_ms": 0.939651,
+    "kv_cache_vram_bytes": 2097152,
+    "bit_exact_vs_cpu": true
+  },
+  "consumer_vram_execution_plans": [
+    {
+      "model_id": "convaiinnovations/laya",
+      "backend": "nvidia_cuda",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 347.703125,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 819.703125,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "TensorCore_ColPair_Z64_Aligned128B",
+      "workgroup_tile": "warp32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 364593152,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 364593152,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 834355200,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "convaiinnovations/laya",
+      "backend": "amd_rocm_hip",
+      "vram_budget_mb": 6144,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 347.703125,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 819.703125,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "LDS_BankFree_ColPair_Z64_Wave32",
+      "workgroup_tile": "wave32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 364593152,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 364593152,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 834355200,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "convaiinnovations/laya",
+      "backend": "apple_metal",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 347.703125,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 819.703125,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "UnifiedZeroCopy_Shared_Simdgroup32",
+      "workgroup_tile": "simdgroup32_tile64x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 364593152,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 364593152,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 834355200,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "convaiinnovations/laya",
+      "backend": "vulkan_compute",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 347.703125,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 819.703125,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "SPIRV_ColPairU32_Subgroup32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 364593152,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 364593152,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 834355200,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "convaiinnovations/laya",
+      "backend": "web_gpu",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 347.703125,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 819.703125,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "WGSL_Portable_ColPairU32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 364593152,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 364593152,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 834355200,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "backend": "nvidia_cuda",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 32,
+      "weights_per_shard_mb": 318.75,
+      "persistent_kv_per_shard_mb": 640.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 982.75,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "TensorCore_ColPair_Z64_Aligned128B",
+      "workgroup_tile": "warp32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 334233600,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 671088640,
+          "offset_bytes": 334233600,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1005322240,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "backend": "amd_rocm_hip",
+      "vram_budget_mb": 6144,
+      "recommended_shards": 1,
+      "layers_per_shard": 32,
+      "weights_per_shard_mb": 318.75,
+      "persistent_kv_per_shard_mb": 640.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 982.75,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "LDS_BankFree_ColPair_Z64_Wave32",
+      "workgroup_tile": "wave32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 334233600,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 671088640,
+          "offset_bytes": 334233600,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1005322240,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "backend": "apple_metal",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 32,
+      "weights_per_shard_mb": 318.75,
+      "persistent_kv_per_shard_mb": 640.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 982.75,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "UnifiedZeroCopy_Shared_Simdgroup32",
+      "workgroup_tile": "simdgroup32_tile64x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 334233600,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 671088640,
+          "offset_bytes": 334233600,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1005322240,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "backend": "vulkan_compute",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 32,
+      "weights_per_shard_mb": 318.75,
+      "persistent_kv_per_shard_mb": 640.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 982.75,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "SPIRV_ColPairU32_Subgroup32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 334233600,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 671088640,
+          "offset_bytes": 334233600,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1005322240,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "backend": "web_gpu",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 32,
+      "weights_per_shard_mb": 318.75,
+      "persistent_kv_per_shard_mb": 640.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 982.75,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "WGSL_Portable_ColPairU32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 334233600,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 671088640,
+          "offset_bytes": 334233600,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1005322240,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "backend": "nvidia_cuda",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 702.84375,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 1174.84375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "TensorCore_ColPair_Z64_Aligned128B",
+      "workgroup_tile": "warp32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 736985088,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 736985088,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1206747136,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "backend": "amd_rocm_hip",
+      "vram_budget_mb": 6144,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 702.84375,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 1174.84375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "LDS_BankFree_ColPair_Z64_Wave32",
+      "workgroup_tile": "wave32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 736985088,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 736985088,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1206747136,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "backend": "apple_metal",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 702.84375,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 1174.84375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "UnifiedZeroCopy_Shared_Simdgroup32",
+      "workgroup_tile": "simdgroup32_tile64x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 736985088,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 736985088,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1206747136,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "backend": "vulkan_compute",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 702.84375,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 1174.84375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "SPIRV_ColPairU32_Subgroup32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 736985088,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 736985088,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1206747136,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "backend": "web_gpu",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 702.84375,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 1174.84375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "WGSL_Portable_ColPairU32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 736985088,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 736985088,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 1206747136,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "backend": "nvidia_cuda",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 2,
+      "layers_per_shard": 14,
+      "weights_per_shard_mb": 1750.21875,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 2222.21875,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "TensorCore_ColPair_Z64_Aligned128B",
+      "workgroup_tile": "warp32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 1835237376,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 1835237376,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 2304999424,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "backend": "amd_rocm_hip",
+      "vram_budget_mb": 6144,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 3500.4375,
+      "persistent_kv_per_shard_mb": 896.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 4420.4375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "LDS_BankFree_ColPair_Z64_Wave32",
+      "workgroup_tile": "wave32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 3670474752,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 939524096,
+          "offset_bytes": 3670474752,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 4609998848,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "backend": "apple_metal",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 3500.4375,
+      "persistent_kv_per_shard_mb": 896.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 4420.4375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "UnifiedZeroCopy_Shared_Simdgroup32",
+      "workgroup_tile": "simdgroup32_tile64x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 3670474752,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 939524096,
+          "offset_bytes": 3670474752,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 4609998848,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "backend": "vulkan_compute",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 28,
+      "weights_per_shard_mb": 3500.4375,
+      "persistent_kv_per_shard_mb": 896.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 4420.4375,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "SPIRV_ColPairU32_Subgroup32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 3670474752,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 939524096,
+          "offset_bytes": 3670474752,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 4609998848,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "backend": "web_gpu",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 2,
+      "layers_per_shard": 14,
+      "weights_per_shard_mb": 1750.21875,
+      "persistent_kv_per_shard_mb": 448.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 2222.21875,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "WGSL_Portable_ColPairU32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 1835237376,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 469762048,
+          "offset_bytes": 1835237376,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 2304999424,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "stabilityai/sd-turbo",
+      "backend": "nvidia_cuda",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 16,
+      "weights_per_shard_mb": 425.0,
+      "persistent_kv_per_shard_mb": 40.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 489.0,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "TensorCore_ColPair_Z64_Aligned128B",
+      "workgroup_tile": "warp32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 445644800,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 41943040,
+          "offset_bytes": 445644800,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 487587840,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "stabilityai/sd-turbo",
+      "backend": "amd_rocm_hip",
+      "vram_budget_mb": 6144,
+      "recommended_shards": 1,
+      "layers_per_shard": 16,
+      "weights_per_shard_mb": 425.0,
+      "persistent_kv_per_shard_mb": 40.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 489.0,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "LDS_BankFree_ColPair_Z64_Wave32",
+      "workgroup_tile": "wave32_tile128x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 445644800,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 41943040,
+          "offset_bytes": 445644800,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 487587840,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "stabilityai/sd-turbo",
+      "backend": "apple_metal",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 16,
+      "weights_per_shard_mb": 425.0,
+      "persistent_kv_per_shard_mb": 40.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 489.0,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "UnifiedZeroCopy_Shared_Simdgroup32",
+      "workgroup_tile": "simdgroup32_tile64x64",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 445644800,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 41943040,
+          "offset_bytes": 445644800,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 487587840,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "stabilityai/sd-turbo",
+      "backend": "vulkan_compute",
+      "vram_budget_mb": 8192,
+      "recommended_shards": 1,
+      "layers_per_shard": 16,
+      "weights_per_shard_mb": 425.0,
+      "persistent_kv_per_shard_mb": 40.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 489.0,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "SPIRV_ColPairU32_Subgroup32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 445644800,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 41943040,
+          "offset_bytes": 445644800,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 487587840,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    },
+    {
+      "model_id": "stabilityai/sd-turbo",
+      "backend": "web_gpu",
+      "vram_budget_mb": 4096,
+      "recommended_shards": 1,
+      "layers_per_shard": 16,
+      "weights_per_shard_mb": 425.0,
+      "persistent_kv_per_shard_mb": 40.0,
+      "activation_arena_mb": 24.0,
+      "total_vram_per_shard_mb": 489.0,
+      "fits_vram_budget": true,
+      "cpu_fallback_required": false,
+      "gpu_resident_mode": true,
+      "memory_layout": "WGSL_Portable_ColPairU32",
+      "workgroup_tile": "wg64_seg128_tb4",
+      "fusion_groups": [
+        {
+          "group_id": "fg0_qkv_fused_linear",
+          "ops": [
+            "q_proj_z64",
+            "k_proj_z64",
+            "v_proj_z64",
+            "kv_append_vram"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg1_secure_attn_rmsnorm",
+          "ops": [
+            "qk_beaver_dot",
+            "dcf_softmax_piecewise",
+            "v_weighted_sum",
+            "rmsnorm_u64_square"
+          ],
+          "eliminates_vram_roundtrips": 4,
+          "register_or_lds_resident": true
+        },
+        {
+          "group_id": "fg2_swiglu_down_fused",
+          "ops": [
+            "gate_up_fused_z64",
+            "dcf_silu_spline",
+            "beaver_mul_z64",
+            "down_proj_z64"
+          ],
+          "eliminates_vram_roundtrips": 3,
+          "register_or_lds_resident": true
+        }
+      ],
+      "arena_buffers": [
+        {
+          "name": "shard_weights_q",
+          "size_bytes": 445644800,
+          "offset_bytes": 0,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "protected_kv_cache_resident",
+          "size_bytes": 41943040,
+          "offset_bytes": 445644800,
+          "persistent_across_tokens": true
+        },
+        {
+          "name": "aliased_activation_beaver_scratch",
+          "size_bytes": 25165824,
+          "offset_bytes": 487587840,
+          "persistent_across_tokens": false
+        }
+      ],
+      "async_overlap_schedule": [
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_qkv_and_attn_compute",
+          "overlaps_with": "layer_L-1_hpke_share_rx_and_beaver_open"
+        },
+        {
+          "stream_id": 1,
+          "micro_stage": "layer_L_beaver_mask_tx_tcp",
+          "overlaps_with": "layer_L_mlp_gate_up_local_linear"
+        },
+        {
+          "stream_id": 0,
+          "micro_stage": "layer_L_down_proj_and_next_prefetch",
+          "overlaps_with": "layer_L_receipt_sign_and_next_hop_hpke_seal"
+        }
+      ]
+    }
+  ],
+  "live_async_overlap": {
+    "microbatches": 8,
+    "payload_bytes_per_hop": 12416,
+    "sequential_wall_ms": 59.145517,
+    "overlapped_wall_ms": 52.698254,
+    "overlap_speedup": 1.122343009694401,
+    "bit_exact_verified": true
+  },
+  "heterogeneous_5vendor_pipeline": {
+    "hops": [
+      {
+        "hop_index": 0,
+        "worker_label": "worker-nv-0 (CUDA contract)",
+        "backend": "nvidia_cuda",
+        "execution_engine": "cpu-exact-emulating-contract",
+        "wire_bytes": 1148,
+        "payload_sha256_prefix": "e562e43397e75c4c"
+      },
+      {
+        "hop_index": 1,
+        "worker_label": "worker-amd-1 (ROCm contract)",
+        "backend": "amd_rocm_hip",
+        "execution_engine": "cpu-exact-emulating-contract",
+        "wire_bytes": 1149,
+        "payload_sha256_prefix": "f9674b76433e7d21"
+      },
+      {
+        "hop_index": 2,
+        "worker_label": "worker-apple-2 (Metal contract)",
+        "backend": "apple_metal",
+        "execution_engine": "cpu-exact-emulating-contract",
+        "wire_bytes": 1148,
+        "payload_sha256_prefix": "b4cfba6c789b5a9f"
+      },
+      {
+        "hop_index": 3,
+        "worker_label": "worker-vk-3 (LIVE Vulkan WGSL)",
+        "backend": "vulkan_compute",
+        "execution_engine": "live-wgpu: llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)",
+        "wire_bytes": 1151,
+        "payload_sha256_prefix": "77c3fc29d7b54a44"
+      },
+      {
+        "hop_index": 4,
+        "worker_label": "worker-cpu-4 (CPU AVX2 fallback)",
+        "backend": "cpu_simd",
+        "execution_engine": "cpu-exact-emulating-contract",
+        "wire_bytes": 1145,
+        "payload_sha256_prefix": "5069a764445b07a6"
+      }
+    ],
+    "end_to_end_bit_exact": true,
+    "coordinator_payload_bytes": 0
+  },
+  "live_api_accelerators_ok": true,
+  "live_api_plan_4gb_ok": true
+}

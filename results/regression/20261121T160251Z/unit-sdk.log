@@ -1,0 +1,19 @@
+   Compiling latent0-sdk v0.2.0 (/home/jdt/latent0/crates/latent0-sdk)
+    Finished `release` profile [optimized] target(s) in 3.21s
+     Running unittests src/lib.rs (target/release/build/latent0-sdk/e5c0142b1a6211e4/out/latent0_sdk-e5c0142b1a6211e4)
+
+running 5 tests
+test api::tests::insufficient_credits_is_a_typed_error ... ok
+test api::tests::tokens_never_go_to_remote_plain_http ... ok
+test openai::tests::requests_validate ... ok
+test openai::tests::tools_become_a_constrained_choice ... ok
+test profile::tests::explicit_token_beats_env_beats_profile ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests latent0_sdk
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

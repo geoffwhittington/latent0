@@ -1,0 +1,57 @@
+[package]
+name = "model-benchmarks"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[[bin]]
+name = "latent-bench"
+path = "src/main.rs"
+
+[[bin]]
+name = "latent-compile"
+path = "src/bin/latent_compile.rs"
+
+[[bin]]
+name = "latent-run"
+path = "src/bin/latent_run.rs"
+
+[[bin]]
+name = "phase2"
+path = "src/bin/phase2.rs"
+
+[[bin]]
+name = "phase3"
+path = "src/bin/phase3.rs"
+
+[[bin]]
+name = "latent-stream-run"
+path = "src/bin/latent_stream_run.rs"
+
+[[bin]]
+name = "track-structural"
+path = "src/bin/track_structural.rs"
+
+[[bin]]
+name = "track-crypto"
+path = "src/bin/track_crypto.rs"
+
+[[bin]]
+name = "track-pk-shards"
+path = "src/bin/track_pk_shards.rs"
+
+[dependencies]
+anyhow = "1.0.104"
+clap = { version = "4.6.8", features = ["derive"] }
+half = "2.7.1"
+latent0-field = { path = "../../../crates/latent0-field" }
+latent0-kernel = { path = "../../../crates/latent0-kernel" }
+model-compiler = { path = "../compiler" }
+model-runtime = { path = "../runtime" }
+rand = "0.10.4"
+rand_chacha = "0.10.0"
+rayon = "1.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.1"
+tokenizers = { version = "0.23.2", default-features = false, features = ["onig"] }

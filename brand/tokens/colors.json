@@ -1,0 +1,18 @@
+{
+  "brand": {
+    "violet": "#7628F5",
+    "indigo": "#4F00D7",
+    "ink": "#0B071F",
+    "lavender": "#F3EDFF",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "display": "Sora, sans-serif",
+    "body": "Inter, sans-serif",
+    "fallback": "Arial, sans-serif"
+  },
+  "radii": {
+    "button": "12px",
+    "card": "18px"
+  }
+}

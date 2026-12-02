@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-20T05:00:15.185Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "burst-6x16",
+      "request_count": 6,
+      "max_tokens": 16,
+      "prompt_chars": 45,
+      "batch_wall_s": 174.31,
+      "aggregate_completion_tokens": 96,
+      "aggregate_completion_tokens_per_wall_second": 0.551,
+      "measurements": [
+        {
+          "elapsed_s": 77.9,
+          "first_delta_s": 18.65,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.205,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "8927278e-c4c7-467d-aa74-00a135094992"
+        },
+        {
+          "elapsed_s": 113.99,
+          "first_delta_s": 54.71,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.14,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "4af3ec4b-fccf-4bb4-8d25-01a749bd4836"
+        },
+        {
+          "elapsed_s": 174.3,
+          "first_delta_s": 86.13,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.092,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "41e9fdd4-a69e-494b-a015-54b43eaab8fe"
+        },
+        {
+          "elapsed_s": 77.91,
+          "first_delta_s": 18.65,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.205,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "088e3980-10da-42b8-9000-a9001cfe900c"
+        },
+        {
+          "elapsed_s": 174.31,
+          "first_delta_s": 86.13,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.092,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "3d2b3865-527e-401d-93d4-e01c4a0fcd3d"
+        },
+        {
+          "elapsed_s": 112.59,
+          "first_delta_s": 53.19,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.142,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "e95377c2-8b3c-40ee-b59e-15161e3c3c6f"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "8927278e-c4c7-467d-aa74-00a135094992",
+    "088e3980-10da-42b8-9000-a9001cfe900c",
+    "e95377c2-8b3c-40ee-b59e-15161e3c3c6f",
+    "4af3ec4b-fccf-4bb4-8d25-01a749bd4836",
+    "41e9fdd4-a69e-494b-a015-54b43eaab8fe",
+    "3d2b3865-527e-401d-93d4-e01c4a0fcd3d"
+  ]
+}

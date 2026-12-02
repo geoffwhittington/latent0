@@ -1,0 +1,24 @@
+registered Qwen/Qwen2.5-1.5B-Instruct as sha256:32058e812c787dc23c52bfbc348294bcf51f1b27a089f1e78b8e2605f5fc9900 (5624.9 MB kernel, estimate 5619.4 MB)
+	Command being timed: "./latent0-ckks models register Qwen/Qwen2.5-1.5B-Instruct"
+	User time (seconds): 245.47
+	System time (seconds): 29.17
+	Percent of CPU this job got: 26%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:59.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4423940
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 260
+	Minor (reclaiming a frame) page faults: 16003489
+	Voluntary context switches: 34980
+	Involuntary context switches: 31310
+	Swaps: 0
+	File system inputs: 9630856
+	File system outputs: 10987624
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,72 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"short-next-token","batch_wall_s":82.66,"requests":[{"elapsed_s":82.66,"first_delta_s":82.32,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-32-token-decode","batch_wall_s":20.04,"requests":[{"elapsed_s":20.04,"first_delta_s":4.32,"completion_tokens":32,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T19:58:30.173Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 82.66,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.012,
+      "measurements": [
+        {
+          "elapsed_s": 82.66,
+          "first_delta_s": 82.32,
+          "completion_tokens": 1,
+          "prompt_tokens": 34,
+          "completion_tokens_per_end_to_end_second": 0.012,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "d2645a73-0acb-4943-b241-78029a46f880"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 20.04,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 1.597,
+      "measurements": [
+        {
+          "elapsed_s": 20.04,
+          "first_delta_s": 4.32,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 1.597,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky is blue because it is a reflection of the sunlight that falls on Earth. The Earth's atmosphere scatters and disperses the sunlight, causing it to",
+          "output_chars": 153,
+          "output_sha256": "906115e48ccd684629ae2103ae10629d8a1dd78ffb0f2c04a3405bc6ef85f423",
+          "task_id": "fa0df306-c2ee-45d1-ae95-4a760872afb5"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "d2645a73-0acb-4943-b241-78029a46f880",
+    "fa0df306-c2ee-45d1-ae95-4a760872afb5"
+  ]
+}
+Benchmark cleanup removed 2 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-25T10:02:31.104Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 4,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 16.4,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.061,
+      "measurements": [
+        {
+          "elapsed_s": 16.4,
+          "first_delta_s": 16.3,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.061,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "c5c50bd2-a0fc-40ea-ab21-3ff3a1f1a55a"
+        }
+      ]
+    },
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 30.82,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.032,
+      "measurements": [
+        {
+          "elapsed_s": 30.82,
+          "first_delta_s": 30.75,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.032,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "output_chars": 5,
+          "output_sha256": "7ca7dea906800f87091b819132ecf2aa2b7ea14c9841fa18b9db121d3bbe82dc",
+          "task_id": "73c4cb9e-6bd2-4dc2-905e-76be7d3d5af5"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-four-token-decode",
+      "request_count": 1,
+      "max_tokens": 4,
+      "prompt_chars": 45,
+      "batch_wall_s": 2.8,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 1.427,
+      "measurements": [
+        {
+          "elapsed_s": 2.8,
+          "first_delta_s": 2.72,
+          "completion_tokens": 4,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 1.428,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Rain forms when warm",
+          "output_chars": 20,
+          "output_sha256": "a4045a8a0fbb6c576ff28887f8092aed1f9bbea79a758861e9eb01b3da82ed55",
+          "task_id": "a2132838-9cec-452f-a08d-5be2acb1a771"
+        }
+      ]
+    },
+    {
+      "name": "four-request-burst",
+      "request_count": 4,
+      "max_tokens": 1,
+      "prompt_chars": 35,
+      "batch_wall_s": 3.92,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 1.021,
+      "measurements": [
+        {
+          "elapsed_s": 1.65,
+          "first_delta_s": 1.63,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.604,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "106f216b-a897-477c-99d3-d6f33cc48ab1"
+        },
+        {
+          "elapsed_s": 3.92,
+          "first_delta_s": 3.9,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.255,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "04ec6020-ef0b-46d9-8d19-6150c6f6cfda"
+        },
+        {
+          "elapsed_s": 3.21,
+          "first_delta_s": 3.19,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.312,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "7416b1b3-8aef-4609-b10f-cc6a1fe31f2e"
+        },
+        {
+          "elapsed_s": 2.36,
+          "first_delta_s": 2.33,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.424,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "b254957a-af85-4aa2-b875-7bdae73f6d01"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 6.67,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 4.796,
+      "measurements": [
+        {
+          "elapsed_s": 6.67,
+          "first_delta_s": 3.04,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 4.796,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, including blue light, which is scattered more than other colors by larg",
+          "output_chars": 182,
+          "output_sha256": "821edd65bcd1e225a1ea33f68de38ff4964d11b2fd82faa6118f653945e379fa",
+          "task_id": "e5e91a37-87ba-4d5e-acb6-86cb5c013fc9"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "c5c50bd2-a0fc-40ea-ab21-3ff3a1f1a55a",
+    "73c4cb9e-6bd2-4dc2-905e-76be7d3d5af5",
+    "a2132838-9cec-452f-a08d-5be2acb1a771",
+    "106f216b-a897-477c-99d3-d6f33cc48ab1",
+    "b254957a-af85-4aa2-b875-7bdae73f6d01",
+    "7416b1b3-8aef-4609-b10f-cc6a1fe31f2e",
+    "04ec6020-ef0b-46d9-8d19-6150c6f6cfda",
+    "e5e91a37-87ba-4d5e-acb6-86cb5c013fc9"
+  ]
+}

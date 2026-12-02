@@ -1,0 +1,960 @@
+{
+  "host_info": "Intel Core i7-7820HQ (4C/8T AVX2+FMA), 30 GiB DDR4, local loopback TCP",
+  "model_scaling": [],
+  "rtt_sweep_uniform_135m": [
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(UniformRTT-Full30L)",
+      "emulated_rtt_ms": 0,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 282,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 909.271696,
+      "peak_rss_mib": 282.42578125,
+      "report": {
+        "session_id": "08ad7495-da2c-4d79-844f-b6130918b05b",
+        "path_id": "005d7d57-ae22-4e78-9c6b-bbaefbf4a5c2",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 2,
+        "generated_tokens": 3,
+        "generated_token_ids": [
+          282,
+          260,
+          1215
+        ],
+        "generated_text": " of the state",
+        "finish_reason": "length",
+        "ttft_ms": 761.223857,
+        "prefill_ms": 756.7757670000001,
+        "decode_ms": 894.524304,
+        "total_ms": 1657.7528610000002,
+        "decode_tok_s": 2.235825221356982,
+        "per_token_latencies_ms": [
+          452.60012,
+          441.70788100000004
+        ],
+        "p50_ms": 452.60012,
+        "p95_ms": 452.60012,
+        "p99_ms": 452.60012,
+        "api_bytes_sent": 54884,
+        "api_bytes_recv": 2360876,
+        "worker_p2p_bytes_total": 350321652,
+        "mpc_rounds_total": 14352,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 16,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            282,
+            20.767898559570312
+          ],
+          [
+            2240,
+            19.988983154296875
+          ],
+          [
+            314,
+            19.52471923828125
+          ],
+          [
+            28,
+            19.020736694335938
+          ],
+          [
+            506,
+            18.083145141601562
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(UniformRTT-Full30L)",
+      "emulated_rtt_ms": 5,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 282,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 849.9657990000001,
+      "peak_rss_mib": 302.2890625,
+      "report": {
+        "session_id": "b4b54bd3-ef42-4c33-82c2-6a2486338dc4",
+        "path_id": "a782dc2e-94e3-43e7-b43e-fc2017f04548",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 2,
+        "generated_tokens": 3,
+        "generated_token_ids": [
+          282,
+          260,
+          1215
+        ],
+        "generated_text": " of the state",
+        "finish_reason": "length",
+        "ttft_ms": 35758.400663,
+        "prefill_ms": 35746.833317,
+        "decode_ms": 46011.002401,
+        "total_ms": 81772.215304,
+        "decode_tok_s": 0.043467864111487654,
+        "per_token_latencies_ms": [
+          22991.077585,
+          23019.589106000003
+        ],
+        "p50_ms": 23019.589106000003,
+        "p95_ms": 23019.589106000003,
+        "p99_ms": 23019.589106000003,
+        "api_bytes_sent": 54884,
+        "api_bytes_recv": 2360876,
+        "worker_p2p_bytes_total": 350321652,
+        "mpc_rounds_total": 14352,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 16,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            282,
+            20.750686645507812
+          ],
+          [
+            2240,
+            19.974075317382812
+          ],
+          [
+            314,
+            19.524765014648438
+          ],
+          [
+            28,
+            19.012008666992188
+          ],
+          [
+            506,
+            18.059417724609375
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(UniformRTT-RoundCalibrated)",
+      "emulated_rtt_ms": 15,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 282,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 829.7467509999999,
+      "peak_rss_mib": 363.02734375,
+      "report": {
+        "session_id": "a731efa5-9a0b-4a19-9360-9398f41bf82a",
+        "path_id": "ebdc01d6-f658-4f4d-a8c7-7a11b860255f",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 2,
+        "generated_tokens": 3,
+        "generated_token_ids": [
+          282,
+          260,
+          1215
+        ],
+        "generated_text": " of the state",
+        "finish_reason": "length",
+        "ttft_ms": 108920.4134974,
+        "prefill_ms": 746.9446330000001,
+        "decode_ms": 109067.49973040001,
+        "total_ms": 1647.999116,
+        "decode_tok_s": 0.018337268250796318,
+        "per_token_latencies_ms": [
+          54532.38193620001,
+          54534.9426632
+        ],
+        "p50_ms": 54534.9426632,
+        "p95_ms": 54534.9426632,
+        "p99_ms": 54534.9426632,
+        "api_bytes_sent": 54884,
+        "api_bytes_recv": 2360876,
+        "worker_p2p_bytes_total": 350321652,
+        "mpc_rounds_total": 14352,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 16,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            282,
+            20.727127075195312
+          ],
+          [
+            2240,
+            19.958953857421875
+          ],
+          [
+            314,
+            19.504470825195312
+          ],
+          [
+            28,
+            18.99285888671875
+          ],
+          [
+            506,
+            18.037307739257812
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(UniformRTT-RoundCalibrated)",
+      "emulated_rtt_ms": 30,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 282,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 817.833978,
+      "peak_rss_mib": 394.640625,
+      "report": {
+        "session_id": "dd5a2339-acd0-40cb-b709-db3b5e8ce67f",
+        "path_id": "fbbf6f5e-f6a2-4684-b792-ccafc2aaffa4",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 2,
+        "generated_tokens": 3,
+        "generated_token_ids": [
+          282,
+          260,
+          1215
+        ],
+        "generated_text": " of the state",
+        "finish_reason": "length",
+        "ttft_ms": 216784.8468184,
+        "prefill_ms": 735.1902289999999,
+        "decode_ms": 216954.2078474,
+        "total_ms": 1650.99073,
+        "decode_tok_s": 0.00921853519156793,
+        "per_token_latencies_ms": [
+          108479.8225942,
+          108474.1630172
+        ],
+        "p50_ms": 108479.8225942,
+        "p95_ms": 108479.8225942,
+        "p99_ms": 108479.8225942,
+        "api_bytes_sent": 54884,
+        "api_bytes_recv": 2360876,
+        "worker_p2p_bytes_total": 350321652,
+        "mpc_rounds_total": 14352,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 16,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            282,
+            20.772140502929688
+          ],
+          [
+            2240,
+            19.989456176757812
+          ],
+          [
+            314,
+            19.524551391601562
+          ],
+          [
+            28,
+            19.034515380859375
+          ],
+          [
+            506,
+            18.08349609375
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(UniformRTT-RoundCalibrated)",
+      "emulated_rtt_ms": 50,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 282,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 808.523241,
+      "peak_rss_mib": 403.75390625,
+      "report": {
+        "session_id": "df39c7bb-acc5-43f0-9e32-552bd52abd67",
+        "path_id": "c34fb5b7-7fac-4c95-b443-75a53f8ceaf5",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 2,
+        "generated_tokens": 3,
+        "generated_token_ids": [
+          282,
+          260,
+          1215
+        ],
+        "generated_text": " of the state",
+        "finish_reason": "length",
+        "ttft_ms": 360540.7638096,
+        "prefill_ms": 725.778986,
+        "decode_ms": 360699.5494876,
+        "total_ms": 1621.639228,
+        "decode_tok_s": 0.005544780975859675,
+        "per_token_latencies_ms": [
+          180344.9367878,
+          180354.3892398
+        ],
+        "p50_ms": 180354.3892398,
+        "p95_ms": 180354.3892398,
+        "p99_ms": 180354.3892398,
+        "api_bytes_sent": 54884,
+        "api_bytes_recv": 2360876,
+        "worker_p2p_bytes_total": 350321652,
+        "mpc_rounds_total": 14352,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 16,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            282,
+            20.763214111328125
+          ],
+          [
+            2240,
+            19.999130249023438
+          ],
+          [
+            314,
+            19.541107177734375
+          ],
+          [
+            28,
+            19.02581787109375
+          ],
+          [
+            506,
+            18.0733642578125
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(UniformRTT-RoundCalibrated)",
+      "emulated_rtt_ms": 100,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 282,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 837.062496,
+      "peak_rss_mib": 405.2421875,
+      "report": {
+        "session_id": "10dfc9a3-7ebb-4dac-8bf5-d18e611c1b3b",
+        "path_id": "eb7b5be7-3e76-47cd-a729-793e2185e17e",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 2,
+        "generated_tokens": 3,
+        "generated_token_ids": [
+          282,
+          260,
+          1215
+        ],
+        "generated_text": " of the state",
+        "finish_reason": "length",
+        "ttft_ms": 719525.8997012,
+        "prefill_ms": 725.226703,
+        "decode_ms": 719689.9250732,
+        "total_ms": 1625.4935320000002,
+        "decode_tok_s": 0.0027789745699115893,
+        "per_token_latencies_ms": [
+          359839.9526976,
+          359849.79096959997
+        ],
+        "p50_ms": 359849.79096959997,
+        "p95_ms": 359849.79096959997,
+        "p99_ms": 359849.79096959997,
+        "api_bytes_sent": 54884,
+        "api_bytes_recv": 2360876,
+        "worker_p2p_bytes_total": 350321652,
+        "mpc_rounds_total": 14352,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 16,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            282,
+            20.727249145507812
+          ],
+          [
+            2240,
+            19.968292236328125
+          ],
+          [
+            314,
+            19.505752563476562
+          ],
+          [
+            28,
+            19.00439453125
+          ],
+          [
+            506,
+            18.024703979492188
+          ]
+        ]
+      }
+    }
+  ],
+  "rtt_sweep_wan_api_metro_peer_135m": [
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(WanApi/MetroPeer)",
+      "emulated_rtt_ms": 0,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 7042,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 828.227616,
+      "peak_rss_mib": 408.4921875,
+      "report": {
+        "session_id": "baa9653b-e759-4ad2-866a-026dd822d535",
+        "path_id": "e8dc2c79-eefc-45f0-9cd7-fa332d4e6249",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 5,
+        "generated_tokens": 4,
+        "generated_token_ids": [
+          7042,
+          30,
+          7042,
+          314
+        ],
+        "generated_text": " Paris. Paris is",
+        "finish_reason": "length",
+        "ttft_ms": 2038.0368240000003,
+        "prefill_ms": 2033.545555,
+        "decode_ms": 1379.370272,
+        "total_ms": 3419.434991,
+        "decode_tok_s": 2.17490550644548,
+        "per_token_latencies_ms": [
+          455.186216,
+          458.440582,
+          465.434554
+        ],
+        "p50_ms": 458.440582,
+        "p95_ms": 465.434554,
+        "p99_ms": 465.434554,
+        "api_bytes_sent": 93228,
+        "api_bytes_recv": 3148836,
+        "worker_p2p_bytes_total": 738926804,
+        "mpc_rounds_total": 30456,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 32,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            7042,
+            16.098190307617188
+          ],
+          [
+            260,
+            15.622085571289062
+          ],
+          [
+            3807,
+            14.460174560546875
+          ],
+          [
+            1217,
+            12.677322387695312
+          ],
+          [
+            2250,
+            12.472732543945312
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(WanApi/MetroPeer)",
+      "emulated_rtt_ms": 5,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 7042,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 808.945713,
+      "peak_rss_mib": 411.09765625,
+      "report": {
+        "session_id": "0e6a981d-b069-4546-aa57-15b74c2fd506",
+        "path_id": "388c409c-11d0-4057-ad0e-10c1c6f7c453",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 5,
+        "generated_tokens": 4,
+        "generated_token_ids": [
+          7042,
+          30,
+          7042,
+          314
+        ],
+        "generated_text": " Paris. Paris is",
+        "finish_reason": "length",
+        "ttft_ms": 2070.513047,
+        "prefill_ms": 2040.9537160000002,
+        "decode_ms": 1384.1369280000001,
+        "total_ms": 3416.737562,
+        "decode_tok_s": 2.1674156214694964,
+        "per_token_latencies_ms": [
+          454.622829,
+          458.260496,
+          470.976047
+        ],
+        "p50_ms": 458.260496,
+        "p95_ms": 470.976047,
+        "p99_ms": 470.976047,
+        "api_bytes_sent": 93228,
+        "api_bytes_recv": 3148836,
+        "worker_p2p_bytes_total": 738926804,
+        "mpc_rounds_total": 30456,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 32,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            7042,
+            16.074127197265625
+          ],
+          [
+            260,
+            15.587066650390625
+          ],
+          [
+            3807,
+            14.440521240234375
+          ],
+          [
+            1217,
+            12.659622192382812
+          ],
+          [
+            2250,
+            12.443466186523438
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(WanApi/MetroPeer)",
+      "emulated_rtt_ms": 15,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 7042,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 800.157699,
+      "peak_rss_mib": 411.2109375,
+      "report": {
+        "session_id": "0cbb1521-9726-4a04-a796-ced904b3f092",
+        "path_id": "2a56b9a7-c3ad-4eb5-b170-94fbcc75d58b",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 5,
+        "generated_tokens": 4,
+        "generated_token_ids": [
+          7042,
+          30,
+          7042,
+          314
+        ],
+        "generated_text": " Paris. Paris is",
+        "finish_reason": "length",
+        "ttft_ms": 2113.9284820000003,
+        "prefill_ms": 2036.45982,
+        "decode_ms": 1412.752552,
+        "total_ms": 3408.728986,
+        "decode_tok_s": 2.1235141254942147,
+        "per_token_latencies_ms": [
+          464.774626,
+          470.64089,
+          477.048385
+        ],
+        "p50_ms": 470.64089,
+        "p95_ms": 477.048385,
+        "p99_ms": 477.048385,
+        "api_bytes_sent": 93228,
+        "api_bytes_recv": 3148836,
+        "worker_p2p_bytes_total": 738926804,
+        "mpc_rounds_total": 30456,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 32,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            7042,
+            16.065521240234375
+          ],
+          [
+            260,
+            15.593368530273438
+          ],
+          [
+            3807,
+            14.4373779296875
+          ],
+          [
+            1217,
+            12.655014038085938
+          ],
+          [
+            2250,
+            12.464950561523438
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(WanApi/MetroPeer)",
+      "emulated_rtt_ms": 30,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 7042,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 814.664167,
+      "peak_rss_mib": 414.3359375,
+      "report": {
+        "session_id": "da69eb56-09ad-4e57-89ae-d3a8fcc32e65",
+        "path_id": "0d67f96c-d811-49f0-a51a-c67a92b98b25",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 5,
+        "generated_tokens": 4,
+        "generated_token_ids": [
+          7042,
+          30,
+          7042,
+          314
+        ],
+        "generated_text": " Paris. Paris is",
+        "finish_reason": "length",
+        "ttft_ms": 2204.404437,
+        "prefill_ms": 2051.945918,
+        "decode_ms": 1450.2228400000001,
+        "total_ms": 3416.702312,
+        "decode_tok_s": 2.0686476017713247,
+        "per_token_latencies_ms": [
+          479.363405,
+          483.336312,
+          487.26998000000003
+        ],
+        "p50_ms": 483.336312,
+        "p95_ms": 487.26998000000003,
+        "p99_ms": 487.26998000000003,
+        "api_bytes_sent": 93228,
+        "api_bytes_recv": 3148836,
+        "worker_p2p_bytes_total": 738926804,
+        "mpc_rounds_total": 30456,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 32,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            7042,
+            16.099105834960938
+          ],
+          [
+            260,
+            15.626556396484375
+          ],
+          [
+            3807,
+            14.464141845703125
+          ],
+          [
+            1217,
+            12.679428100585938
+          ],
+          [
+            2250,
+            12.473617553710938
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(WanApi/MetroPeer)",
+      "emulated_rtt_ms": 50,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 7042,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 812.493005,
+      "peak_rss_mib": 417.5859375,
+      "report": {
+        "session_id": "7cd4e03e-68ad-4c7c-b8b0-edab7bbe07b6",
+        "path_id": "33c1a529-01a9-4d79-bfeb-ad2b0a3330af",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 5,
+        "generated_tokens": 4,
+        "generated_token_ids": [
+          7042,
+          30,
+          7042,
+          314
+        ],
+        "generated_text": " Paris. Paris is",
+        "finish_reason": "length",
+        "ttft_ms": 2309.260392,
+        "prefill_ms": 2054.711093,
+        "decode_ms": 1521.7109189999999,
+        "total_ms": 3433.088682,
+        "decode_tok_s": 1.971465120307782,
+        "per_token_latencies_ms": [
+          505.34429900000003,
+          512.270829,
+          503.847865
+        ],
+        "p50_ms": 505.34429900000003,
+        "p95_ms": 512.270829,
+        "p99_ms": 512.270829,
+        "api_bytes_sent": 93228,
+        "api_bytes_recv": 3148836,
+        "worker_p2p_bytes_total": 738926804,
+        "mpc_rounds_total": 30456,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 32,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            7042,
+            16.055587768554688
+          ],
+          [
+            260,
+            15.598495483398438
+          ],
+          [
+            3807,
+            14.472305297851562
+          ],
+          [
+            1217,
+            12.665985107421875
+          ],
+          [
+            2250,
+            12.463821411132812
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback(WanApi/MetroPeer)",
+      "emulated_rtt_ms": 100,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 7042,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 817.3864239999999,
+      "peak_rss_mib": 417.5859375,
+      "report": {
+        "session_id": "7e6c6299-af5d-42fc-ad6e-76950c36f0ca",
+        "path_id": "a7f19d31-684b-4b4e-b284-4ed62b97db66",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 5,
+        "generated_tokens": 4,
+        "generated_token_ids": [
+          7042,
+          30,
+          7042,
+          314
+        ],
+        "generated_text": " Paris. Paris is",
+        "finish_reason": "length",
+        "ttft_ms": 2612.9068279999997,
+        "prefill_ms": 2110.5280230000003,
+        "decode_ms": 1685.863382,
+        "total_ms": 3500.751282,
+        "decode_tok_s": 1.7795036252824905,
+        "per_token_latencies_ms": [
+          563.8615990000001,
+          558.907723,
+          562.861007
+        ],
+        "p50_ms": 562.861007,
+        "p95_ms": 563.8615990000001,
+        "p99_ms": 563.8615990000001,
+        "api_bytes_sent": 93228,
+        "api_bytes_recv": 3148836,
+        "worker_p2p_bytes_total": 738926804,
+        "mpc_rounds_total": 30456,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 32,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            7042,
+            16.133712768554688
+          ],
+          [
+            260,
+            15.650848388671875
+          ],
+          [
+            3807,
+            14.474472045898438
+          ],
+          [
+            1217,
+            12.714630126953125
+          ],
+          [
+            2250,
+            12.488250732421875
+          ]
+        ]
+      }
+    }
+  ],
+  "dpf_vs_api_fallback_135m": [],
+  "speculative_135m": null,
+  "failover_135m": null,
+  "concurrent_2sessions_135m": null
+}

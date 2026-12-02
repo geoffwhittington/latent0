@@ -1,0 +1,9 @@
+worker version policy: minimum 0.0.0, protocols latent0-ss/3, latest 0.2.0 (0 known workers marked outdated)
+Latent0 API listening on 127.0.0.1:18789
+verifier kernel metadata: 3.3s (read+verify 0.2s, norms/scales 0.3s, assemble 2.9s), resident true
+local LM head: 10.61 ms/row
+latent0 verified client ready for HuggingFaceTB/SmolLM2-135M-Instruct in 4.7s on /tmp/latent0-api-client-221405-292e938a455e4b7e9b2d87e3ed4940b5/client.sock
+session d886dfb5-fd00-4dd9-b3c8-dc1240aa7b5a reserved 208 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 7a8429ba-e58c-48aa-8386-22949a6a8056 reserved 208 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 0aae1d1d-ed85-4845-8ccd-7bba4be00ee5 reserved 329 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 50d0bd10-59f2-4a1d-a69c-b3075fe976d9 reserved 390 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)

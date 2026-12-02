@@ -1,0 +1,125 @@
+{
+ "task": "arch-deepseekv2-tiny",
+ "goal": "deepseek_v2 (MLA with q low rank, YaRN RoPE with mscale, softmax group-limited greedy routing without top-k renormalisation, 2 shared experts, dense first layer) on the verified tier. Tiny random-weight model (yujiepan/deepseek-v2-tiny-random, matches HF token for token); expect identical to plaintext.",
+ "started": "2026-11-21T22:49:54.725Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "yujiepan/deepseek-v2-tiny-random",
+   "runs": [
+    {
+     "wall_ms": 791,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 15.17,
+     "finish": "length",
+     "answer": "\" Битоstan jumpedMobile EUicas vapstan jumpedMobile EUicas\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-11665731bf331867",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 0.706054147,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 775,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 15.48,
+     "finish": "length",
+     "answer": "\" Битоstan jumpedMobile EUicas vapstan jumpedMobile EUicas\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-95702d59b288bc23",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 0.534019999,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\" Битоstan jumpedMobile EUicas vapstan jumpedMobile EUicas\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 775,
+    "p90": 791
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 450,
+   "plaintext": "\" Битоstan jumpedMobile EUicas vapstan jumpedMobile EUicas\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "yujiepan/deepseek-v2-tiny-random",
+   "runs": [
+    {
+     "wall_ms": 767,
+     "first_delta_ms": null,
+     "completion_tokens": 8,
+     "tok_per_s": 10.43,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":false}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-f40c9da06e724f68",
+      "receipts_rejected": 0,
+      "receipts_verified": 171,
+      "round_trips": 57,
+      "verified": true,
+      "wall_s": 0.727665522,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":false}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 767,
+    "p90": 767
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 171,
+   "plaintext": "\"{\\\"ok\\\":false}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T22:49:57.758Z",
+ "failures": 0
+}

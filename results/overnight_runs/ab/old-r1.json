@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-20T20:57:32.409Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "decode-64-a",
+      "request_count": 1,
+      "max_tokens": 64,
+      "prompt_chars": 23,
+      "batch_wall_s": 25.3,
+      "aggregate_completion_tokens": 64,
+      "aggregate_completion_tokens_per_wall_second": 2.53,
+      "measurements": [
+        {
+          "elapsed_s": 25.3,
+          "first_delta_s": 10.68,
+          "completion_tokens": 64,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 2.53,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Rain is formed through a complex process involving the interaction of atmospheric moisture, wind, and the Earth's surface. Here's a simplified explanation of ho",
+          "output_chars": 312,
+          "output_sha256": "8e8a30decbdad8cfc68e4c7f6b2727ef711a365acf1e83c4ed11f7ea1f964240",
+          "task_id": "4d5cf563-d4f0-46e6-9e96-0c805ca172c4"
+        }
+      ]
+    },
+    {
+      "name": "decode-64-b",
+      "request_count": 1,
+      "max_tokens": 64,
+      "prompt_chars": 46,
+      "batch_wall_s": 17.92,
+      "aggregate_completion_tokens": 64,
+      "aggregate_completion_tokens_per_wall_second": 3.571,
+      "measurements": [
+        {
+          "elapsed_s": 17.92,
+          "first_delta_s": 2.24,
+          "completion_tokens": 64,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 3.571,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Once upon a time, in a small village nestled between rolling hills and dense forests, lived a lighthouse keeper named Edwin. Edwin was a kind and gentle soul wh",
+          "output_chars": 323,
+          "output_sha256": "c7a9df0187b96989d29f3f4d39d9638f1f453e17eee871a30af07925d33d4eb1",
+          "task_id": "4d23fa5f-2596-45a8-aedb-7a6df6a813ee"
+        }
+      ]
+    },
+    {
+      "name": "decode-64-c",
+      "request_count": 1,
+      "max_tokens": 64,
+      "prompt_chars": 43,
+      "batch_wall_s": 17.73,
+      "aggregate_completion_tokens": 64,
+      "aggregate_completion_tokens_per_wall_second": 3.61,
+      "measurements": [
+        {
+          "elapsed_s": 17.73,
+          "first_delta_s": 2.15,
+          "completion_tokens": 64,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 3.61,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Here are some tips for learning a new language:\n\n1. **Start with the basics**: Begin with the basics of grammar, vocabulary, and pronunciation. This will help y",
+          "output_chars": 311,
+          "output_sha256": "15613412a0d588896a2fc5e4700dfd51f96139db74af73961787f6bc8655b989",
+          "task_id": "a33d144c-c4e2-49b8-9f37-079b30f6619e"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "4d5cf563-d4f0-46e6-9e96-0c805ca172c4",
+    "4d23fa5f-2596-45a8-aedb-7a6df6a813ee",
+    "a33d144c-c4e2-49b8-9f37-079b30f6619e"
+  ]
+}

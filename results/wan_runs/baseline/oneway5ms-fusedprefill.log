@@ -1,0 +1,44 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"long-prefill-next-token","batch_wall_s":20.92,"requests":[{"elapsed_s":20.92,"first_delta_s":20.84,"completion_tokens":1,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T15:28:07.696Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 20.92,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.048,
+      "measurements": [
+        {
+          "elapsed_s": 20.92,
+          "first_delta_s": 20.84,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.048,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "task_id": "b52d7332-b3ae-48ad-80f2-d93cf185dabc"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "b52d7332-b3ae-48ad-80f2-d93cf185dabc"
+  ]
+}
+Benchmark cleanup removed 1 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

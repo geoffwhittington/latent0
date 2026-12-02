@@ -1,0 +1,6 @@
+verifier kernel metadata: from the client cache (no pass over the model)
+verifier set pool: 2 unused set(s) on disk
+local LM head: not possible (untied or bf16 table)
+latent0 verified client ready for Qwen/Qwen2.5-7B-Instruct in 2.5s on /tmp/claude-1000/l0-refill.sock
+freivalds: 2 set(s) streamed in 203.8s (read+verify 70.1s, r^T W 26.5s, assemble 107.2s)
+Terminated                 sleep 100000 | env LATENT0_SS_UNFUSED=1 LATENT0_MODEL=Qwen/Qwen2.5-7B-Instruct LATENT0_COORDINATOR_TOKEN=x RAYON_NUM_THREADS=1 ./latent0-ckks serve-client --socket /tmp/claude-1000/l0-refill.sock

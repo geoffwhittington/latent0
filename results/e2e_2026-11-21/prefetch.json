@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "prefetch_commands": 3,
+  "prefetch_wall_s": 5,
+  "repeat_within_cooldown": 0,
+  "first_request_wall_s": 17,
+  "worker_prefetch_logs": [
+    "prefetched piece [0, 33] of sha256:a7cc24a1c17e0d1cc6a980de961be95066e71917884a3483b9269d6d4d593705 (101 shards, 1294.2 MB, 101 downloaded) in 3.0s",
+    "prefetched piece [0, 33] of sha256:a7cc24a1c17e0d1cc6a980de961be95066e71917884a3483b9269d6d4d593705 (101 shards, 1294.2 MB, 101 downloaded) in 2.9s",
+    "prefetched piece [0, 33] of sha256:a7cc24a1c17e0d1cc6a980de961be95066e71917884a3483b9269d6d4d593705 (101 shards, 1294.2 MB, 101 downloaded) in 2.9s"
+  ],
+  "session_jobs": [
+    "[party 0] w-60cdd612a265dec7 job Some([0, 33]): 101 shards (1294.2 MB), cache hits 0 misses 101, downloaded 1294.2 MB, resident 1294.2 MB / budget 2.1 GB",
+    "[party 0] w-84961481244bd275 job Some([0, 33]): 101 shards (1294.2 MB), cache hits 0 misses 101, downloaded 1294.2 MB, resident 1294.2 MB / budget 2.1 GB",
+    "[party 0] w-45b1dc77f8257e9e job Some([0, 33]): 101 shards (1294.2 MB), cache hits 0 misses 101, downloaded 1294.2 MB, resident 1294.2 MB / budget 2.1 GB",
+    ""
+  ]
+}

@@ -1,0 +1,125 @@
+{
+ "task": "arch-glm53-tiny",
+ "goal": "Architecture step B2 toward GLM 5.3: glm_moe_dsa (MLA with q/kv low rank, interleaved RoPE, FP8-capable loading, sigmoid MoE, DSA indexer ignored = full attention while the context <= index_topk) on the verified tier. Workers compute MLA stage 1 [q_a | kv_a] on shares; the client applies the public expansions. Tiny random-weight model; expect identical to plaintext.",
+ "started": "2026-11-21T23:05:01.473Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "tiny-random/glm-5.3",
+   "runs": [
+    {
+     "wall_ms": 25094,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 0.48,
+     "finish": "length",
+     "answer": "\" vestibAG заставضافةzés современногоpersona IBM современногоpersona。。。IA\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-1650b8ca21dd2876",
+      "receipts_rejected": 0,
+      "receipts_verified": 927,
+      "round_trips": 309,
+      "verified": true,
+      "wall_s": 24.851082985,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 15045,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 0.8,
+     "finish": "length",
+     "answer": "\" vestibAG заставضافةzés современногоpersona IBM современногоpersona。。。IA\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-8c52bcfa3829c386",
+      "receipts_rejected": 0,
+      "receipts_verified": 864,
+      "round_trips": 288,
+      "verified": true,
+      "wall_s": 14.796501368,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\" vestibAG заставضافةzés современногоpersona IBM современногоpersona。。。IA\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 15045,
+    "p90": 25094
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1791,
+   "plaintext": "\" vestibAG заставضافةzés современногоpersona IBM современногоpersona。。。IA\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "tiny-random/glm-5.3",
+   "runs": [
+    {
+     "wall_ms": 15022,
+     "first_delta_ms": null,
+     "completion_tokens": 8,
+     "tok_per_s": 0.53,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":false}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-4f78aa35eb3a42b5",
+      "receipts_rejected": 0,
+      "receipts_verified": 711,
+      "round_trips": 237,
+      "verified": true,
+      "wall_s": 14.903625268,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":false}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 15022,
+    "p90": 15022
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 711,
+   "plaintext": "\"{\\\"ok\\\":false}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T23:06:02.101Z",
+ "failures": 0
+}

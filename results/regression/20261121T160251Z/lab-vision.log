@@ -1,0 +1,6 @@
+lab vision-smoke -> /home/jdt/latent0/results/regression/20261121T160251Z/lab-vision
+ERROR describe-checkerboard HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolVLM-256M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR color-object HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolVLM-256M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR shape-decision HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolVLM-256M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+/home/jdt/latent0/results/regression/20261121T160251Z/lab-vision/report.md
+lab stack stopped; report: /home/jdt/latent0/results/regression/20261121T160251Z/lab-vision/report.md

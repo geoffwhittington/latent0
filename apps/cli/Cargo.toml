@@ -1,0 +1,43 @@
+[package]
+name = "latent0-cli"
+version = "0.3.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[[bin]]
+name = "latent0"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["ws"] }
+chrono = { version = "0.4", features = ["clock", "serde"] }
+chacha20poly1305 = "0.10"
+clap = { version = "4", features = ["derive"] }
+ctrlc = { version = "3", features = ["termination"] }
+futures-util = "0.3"
+latent0-proto = { path = "../../crates/latent0-proto" }
+latent0-pkshard = { path = "../../crates/latent0-pkshard" }
+latent0-engine = { path = "../../crates/latent0-engine" }
+ed25519-dalek = "2.2"
+latent0-sdk = { path = "../../crates/latent0-sdk" }
+latent0-platform = { path = "../../crates/latent0-platform" }
+latent0-sysinfo = { path = "../../crates/latent0-sysinfo" }
+base64 = "0.22"
+latent0 = { path = "../../crates/latent0-research" }
+latent0-verify = { path = "../../crates/latent0-verify" }
+libc = "0.2"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "net", "signal", "time", "sync", "fs", "io-util"] }
+tokio-tungstenite = { version = "0.28", features = ["rustls-tls-webpki-roots"] }
+toml = "0.8"
+ureq = { version = "2.12", features = ["json"] }
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

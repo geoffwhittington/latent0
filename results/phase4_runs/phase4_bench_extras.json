@@ -1,0 +1,155 @@
+{
+  "host_info": "Intel Core i7-7820HQ (4C/8T AVX2+FMA), 30 GiB DDR4, local loopback TCP",
+  "model_scaling": [],
+  "rtt_sweep_uniform_135m": [],
+  "rtt_sweep_wan_api_metro_peer_135m": [],
+  "dpf_vs_api_fallback_135m": [],
+  "speculative_135m": {
+    "session_id": "a92307e5-a0ee-4ac6-9569-6f7903a2d984",
+    "path_id": "7c126f7e-a249-40af-90c6-ee1e2ee497b6",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "input_mode": "WorkerDpfEmbedding",
+    "prompt_tokens": 43,
+    "generated_tokens": 7,
+    "generated_token_ids": [
+      504,
+      3575,
+      282,
+      4649,
+      314,
+      7042,
+      30
+    ],
+    "generated_text": "The capital of France is Paris.",
+    "finish_reason": "stop",
+    "ttft_ms": 22023.380535,
+    "prefill_ms": 22021.215229999998,
+    "decode_ms": 5501.957061,
+    "total_ms": 27527.396805,
+    "decode_tok_s": 1.272274560195809,
+    "per_token_latencies_ms": [
+      600.175279,
+      608.142747,
+      1233.246711,
+      1233.246711,
+      600.083304,
+      613.466414,
+      613.1920600000001
+    ],
+    "p50_ms": 0.0,
+    "p95_ms": 0.0,
+    "p99_ms": 0.0,
+    "api_bytes_sent": 68890,
+    "api_bytes_recv": 7884330,
+    "worker_p2p_bytes_total": 7820584952,
+    "mpc_rounds_total": 241320,
+    "coordinator_payload_bytes": 0,
+    "coordinator_decode_requests": 0,
+    "worker_artifact_reloads": 0,
+    "window_renewals": 0,
+    "failovers_recovered": 0,
+    "failover_recovery_ms": 0.0,
+    "receipts_verified": 208,
+    "speculative_accepted": 1,
+    "speculative_proposed": 3,
+    "first_token_top5": [
+      [
+        504,
+        29.64324951171875
+      ],
+      [
+        30904,
+        27.6417236328125
+      ],
+      [
+        38634,
+        27.543853759765625
+      ],
+      [
+        21350,
+        26.86260986328125
+      ],
+      [
+        57,
+        26.320281982421875
+      ]
+    ]
+  },
+  "failover_135m": {
+    "session_id": "66318428-dfad-4c65-a12e-20dad6a37c8e",
+    "path_id": "a4529013-d9b9-4789-a652-b6839281fc1b",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "input_mode": "WorkerDpfEmbedding",
+    "prompt_tokens": 43,
+    "generated_tokens": 7,
+    "generated_token_ids": [
+      504,
+      3575,
+      282,
+      4649,
+      314,
+      7042,
+      30
+    ],
+    "generated_text": "The capital of France is Paris.",
+    "finish_reason": "stop",
+    "ttft_ms": 22050.912463,
+    "prefill_ms": 22046.885771,
+    "decode_ms": 4479.891989999999,
+    "total_ms": 26532.851660999997,
+    "decode_tok_s": 1.5625376718066815,
+    "per_token_latencies_ms": [
+      602.8660639999999,
+      600.730094,
+      616.029419,
+      611.6521299999999,
+      645.873201,
+      618.8027569999999,
+      617.353269
+    ],
+    "p50_ms": 616.029419,
+    "p95_ms": 645.873201,
+    "p99_ms": 645.873201,
+    "api_bytes_sent": 14890178,
+    "api_bytes_recv": 6310776,
+    "worker_p2p_bytes_total": 15229577362,
+    "mpc_rounds_total": 472572,
+    "coordinator_payload_bytes": 0,
+    "coordinator_decode_requests": 0,
+    "worker_artifact_reloads": 0,
+    "window_renewals": 0,
+    "failovers_recovered": 1,
+    "failover_recovery_ms": 166.045943,
+    "receipts_verified": 110,
+    "speculative_accepted": 0,
+    "speculative_proposed": 0,
+    "first_token_top5": [
+      [
+        504,
+        29.741943359375
+      ],
+      [
+        30904,
+        27.68341064453125
+      ],
+      [
+        38634,
+        27.656845092773438
+      ],
+      [
+        21350,
+        26.955368041992188
+      ],
+      [
+        57,
+        26.414810180664062
+      ]
+    ]
+  },
+  "concurrent_2sessions_135m": {
+    "sessions": 2,
+    "total_generated_tokens": 12,
+    "wall_ms": 23956.687762,
+    "aggregate_tok_s": 0.5009039696645523
+  }
+}

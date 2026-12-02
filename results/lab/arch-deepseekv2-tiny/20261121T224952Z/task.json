@@ -1,0 +1,61 @@
+{
+  "name": "arch-deepseekv2-tiny",
+  "goal": "deepseek_v2 (MLA with q low rank, YaRN RoPE with mscale, softmax group-limited greedy routing without top-k renormalisation, 2 shared experts, dense first layer) on the verified tier. Tiny random-weight model (yujiepan/deepseek-v2-tiny-random, matches HF token for token); expect identical to plaintext.",
+  "models": [
+    "yujiepan/deepseek-v2-tiny-random"
+  ],
+  "env": {
+    "LATENT0_API_MODELS": "yujiepan/deepseek-v2-tiny-random"
+  },
+  "stack": {
+    "workers": 3,
+    "mem_mib": 2048,
+    "cache_mib": 8192,
+    "threads": 1
+  },
+  "defaults": {
+    "repeat": 1,
+    "compare_plaintext": true,
+    "max_tokens": 12
+  },
+  "cases": [
+    {
+      "id": "text",
+      "kind": "chat",
+      "prompt": "Hello there.",
+      "repeat": 2,
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0,
+        "deterministic": true
+      }
+    },
+    {
+      "id": "object",
+      "kind": "chat",
+      "prompt": "Describe a city.",
+      "max_tokens": 32,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "c",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ok"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "identical_to_plaintext": true,
+        "receipts_rejected": 0
+      }
+    }
+  ]
+}

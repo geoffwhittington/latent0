@@ -1,0 +1,7 @@
+Latent0 API listening on 127.0.0.1:18789
+local LM head: not possible (untied or bf16 table)
+latent0 verified client ready for Qwen/Qwen2.5-7B-Instruct in 1561.6s on /tmp/latent0-api-client-172700-863c52ab22284c1982c5a45dc49081ee/client.sock
+task 87744726-6282-4531-b6ca-260d0e22da7d quorum at 1795137708824 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task 87744726-6282-4531-b6ca-260d0e22da7d verified: setup 147.43s (worker load 147.19s, freivalds 0.003s) | prefill 34 tokens (0 cached) 66.62s | decode 1 tokens 0.00s | client wall 214.53s | receipts 339 rejected 0 | rounds 113 | up 217.20 MB down 956.04 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":0,"proposed":0,"stop_in_pass":false,"width":1}
+task f9dcd9f6-b056-4f08-85af-e14619864f35 quorum at 1795137924081 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task f9dcd9f6-b056-4f08-85af-e14619864f35 verified: setup 0.47s (worker load 0.24s, freivalds 0.001s) | prefill 40 tokens (24 cached) 30.74s | decode 32 tokens 85.72s | client wall 116.98s | receipts 10848 rejected 0 | rounds 3616 | up 301.29 MB down 1461.13 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":31,"proposed":0,"stop_in_pass":false,"width":1}

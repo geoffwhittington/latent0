@@ -1,0 +1,40 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+contributors online: 3/3 (RAM available 27639 MiB)
+base p0 r1: 48 tokens, decode 229.635 s, passes 47
+base p1 r1: 48 tokens, decode 229.553 s, passes 47
+base p2 r1: 48 tokens, decode 230.251 s, passes 47
+spec p0 r1: 48 tokens, decode 84.367 s, passes 12
+spec p1 r1: 48 tokens, decode 97.049 s, passes 14
+spec p2 r1: 48 tokens, decode 110.816 s, passes 16
+base p0 r2: 48 tokens, decode 229.36 s, passes 47
+base p1 r2: 48 tokens, decode 233.85 s, passes 47
+base p2 r2: 48 tokens, decode 232.811 s, passes 47
+spec p0 r2: 48 tokens, decode 82.914 s, passes 12
+spec p1 r2: 48 tokens, decode 99.093 s, passes 14
+spec p2 r2: 48 tokens, decode 110.776 s, passes 16
+{
+ "base": {
+  "runs": 6,
+  "median_s_per_token": 4.790478693802084,
+  "mean_s_per_token": 4.810627544027778,
+  "median_prefill_s": 13.691761252500001,
+  "identical_to_base": "6/6",
+  "receipts_rejected": 0,
+  "passes": 282,
+  "tokens": 288,
+  "speedup_vs_base": 1.0
+ },
+ "spec": {
+  "runs": 6,
+  "median_s_per_token": 2.0431429844791666,
+  "mean_s_per_token": 2.031301387232639,
+  "median_prefill_s": 13.9027591145,
+  "identical_to_base": "6/6",
+  "receipts_rejected": 0,
+  "passes": 84,
+  "tokens": 288,
+  "speedup_vs_base": 2.344661499558858
+ }
+}
+wrote /home/jdt/projects/latent0/results/product_bench/SmolLM2-360M-Instruct-rtt50.json

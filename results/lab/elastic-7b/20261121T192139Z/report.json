@@ -1,0 +1,101 @@
+{
+ "task": "elastic-7b",
+ "goal": "Scale test: Qwen2.5-7B (unfused kernel ~15 GB) on 12 small nodes with 1.5 GiB RAM each (3 operators x 4 nodes, ~6 GiB RAM per share for a 15 GB model): spread over nodes and swapped from disk. Slow is fine; it must run, verified (0 rejected receipts), deterministic and sensible. The 7B plaintext reference does not fit in this host's RAM (f32 ~30 GB), so no plaintext comparison.",
+ "started": "2026-11-21T19:23:34.146Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "mem_mib": 1536,
+  "cache_mib": 40960,
+  "shared_cache": true,
+  "threads": 1,
+  "sessions": 1
+ },
+ "cases": [
+  {
+   "id": "capital",
+   "kind": "chat",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 133659,
+     "first_delta_ms": null,
+     "completion_tokens": 2,
+     "tok_per_s": 0.01,
+     "finish": "stop",
+     "answer": "\"Helsinki\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-bb6338df8b10917e",
+      "receipts_rejected": 0,
+      "receipts_verified": 1017,
+      "round_trips": 339,
+      "verified": true,
+      "wall_s": 133.466205702,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "contains": {
+     "ok": true,
+     "detail": "helsinki"
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 133659,
+    "p90": 133659
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1017
+  },
+  {
+   "id": "decision",
+   "kind": "decision",
+   "model": "Qwen/Qwen2.5-7B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 247898,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 0.02,
+     "answer": "{\"decision\":\"east\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-0ea0a109c38d47f9",
+      "receipts_rejected": 0,
+      "receipts_verified": 2373,
+      "round_trips": 791,
+      "verified": true,
+      "wall_s": 247.85499521,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "decision": {
+     "ok": true,
+     "detail": "east"
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 247898,
+    "p90": 247898
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2373
+  }
+ ],
+ "finished": "2026-11-21T19:29:55.711Z",
+ "failures": 0
+}

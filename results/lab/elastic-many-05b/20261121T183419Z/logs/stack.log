@@ -1,0 +1,5 @@
+ Container latent0-postgres-1  Running
+ Container latent0-redis-1  Running
+workers available: 12 / 12
+stack up: API http://127.0.0.1:18789 (XDG_CONFIG_HOME=/home/jdt/latent0/.latent0-workers/lab/xdg); Ctrl-C to stop
+stack stopped (logs in /home/jdt/latent0/.latent0-workers/lab/logs)

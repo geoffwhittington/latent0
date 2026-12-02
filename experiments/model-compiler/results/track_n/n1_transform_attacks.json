@@ -1,0 +1,52 @@
+[
+  {
+    "transform_kind": "RandomOrthogonal",
+    "dim": 64,
+    "functional_rel_l2": 1.015312561944666e-15,
+    "known_plaintext_recovery_err": 1.6136799002930094e-14,
+    "public_weight_gram_leak_cosine": 1.0000000000000002,
+    "cross_session_gram_invariance_err": 1.595096028307419e-14,
+    "stat_rank_correlation": 0.8973556609157142,
+    "cryptographic_verdict": "REJECTED_AS_STANDALONE_PRIVACY: Broken by O(d) known-plaintext solve (err ~0) AND zero-plaintext public-weight Gram/spectral recovery. Useful ONLY as a quantization-outlier preprocessing optimization (QuaRot) inside a real cryptographic protocol."
+  },
+  {
+    "transform_kind": "SignedPermutation",
+    "dim": 64,
+    "functional_rel_l2": 3.481674413644474e-16,
+    "known_plaintext_recovery_err": 1.6523797814317138e-15,
+    "public_weight_gram_leak_cosine": 1.0000000000000002,
+    "cross_session_gram_invariance_err": 5.80034919384516e-15,
+    "stat_rank_correlation": 1.0000000000000002,
+    "cryptographic_verdict": "REJECTED_AS_STANDALONE_PRIVACY: Broken by O(d) known-plaintext solve (err ~0) AND zero-plaintext public-weight Gram/spectral recovery. Useful ONLY as a quantization-outlier preprocessing optimization (QuaRot) inside a real cryptographic protocol."
+  },
+  {
+    "transform_kind": "HadamardSigned",
+    "dim": 64,
+    "functional_rel_l2": 5.755829714581682e-16,
+    "known_plaintext_recovery_err": 1.775154941968788e-14,
+    "public_weight_gram_leak_cosine": 0.9999999999999999,
+    "cross_session_gram_invariance_err": 1.9213656704612093e-14,
+    "stat_rank_correlation": 0.9603930844636445,
+    "cryptographic_verdict": "REJECTED_AS_STANDALONE_PRIVACY: Broken by O(d) known-plaintext solve (err ~0) AND zero-plaintext public-weight Gram/spectral recovery. Useful ONLY as a quantization-outlier preprocessing optimization (QuaRot) inside a real cryptographic protocol."
+  },
+  {
+    "transform_kind": "BlockDiagonal4x4",
+    "dim": 64,
+    "functional_rel_l2": 4.657827706161712e-16,
+    "known_plaintext_recovery_err": 1.9776507339112736e-14,
+    "public_weight_gram_leak_cosine": 1.0,
+    "cross_session_gram_invariance_err": 1.885113487999677e-14,
+    "stat_rank_correlation": 0.9883073474877824,
+    "cryptographic_verdict": "REJECTED_AS_STANDALONE_PRIVACY: Broken by O(d) known-plaintext solve (err ~0) AND zero-plaintext public-weight Gram/spectral recovery. Useful ONLY as a quantization-outlier preprocessing optimization (QuaRot) inside a real cryptographic protocol."
+  },
+  {
+    "transform_kind": "AffineDiagShift",
+    "dim": 64,
+    "functional_rel_l2": 4.2742941914363743e-16,
+    "known_plaintext_recovery_err": 2.370796920174577e-14,
+    "public_weight_gram_leak_cosine": 0.790331427334355,
+    "cross_session_gram_invariance_err": 18.76372765699014,
+    "stat_rank_correlation": 0.9603486247830365,
+    "cryptographic_verdict": "REJECTED_AS_STANDALONE_PRIVACY: Broken by O(d) known-plaintext solve (err ~0) AND zero-plaintext public-weight Gram/spectral recovery. Useful ONLY as a quantization-outlier preprocessing optimization (QuaRot) inside a real cryptographic protocol."
+  }
+]

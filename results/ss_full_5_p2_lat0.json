@@ -1,0 +1,92 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.002742003445746377,
+      "mean_abs_logit_err": 0.0013683426436326418,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.0023095740098142414,
+      "mean_abs_logit_err": 0.00103452947765037,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.0012152159742981894,
+      "mean_abs_logit_err": 0.000286177329867308,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.0016109662105918687,
+      "mean_abs_logit_err": 0.0006725670714550306,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.\n\n",
+  "generated": " Helsinki.\n\n",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 23054272,
+    "bytes_up": 12573104,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.020491445000000004,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 0.009163512000000002,
+    "generated_tokens": 4,
+    "per_generated_token_wall_s": [
+      0.116596797,
+      0.117307124,
+      0.117979685
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 0.291232818,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 248,
+    "secret_sharing": {
+      "bytes_down": 23054272,
+      "bytes_up": 12573104,
+      "cheaters_identified": [],
+      "client_share_s": 0.020491445000000004,
+      "late_responses_ignored": 0,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 2,
+      "party_compute_max_s": 0.5639127089999996,
+      "party_compute_sum_s": 1.0815038830000003,
+      "rounds": 248,
+      "rounds_recovered": 0,
+      "simulated_latency_s": 0.0,
+      "threshold": null
+    },
+    "server_compute_s": 0.6332339199999996,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "wall_s": 15.283086526,
+    "worker_compute_critical_path_s": 0.5639127089999996,
+    "worker_compute_sum_s": 1.0815038830000003,
+    "worker_stats": {},
+    "workers": 2
+  }
+}

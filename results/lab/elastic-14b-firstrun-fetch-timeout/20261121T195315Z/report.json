@@ -1,0 +1,68 @@
+{
+ "task": "elastic-14b",
+ "goal": "Scale test: Qwen2.5-14B (unfused kernel ~28 GB) on the same 12 nodes with 1.5 GiB RAM each (3 operators x 4): ~6 GiB RAM per share for a 28 GB model, spread over nodes and swapped from the shared disk store. Slow is fine; it must run, verified, with correct answers. No plaintext reference (f32 14B ~ 59 GB).",
+ "started": "2026-11-21T19:57:15.913Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "mem_mib": 1536,
+  "cache_mib": 81920,
+  "shared_cache": true,
+  "threads": 1,
+  "sessions": 1
+ },
+ "cases": [
+  {
+   "id": "capital",
+   "kind": "chat",
+   "model": "Qwen/Qwen2.5-14B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 294546,
+     "first_delta_ms": null,
+     "completion_tokens": 2,
+     "tok_per_s": 0.01,
+     "finish": "stop",
+     "answer": "\"Helsinki\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-8ac332f61a2a2f7f",
+      "receipts_rejected": 0,
+      "receipts_verified": 1737,
+      "round_trips": 579,
+      "verified": true,
+      "wall_s": 294.347029844,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "contains": {
+     "ok": true,
+     "detail": "helsinki"
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 294546,
+    "p90": 294546
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1737
+  },
+  {
+   "id": "decision",
+   "kind": "decision",
+   "model": "Qwen/Qwen2.5-14B-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "fetch failed"
+  }
+ ],
+ "finished": "2026-11-21T20:07:12.143Z",
+ "failures": 1
+}

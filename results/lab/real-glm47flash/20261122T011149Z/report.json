@@ -1,0 +1,62 @@
+{
+ "task": "real-glm47flash",
+ "goal": "First real MLA model on the verified tier: GLM-4.7-Flash (glm4_moe_lite, 47 layers, 64 routed + 1 shared expert; GLM-5's architecture without DSA). Dense view (every expert computed on shares, client-side routing), unfused kernel ~58 GB, MLP 99,840 columns wide (exercises the segmented >2^16-column kernel). 12 nodes x 1.5 GiB RAM (3 operators x 4), swapping from the shared disk store. Compared token for token with the streamed plaintext reference. Slow is fine.",
+ "started": "2026-11-22T01:20:29.258Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "mem_mib": 1536,
+  "cache_mib": 196608,
+  "shared_cache": true,
+  "threads": 1,
+  "sessions": 1
+ },
+ "cases": [
+  {
+   "id": "capital",
+   "kind": "chat",
+   "model": "zai-org/GLM-4.7-Flash",
+   "runs": [
+    {
+     "wall_ms": 517142,
+     "first_delta_ms": null,
+     "completion_tokens": 2,
+     "tok_per_s": 0,
+     "finish": "stop",
+     "answer": "\"Helsinki\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-4d7a6eed982fefd4",
+      "receipts_rejected": 0,
+      "receipts_verified": 1701,
+      "round_trips": 567,
+      "verified": true,
+      "wall_s": 516.982789635,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Helsinki\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 517142,
+    "p90": 517142
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1701,
+   "plaintext": "\"Helsinki\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-22T01:30:33.988Z",
+ "failures": 0
+}

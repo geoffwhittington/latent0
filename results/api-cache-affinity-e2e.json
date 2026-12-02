@@ -1,0 +1,206 @@
+[
+  {
+    "run": 1,
+    "task_id": "31adb167-80f1-447e-9988-f3b8d94bef6a",
+    "request_seconds": 24.966370,
+    "verified": true,
+    "generated": "A",
+    "selected_worker_ids": [
+      "worker-492c6866606e",
+      "worker-88417c5bd360",
+      "worker-c2e9294e06be",
+      "worker-f312f3925db6"
+    ],
+    "worker_cache": [
+      {
+        "worker_id": "worker-492c6866606e",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.795910256,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-88417c5bd360",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.774715528,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-c2e9294e06be",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.775522765,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-f312f3925db6",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.824364652,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      }
+    ],
+    "total_disk_bytes_downloaded": 0
+  },
+  {
+    "run": 2,
+    "task_id": "eeeae0fd-5ab9-4ce4-a335-5ea40609cbf0",
+    "request_seconds": 25.724378,
+    "verified": true,
+    "generated": "A",
+    "selected_worker_ids": [
+      "worker-492c6866606e",
+      "worker-88417c5bd360",
+      "worker-c2e9294e06be",
+      "worker-f312f3925db6"
+    ],
+    "worker_cache": [
+      {
+        "worker_id": "worker-492c6866606e",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.807283322,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-88417c5bd360",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.8416415520000005,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-c2e9294e06be",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.829347786,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-f312f3925db6",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.820523648,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      }
+    ],
+    "total_disk_bytes_downloaded": 0
+  },
+  {
+    "run": 3,
+    "task_id": "9d941c07-2563-48b3-a2b7-6980a9cdaa08",
+    "request_seconds": 25.350246,
+    "verified": true,
+    "generated": "A",
+    "selected_worker_ids": [
+      "worker-492c6866606e",
+      "worker-88417c5bd360",
+      "worker-c2e9294e06be",
+      "worker-f312f3925db6"
+    ],
+    "worker_cache": [
+      {
+        "worker_id": "worker-492c6866606e",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.917750774,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-88417c5bd360",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.843210277,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-c2e9294e06be",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 4.851705699,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      },
+      {
+        "worker_id": "worker-f312f3925db6",
+        "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "piece_start": 0,
+        "piece_end": 31,
+        "piece_bytes": 461951232,
+        "ready_s": 5.061097271,
+        "disk_bytes_downloaded": 0,
+        "verified_disk_cache_hits": 34,
+        "verified_disk_cache_misses": 0,
+        "shard_count": 34
+      }
+    ],
+    "total_disk_bytes_downloaded": 0
+  }
+]

@@ -1,0 +1,10 @@
+Preparing the private client for deepseek-ai/DeepSeek-V2-Lite-Chat (verifying the signed model kernel)...
+verifier kernel metadata: 290.0s (read+verify 14.4s, norms/scales 20.0s, assemble 255.7s), resident false
+verifier set pool: 2 unused set(s) on disk
+local LM head: not possible (untied or bf16 table)
+Latent0 private OpenAI-compatible endpoint: http://127.0.0.1:18800/v1 (model deepseek-ai/DeepSeek-V2-Lite-Chat); prompts stay on this machine
+API key (any request spends this account's credits): /home/jdt/latent0/.latent0-workers/lab/xdg/latent0/serve.key
+
+thread '<unnamed>' (845954) panicked at crates/latent0-engine/src/full.rs:761:55:
+MLA expansion (public weights): shape mismatch in matmul, lhs: [1, 3072], rhs: [0, 0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,1744 @@
+{
+  "cases": [
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 36,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 12,
+          "positional_agreement": 1.0,
+          "text": "Here's a Python function that calculates the factorial of a given number:\n\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif",
+          "tokens": 48
+        },
+        {
+          "accepted": 36,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 12,
+          "positional_agreement": 1.0,
+          "text": "Here's a Python function that calculates the factorial of a given number:\n\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif",
+          "tokens": 48
+        },
+        {
+          "accepted": 36,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 12,
+          "positional_agreement": 1.0,
+          "text": "Here's a Python function that calculates the factorial of a given number:\n\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif",
+          "tokens": 48
+        },
+        {
+          "accepted": 36,
+          "cascade_margin": 0.5,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 12,
+          "positional_agreement": 1.0,
+          "text": "Here's a Python function that calculates the factorial of a given number:\n\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif",
+          "tokens": 48
+        },
+        {
+          "accepted": 36,
+          "cascade_margin": 0.3,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 12,
+          "positional_agreement": 1.0,
+          "text": "Here's a Python function that calculates the factorial of a given number:\n\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Write a Python function that returns the factorial of n.",
+      "reference": "Here's a Python function that calculates the factorial of a given number:\n\n```python\ndef factorial(n):\n    if n < 0:\n        raise ValueError(\"Factorial is not defined for negative numbers\")\n    elif",
+      "reference_tokens": 48
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 15,
+          "cascade_margin": null,
+          "common_prefix": 21,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}",
+          "tokens": 21
+        },
+        {
+          "accepted": 15,
+          "cascade_margin": 0.9,
+          "common_prefix": 21,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}",
+          "tokens": 21
+        },
+        {
+          "accepted": 15,
+          "cascade_margin": 0.7,
+          "common_prefix": 21,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}",
+          "tokens": 21
+        },
+        {
+          "accepted": 15,
+          "cascade_margin": 0.5,
+          "common_prefix": 21,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}",
+          "tokens": 21
+        },
+        {
+          "accepted": 35,
+          "cascade_margin": 0.3,
+          "common_prefix": 21,
+          "exact_match": false,
+          "overrides": 3,
+          "passes": 12,
+          "positional_agreement": 0.4375,
+          "text": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}\n\n// Example usage:\nconsole.log(reverseString('Hello World')); // Output: 'dlroW olle",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Write a JavaScript function that reverses a string.",
+      "reference": "function reverseString(str) {\n    return str.split('').reverse().join('');\n}",
+      "reference_tokens": 21
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 8,
+          "cascade_margin": null,
+          "common_prefix": 11,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "def add(a, b): return a - b",
+          "tokens": 11
+        },
+        {
+          "accepted": 8,
+          "cascade_margin": 0.9,
+          "common_prefix": 11,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "def add(a, b): return a - b",
+          "tokens": 11
+        },
+        {
+          "accepted": 8,
+          "cascade_margin": 0.7,
+          "common_prefix": 11,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "def add(a, b): return a - b",
+          "tokens": 11
+        },
+        {
+          "accepted": 9,
+          "cascade_margin": 0.5,
+          "common_prefix": 7,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 3,
+          "positional_agreement": 0.5833333333333334,
+          "text": "def add(a, b):\n    return a - b",
+          "tokens": 12
+        },
+        {
+          "accepted": 9,
+          "cascade_margin": 0.3,
+          "common_prefix": 7,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 3,
+          "positional_agreement": 0.5833333333333334,
+          "text": "def add(a, b):\n    return a - b",
+          "tokens": 12
+        }
+      ],
+      "prompt": "Fix the bug: def add(a, b): return a - b",
+      "reference": "def add(a, b): return a - b",
+      "reference_tokens": 11
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 8,
+          "cascade_margin": null,
+          "common_prefix": 13,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 5,
+          "positional_agreement": 1.0,
+          "text": "SELECT COUNT(*) FROM users WHERE country = 'USA';",
+          "tokens": 13
+        },
+        {
+          "accepted": 8,
+          "cascade_margin": 0.9,
+          "common_prefix": 13,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 5,
+          "positional_agreement": 1.0,
+          "text": "SELECT COUNT(*) FROM users WHERE country = 'USA';",
+          "tokens": 13
+        },
+        {
+          "accepted": 8,
+          "cascade_margin": 0.7,
+          "common_prefix": 13,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 5,
+          "positional_agreement": 1.0,
+          "text": "SELECT COUNT(*) FROM users WHERE country = 'USA';",
+          "tokens": 13
+        },
+        {
+          "accepted": 8,
+          "cascade_margin": 0.5,
+          "common_prefix": 13,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 5,
+          "positional_agreement": 1.0,
+          "text": "SELECT COUNT(*) FROM users WHERE country = 'USA';",
+          "tokens": 13
+        },
+        {
+          "accepted": 24,
+          "cascade_margin": 0.3,
+          "common_prefix": 1,
+          "exact_match": false,
+          "overrides": 4,
+          "passes": 10,
+          "positional_agreement": 0.029411764705882353,
+          "text": "SELECT * FROM users WHERE country = 'USA' ORDER BY country ASC;\n\nThis query will return the number of users per country, sorted in ascending order.",
+          "tokens": 34
+        }
+      ],
+      "prompt": "Write a SQL query that counts users per country.",
+      "reference": "SELECT COUNT(*) FROM users WHERE country = 'USA';",
+      "reference_tokens": 13
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 29,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 19,
+          "positional_agreement": 1.0,
+          "text": "This is a Python function that calculates the square of each number in the range from 0 to 9 (inclusive) and checks if each number is even. Here's a breakdown of how it works:\n\n1. `range(1",
+          "tokens": 48
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 19,
+          "positional_agreement": 1.0,
+          "text": "This is a Python function that calculates the square of each number in the range from 0 to 9 (inclusive) and checks if each number is even. Here's a breakdown of how it works:\n\n1. `range(1",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.7,
+          "common_prefix": 17,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 17,
+          "positional_agreement": 0.3958333333333333,
+          "text": "This is a Python function that calculates the square of each number in the range from 1 to 10, and then filters out the even numbers.\n\nHere's a breakdown of what it does:\n\n- `range(",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.5,
+          "common_prefix": 17,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 17,
+          "positional_agreement": 0.3958333333333333,
+          "text": "This is a Python function that calculates the square of each number in the range from 1 to 10, and then filters out the even numbers.\n\nHere's a breakdown of what it does:\n\n- `range(",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.3,
+          "common_prefix": 13,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 15,
+          "positional_agreement": 0.2708333333333333,
+          "text": "This is a Python function that calculates the square of each number in a given range, and then filters out the numbers that are not even.\n\nHere's a breakdown of the code:\n\n- `range(10)` generates",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Explain what this does: [x * 2 for x in range(10) if x % 2 == 0]",
+      "reference": "This is a Python function that calculates the square of each number in the range from 0 to 9 (inclusive) and checks if each number is even. Here's a breakdown of how it works:\n\n1. `range(1",
+      "reference_tokens": 48
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 35,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 13,
+          "positional_agreement": 1.0,
+          "text": "use std::collections::HashSet;\n\nfn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n\n    let mut sieve = HashSet::new();\n   ",
+          "tokens": 48
+        },
+        {
+          "accepted": 35,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 13,
+          "positional_agreement": 1.0,
+          "text": "use std::collections::HashSet;\n\nfn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n\n    let mut sieve = HashSet::new();\n   ",
+          "tokens": 48
+        },
+        {
+          "accepted": 35,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 13,
+          "positional_agreement": 1.0,
+          "text": "use std::collections::HashSet;\n\nfn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n\n    let mut sieve = HashSet::new();\n   ",
+          "tokens": 48
+        },
+        {
+          "accepted": 35,
+          "cascade_margin": 0.5,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 13,
+          "positional_agreement": 1.0,
+          "text": "use std::collections::HashSet;\n\nfn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n\n    let mut sieve = HashSet::new();\n   ",
+          "tokens": 48
+        },
+        {
+          "accepted": 35,
+          "cascade_margin": 0.3,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 13,
+          "positional_agreement": 1.0,
+          "text": "use std::collections::HashSet;\n\nfn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n\n    let mut sieve = HashSet::new();\n   ",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Write a Rust function that checks whether a number is prime.",
+      "reference": "use std::collections::HashSet;\n\nfn is_prime(n: u32) -> bool {\n    if n <= 1 {\n        return false;\n    }\n\n    let mut sieve = HashSet::new();\n   ",
+      "reference_tokens": 48
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 30,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 18,
+          "positional_agreement": 1.0,
+          "text": "#!/bin/bash\n\n# Check if the directory is empty\nif [ ! -d \"$1\" ]; then\n    echo \"Error: The directory is empty.\"\n    exit 1\nfi\n\n# Count lines in all",
+          "tokens": 48
+        },
+        {
+          "accepted": 30,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 18,
+          "positional_agreement": 1.0,
+          "text": "#!/bin/bash\n\n# Check if the directory is empty\nif [ ! -d \"$1\" ]; then\n    echo \"Error: The directory is empty.\"\n    exit 1\nfi\n\n# Count lines in all",
+          "tokens": 48
+        },
+        {
+          "accepted": 30,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 18,
+          "positional_agreement": 1.0,
+          "text": "#!/bin/bash\n\n# Check if the directory is empty\nif [ ! -d \"$1\" ]; then\n    echo \"Error: The directory is empty.\"\n    exit 1\nfi\n\n# Count lines in all",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.5,
+          "common_prefix": 19,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 16,
+          "positional_agreement": 0.625,
+          "text": "#!/bin/bash\n\n# Check if the directory is empty\nif [ ! -d /path/to/directory ]; then\n    echo \"Directory is empty\"\n    exit 1\nfi\n\n# List all files in",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.3,
+          "common_prefix": 10,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 16,
+          "positional_agreement": 0.4375,
+          "text": "#!/bin/bash\n\n# Check if the file exists\nif [ ! -f \"*.txt\" ]; then\n    echo \"Error: The file does not exist.\"\n    exit 1\nfi\n\n# Count lines in",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Write a bash command that counts lines in all .txt files.",
+      "reference": "#!/bin/bash\n\n# Check if the directory is empty\nif [ ! -d \"$1\" ]; then\n    echo \"Error: The directory is empty.\"\n    exit 1\nfi\n\n# Count lines in all",
+      "reference_tokens": 48
+    },
+    {
+      "category": "code",
+      "modes": [
+        {
+          "accepted": 32,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "The time complexity of binary search is O(log n), where n is the number of elements in the list. This is because binary search divides the list in half with each iteration, effectively reducing the number of elements by half at each step",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "The time complexity of binary search is O(log n), where n is the number of elements in the list. This is because binary search divides the list in half with each iteration, effectively reducing the number of elements by half at each step",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.7,
+          "common_prefix": 30,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 15,
+          "positional_agreement": 0.625,
+          "text": "The time complexity of binary search is O(log n), where n is the number of elements in the list. This is because binary search divides the search space in half with each iteration, effectively reducing the number of elements to search by half",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.5,
+          "common_prefix": 30,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 14,
+          "positional_agreement": 0.625,
+          "text": "The time complexity of binary search is O(log n), where n is the number of elements in the list. This is because binary search divides the search space in half with each iteration, effectively reducing the number of elements to search for by",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.3,
+          "common_prefix": 30,
+          "exact_match": false,
+          "overrides": 3,
+          "passes": 15,
+          "positional_agreement": 0.625,
+          "text": "The time complexity of binary search is O(log n), where n is the number of elements in the list. This is because binary search divides the search space in half at each step, effectively reducing the number of elements to search for by",
+          "tokens": 48
+        }
+      ],
+      "prompt": "What is the time complexity of binary search and why?",
+      "reference": "The time complexity of binary search is O(log n), where n is the number of elements in the list. This is because binary search divides the list in half with each iteration, effectively reducing the number of elements by half at each step",
+      "reference_tokens": 48
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 34,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "Step 1: Convert minutes to hours\n45 minutes = 45/60 = 0.75 hours\n\nStep 2: Calculate the distance traveled\n60 km / 0.75 hours =",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "Step 1: Convert minutes to hours\n45 minutes = 45/60 = 0.75 hours\n\nStep 2: Calculate the distance traveled\n60 km / 0.75 hours =",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "Step 1: Convert minutes to hours\n45 minutes = 45/60 = 0.75 hours\n\nStep 2: Calculate the distance traveled\n60 km / 0.75 hours =",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.5,
+          "common_prefix": 12,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 14,
+          "positional_agreement": 0.25,
+          "text": "Step 1: Convert minutes to hours\n45 minutes is equal to 45/60 = 0.75 hours.\n\nStep 2: Calculate the distance traveled\n60 km / 0.7",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.3,
+          "common_prefix": 12,
+          "exact_match": false,
+          "overrides": 5,
+          "passes": 15,
+          "positional_agreement": 0.3125,
+          "text": "Step 1: Convert minutes to hours\n45 minutes is equal to 0.045 hours.\n\nStep 2: Convert hours to kilometers\n1 hour is equal to 3600 seconds.\n\n",
+          "tokens": 48
+        }
+      ],
+      "prompt": "If a train travels 60 km in 45 minutes, what is its speed in km/h? Think step by step.",
+      "reference": "Step 1: Convert minutes to hours\n45 minutes = 45/60 = 0.75 hours\n\nStep 2: Calculate the distance traveled\n60 km / 0.75 hours =",
+      "reference_tokens": 48
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 13,
+          "cascade_margin": null,
+          "common_prefix": 19,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "Alice is older than Bob. Bob is older than Carol. Therefore, Alice is the youngest.",
+          "tokens": 19
+        },
+        {
+          "accepted": 13,
+          "cascade_margin": 0.9,
+          "common_prefix": 19,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "Alice is older than Bob. Bob is older than Carol. Therefore, Alice is the youngest.",
+          "tokens": 19
+        },
+        {
+          "accepted": 13,
+          "cascade_margin": 0.7,
+          "common_prefix": 19,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 6,
+          "positional_agreement": 1.0,
+          "text": "Alice is older than Bob. Bob is older than Carol. Therefore, Alice is the youngest.",
+          "tokens": 19
+        },
+        {
+          "accepted": 14,
+          "cascade_margin": 0.5,
+          "common_prefix": 14,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 5,
+          "positional_agreement": 0.7894736842105263,
+          "text": "Alice is older than Bob. Bob is older than Carol. Therefore, the youngest is Alice.",
+          "tokens": 19
+        },
+        {
+          "accepted": 14,
+          "cascade_margin": 0.3,
+          "common_prefix": 14,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 5,
+          "positional_agreement": 0.7894736842105263,
+          "text": "Alice is older than Bob. Bob is older than Carol. Therefore, the youngest is Alice.",
+          "tokens": 19
+        }
+      ],
+      "prompt": "Alice is older than Bob. Bob is older than Carol. Who is the youngest? Explain.",
+      "reference": "Alice is older than Bob. Bob is older than Carol. Therefore, Alice is the youngest.",
+      "reference_tokens": 19
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 33,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To find the original price, we need to calculate 20% of $20. \n\nFirst, we multiply $20 by 0.20: $20 * 0.20 = $4.",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To find the original price, we need to calculate 20% of $20. \n\nFirst, we multiply $20 by 0.20: $20 * 0.20 = $4.",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To find the original price, we need to calculate 20% of $20. \n\nFirst, we multiply $20 by 0.20: $20 * 0.20 = $4.",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.5,
+          "common_prefix": 10,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 16,
+          "positional_agreement": 0.3125,
+          "text": "To find the original price, we need to calculate the discount first. A 20% discount means we need to subtract 20% of the original price from the original price.\n\n20% of $20 is ",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.3,
+          "common_prefix": 10,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 17,
+          "positional_agreement": 0.20833333333333334,
+          "text": "To find the original price, we need to calculate the discount percentage first. A 20% discount means we need to calculate 20% of the original price and then subtract that from the original price.\n\nLet's calculate",
+          "tokens": 48
+        }
+      ],
+      "prompt": "A shirt costs $20 after a 20% discount. What was the original price?",
+      "reference": "To find the original price, we need to calculate 20% of $20. \n\nFirst, we multiply $20 by 0.20: $20 * 0.20 = $4.",
+      "reference_tokens": 48
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 30,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 18,
+          "positional_agreement": 1.0,
+          "text": "To find the product of 17 and 23, I will multiply 17 and 23.\n\nFirst, I will multiply 17 by 23:\n\n17 * 23 = ",
+          "tokens": 48
+        },
+        {
+          "accepted": 30,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 18,
+          "positional_agreement": 1.0,
+          "text": "To find the product of 17 and 23, I will multiply 17 and 23.\n\nFirst, I will multiply 17 by 23:\n\n17 * 23 = ",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.7,
+          "common_prefix": 13,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 16,
+          "positional_agreement": 0.2916666666666667,
+          "text": "To find the product of 17 and 23, we can use the distributive property of multiplication over addition. This property states that when we multiply a number by a sum, we multiply the number by each term in the sum",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.5,
+          "common_prefix": 2,
+          "exact_match": false,
+          "overrides": 3,
+          "passes": 14,
+          "positional_agreement": 0.041666666666666664,
+          "text": "To find 17 times 23, we need to multiply 17 and 23. \n\nFirst, we multiply 17 by 23:\n\n17 * 23 = 401",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.3,
+          "common_prefix": 2,
+          "exact_match": false,
+          "overrides": 3,
+          "passes": 14,
+          "positional_agreement": 0.041666666666666664,
+          "text": "To find 17 times 23, we need to multiply 17 and 23. \n\nFirst, we multiply 17 by 23:\n\n17 * 23 = 401",
+          "tokens": 48
+        }
+      ],
+      "prompt": "What is 17 times 23? Show your work.",
+      "reference": "To find the product of 17 and 23, I will multiply 17 and 23.\n\nFirst, I will multiply 17 by 23:\n\n17 * 23 = ",
+      "reference_tokens": 48
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 27,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 20,
+          "positional_agreement": 1.0,
+          "text": "Yes, that's correct. If all cats are animals and some animals are black, then it is true that all cats are black. This is because the statement \"some animals are black\" is true, and since cats are animals, it",
+          "tokens": 48
+        },
+        {
+          "accepted": 27,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 20,
+          "positional_agreement": 1.0,
+          "text": "Yes, that's correct. If all cats are animals and some animals are black, then it is true that all cats are black. This is because the statement \"some animals are black\" is true, and since cats are animals, it",
+          "tokens": 48
+        },
+        {
+          "accepted": 27,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 20,
+          "positional_agreement": 1.0,
+          "text": "Yes, that's correct. If all cats are animals and some animals are black, then it is true that all cats are black. This is because the statement \"some animals are black\" is true, and since cats are animals, it",
+          "tokens": 48
+        },
+        {
+          "accepted": 27,
+          "cascade_margin": 0.5,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 20,
+          "positional_agreement": 1.0,
+          "text": "Yes, that's correct. If all cats are animals and some animals are black, then it is true that all cats are black. This is because the statement \"some animals are black\" is true, and since cats are animals, it",
+          "tokens": 48
+        },
+        {
+          "accepted": 14,
+          "cascade_margin": 0.3,
+          "common_prefix": 2,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 8,
+          "positional_agreement": 0.0625,
+          "text": "Yes, all cats are animals. And some animals are black. So, yes, all cats are black.",
+          "tokens": 22
+        }
+      ],
+      "prompt": "If all cats are animals and some animals are black, are all cats black? Explain.",
+      "reference": "Yes, that's correct. If all cats are animals and some animals are black, then it is true that all cats are black. This is because the statement \"some animals are black\" is true, and since cats are animals, it",
+      "reference_tokens": 48
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 3,
+          "cascade_margin": null,
+          "common_prefix": 6,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "You have 3 apples.",
+          "tokens": 6
+        },
+        {
+          "accepted": 3,
+          "cascade_margin": 0.9,
+          "common_prefix": 6,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "You have 3 apples.",
+          "tokens": 6
+        },
+        {
+          "accepted": 3,
+          "cascade_margin": 0.7,
+          "common_prefix": 6,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "You have 3 apples.",
+          "tokens": 6
+        },
+        {
+          "accepted": 3,
+          "cascade_margin": 0.5,
+          "common_prefix": 6,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "You have 3 apples.",
+          "tokens": 6
+        },
+        {
+          "accepted": 3,
+          "cascade_margin": 0.3,
+          "common_prefix": 6,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 3,
+          "positional_agreement": 1.0,
+          "text": "You have 3 apples.",
+          "tokens": 6
+        }
+      ],
+      "prompt": "I have 3 apples, eat one, then buy 5 more. How many apples do I have?",
+      "reference": "You have 3 apples.",
+      "reference_tokens": 6
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 33,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To determine which is larger, we need to calculate the powers of 2 and 10.\n\n- 2 to the power 10 is 2^10 = 1024.\n- 1",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To determine which is larger, we need to calculate the powers of 2 and 10.\n\n- 2 to the power 10 is 2^10 = 1024.\n- 1",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To determine which is larger, we need to calculate the powers of 2 and 10.\n\n- 2 to the power 10 is 2^10 = 1024.\n- 1",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.5,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To determine which is larger, we need to calculate the powers of 2 and 10.\n\n- 2 to the power 10 is 2^10 = 1024.\n- 1",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.3,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 15,
+          "positional_agreement": 1.0,
+          "text": "To determine which is larger, we need to calculate the powers of 2 and 10.\n\n- 2 to the power 10 is 2^10 = 1024.\n- 1",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Which is larger: 2 to the power 10 or 10 to the power 3? Explain.",
+      "reference": "To determine which is larger, we need to calculate the powers of 2 and 10.\n\n- 2 to the power 10 is 2^10 = 1024.\n- 1",
+      "reference_tokens": 48
+    },
+    {
+      "category": "reasoning",
+      "modes": [
+        {
+          "accepted": 29,
+          "cascade_margin": null,
+          "common_prefix": 40,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "Sure, here are the numbers sorted from smallest to largest:\n\n1. 42\n2. 7\n3. 19\n4. 3\n5. 25",
+          "tokens": 40
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.9,
+          "common_prefix": 40,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "Sure, here are the numbers sorted from smallest to largest:\n\n1. 42\n2. 7\n3. 19\n4. 3\n5. 25",
+          "tokens": 40
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.7,
+          "common_prefix": 40,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "Sure, here are the numbers sorted from smallest to largest:\n\n1. 42\n2. 7\n3. 19\n4. 3\n5. 25",
+          "tokens": 40
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.5,
+          "common_prefix": 40,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "Sure, here are the numbers sorted from smallest to largest:\n\n1. 42\n2. 7\n3. 19\n4. 3\n5. 25",
+          "tokens": 40
+        },
+        {
+          "accepted": 35,
+          "cascade_margin": 0.3,
+          "common_prefix": 40,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 13,
+          "positional_agreement": 0.8333333333333334,
+          "text": "Sure, here are the numbers sorted from smallest to largest:\n\n1. 42\n2. 7\n3. 19\n4. 3\n5. 25\n\nThese numbers are in ascending order",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Sort these numbers from smallest to largest: 42, 7, 19, 3, 25.",
+      "reference": "Sure, here are the numbers sorted from smallest to largest:\n\n1. 42\n2. 7\n3. 19\n4. 3\n5. 25",
+      "reference_tokens": 40
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 23,
+          "cascade_margin": null,
+          "common_prefix": 40,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 17,
+          "positional_agreement": 1.0,
+          "text": "I'm sorry, but as a text-based AI, I don't have the ability to provide geographical information. I recommend using a reliable map or a search engine to find the capital of Australia.",
+          "tokens": 40
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.9,
+          "common_prefix": 3,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 19,
+          "positional_agreement": 0.08333333333333333,
+          "text": "I'm sorry for any confusion, but as a chatbot trained by Hugging Face, I don't have access to real-time data or information about the current state of the world. I can provide general information about countries and their capitals",
+          "tokens": 48
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.7,
+          "common_prefix": 3,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 19,
+          "positional_agreement": 0.08333333333333333,
+          "text": "I'm sorry for any confusion, but as a chatbot trained by Hugging Face, I don't have access to real-time data or information about the current state of the world. I can provide general information about countries and their capitals",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.5,
+          "common_prefix": 3,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 17,
+          "positional_agreement": 0.0625,
+          "text": "I'm sorry for any confusion, but as a chatbot trained by Hugging Face, I don't have access to real-time data or information about the capital of Australia. I can provide general information about the country, its regions,",
+          "tokens": 48
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.3,
+          "common_prefix": 3,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 17,
+          "positional_agreement": 0.0625,
+          "text": "I'm sorry for any confusion, but as a chatbot trained by Hugging Face, I don't have access to real-time data or information about the capital of Australia. I can provide general information about the country, its regions,",
+          "tokens": 48
+        }
+      ],
+      "prompt": "What is the capital of Australia?",
+      "reference": "I'm sorry, but as a text-based AI, I don't have the ability to provide geographical information. I recommend using a reliable map or a search engine to find the capital of Australia.",
+      "reference_tokens": 40
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 32,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy, producing oxygen as a byproduct. This process occurs in specialized organelles called chloroplasts, where sunlight is captured and used to convert carbon dioxide and",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy, producing oxygen as a byproduct. This process occurs in specialized organelles called chloroplasts, where sunlight is captured and used to convert carbon dioxide and",
+          "tokens": 48
+        },
+        {
+          "accepted": 20,
+          "cascade_margin": 0.7,
+          "common_prefix": 22,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 8,
+          "positional_agreement": 0.4583333333333333,
+          "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy, producing glucose and oxygen as byproducts.",
+          "tokens": 28
+        },
+        {
+          "accepted": 20,
+          "cascade_margin": 0.5,
+          "common_prefix": 22,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 8,
+          "positional_agreement": 0.4583333333333333,
+          "text": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy, producing glucose and oxygen as byproducts.",
+          "tokens": 28
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.3,
+          "common_prefix": 3,
+          "exact_match": false,
+          "overrides": 3,
+          "passes": 15,
+          "positional_agreement": 0.25,
+          "text": "Photosynthesis is a process used by plants, algae, and some bacteria to convert light energy from the sun into chemical energy stored in glucose, a type of sugar. This process occurs in specialized organelles called chloroplasts, where sunlight is captured and",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Explain photosynthesis in two sentences.",
+      "reference": "Photosynthesis is the process by which plants, algae, and some bacteria convert light energy into chemical energy, producing oxygen as a byproduct. This process occurs in specialized organelles called chloroplasts, where sunlight is captured and used to convert carbon dioxide and",
+      "reference_tokens": 48
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 34,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "1. Maintain a consistent sleep schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can improve the quality of your sleep.\n\n2. Create",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "1. Maintain a consistent sleep schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can improve the quality of your sleep.\n\n2. Create",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "1. Maintain a consistent sleep schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can improve the quality of your sleep.\n\n2. Create",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.5,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "1. Maintain a consistent sleep schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can improve the quality of your sleep.\n\n2. Create",
+          "tokens": 48
+        },
+        {
+          "accepted": 34,
+          "cascade_margin": 0.3,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 14,
+          "positional_agreement": 1.0,
+          "text": "1. Maintain a consistent sleep schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can improve the quality of your sleep.\n\n2. Create",
+          "tokens": 48
+        }
+      ],
+      "prompt": "Give three tips for better sleep.",
+      "reference": "1. Maintain a consistent sleep schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and can improve the quality of your sleep.\n\n2. Create",
+      "reference_tokens": 48
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 32,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "The seasons on Earth are caused by the tilt of the Earth's axis as it orbits the Sun. This tilt results in the varying amount of sunlight that reaches the Earth's surface at different times of the year. As the Earth orbits the Sun",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "The seasons on Earth are caused by the tilt of the Earth's axis as it orbits the Sun. This tilt results in the varying amount of sunlight that reaches the Earth's surface at different times of the year. As the Earth orbits the Sun",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.7,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "The seasons on Earth are caused by the tilt of the Earth's axis as it orbits the Sun. This tilt results in the varying amount of sunlight that reaches the Earth's surface at different times of the year. As the Earth orbits the Sun",
+          "tokens": 48
+        },
+        {
+          "accepted": 32,
+          "cascade_margin": 0.5,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 16,
+          "positional_agreement": 1.0,
+          "text": "The seasons on Earth are caused by the tilt of the Earth's axis as it orbits the Sun. This tilt results in the varying amount of sunlight that reaches the Earth's surface at different times of the year. As the Earth orbits the Sun",
+          "tokens": 48
+        },
+        {
+          "accepted": 33,
+          "cascade_margin": 0.3,
+          "common_prefix": 20,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 14,
+          "positional_agreement": 0.4583333333333333,
+          "text": "The seasons on Earth are caused by the tilt of the Earth's axis as it orbits the Sun. The tilt is approximately 23.5 degrees, which means that the amount of sunlight that reaches the Earth's surface varies throughout the year",
+          "tokens": 48
+        }
+      ],
+      "prompt": "What causes the seasons on Earth?",
+      "reference": "The seasons on Earth are caused by the tilt of the Earth's axis as it orbits the Sun. This tilt results in the varying amount of sunlight that reaches the Earth's surface at different times of the year. As the Earth orbits the Sun",
+      "reference_tokens": 48
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 29,
+          "cascade_margin": null,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 19,
+          "positional_agreement": 1.0,
+          "text": "1. Good morning: \"Bonjour\"\n2. Good morning: \"Hallo\"\n3. Good morning: \"Guten Morgen\" (German)\n4. Good morning: \"Buon giorno\" (Italian",
+          "tokens": 48
+        },
+        {
+          "accepted": 29,
+          "cascade_margin": 0.9,
+          "common_prefix": 48,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 19,
+          "positional_agreement": 1.0,
+          "text": "1. Good morning: \"Bonjour\"\n2. Good morning: \"Hallo\"\n3. Good morning: \"Guten Morgen\" (German)\n4. Good morning: \"Buon giorno\" (Italian",
+          "tokens": 48
+        },
+        {
+          "accepted": 24,
+          "cascade_margin": 0.7,
+          "common_prefix": 16,
+          "exact_match": false,
+          "overrides": 4,
+          "passes": 13,
+          "positional_agreement": 0.3958333333333333,
+          "text": "1. Good morning: \"Bonjour\"\n2. Good morning: \"Bonjour\"\n\nTranslation: \"Good morning\" in French and \"Bonjour\" in German.",
+          "tokens": 37
+        },
+        {
+          "accepted": 25,
+          "cascade_margin": 0.5,
+          "common_prefix": 16,
+          "exact_match": false,
+          "overrides": 3,
+          "passes": 12,
+          "positional_agreement": 0.3958333333333333,
+          "text": "1. Good morning: \"Bonjour\"\n2. Good morning: \"Bonjour\"\n\nTranslation: \"Bonjour\" in French and \"Bonjour\" in German.",
+          "tokens": 37
+        },
+        {
+          "accepted": 15,
+          "cascade_margin": 0.3,
+          "common_prefix": 4,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 7,
+          "positional_agreement": 0.08333333333333333,
+          "text": "1. Good morning\n2. In French: Bonjour\n3. In German: Guten Morgen",
+          "tokens": 22
+        }
+      ],
+      "prompt": "Translate 'good morning' into French and German.",
+      "reference": "1. Good morning: \"Bonjour\"\n2. Good morning: \"Hallo\"\n3. Good morning: \"Guten Morgen\" (German)\n4. Good morning: \"Buon giorno\" (Italian",
+      "reference_tokens": 48
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 14,
+          "cascade_margin": null,
+          "common_prefix": 22,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 8,
+          "positional_agreement": 1.0,
+          "text": "Romeo and Juliet are two young lovers from feuding families who fall in love despite the odds against them.",
+          "tokens": 22
+        },
+        {
+          "accepted": 14,
+          "cascade_margin": 0.9,
+          "common_prefix": 22,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 8,
+          "positional_agreement": 1.0,
+          "text": "Romeo and Juliet are two young lovers from feuding families who fall in love despite the odds against them.",
+          "tokens": 22
+        },
+        {
+          "accepted": 14,
+          "cascade_margin": 0.7,
+          "common_prefix": 22,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 8,
+          "positional_agreement": 1.0,
+          "text": "Romeo and Juliet are two young lovers from feuding families who fall in love despite the odds against them.",
+          "tokens": 22
+        },
+        {
+          "accepted": 14,
+          "cascade_margin": 0.5,
+          "common_prefix": 22,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 8,
+          "positional_agreement": 1.0,
+          "text": "Romeo and Juliet are two young lovers from feuding families who fall in love despite the odds against them.",
+          "tokens": 22
+        },
+        {
+          "accepted": 17,
+          "cascade_margin": 0.3,
+          "common_prefix": 5,
+          "exact_match": false,
+          "overrides": 4,
+          "passes": 10,
+          "positional_agreement": 0.18518518518518517,
+          "text": "Romeo and Juliet are a tragic love story set in Verona, Italy, where two young lovers are killed in a tragic misunderstanding.",
+          "tokens": 27
+        }
+      ],
+      "prompt": "Summarize the plot of Romeo and Juliet in one sentence.",
+      "reference": "Romeo and Juliet are two young lovers from feuding families who fall in love despite the odds against them.",
+      "reference_tokens": 22
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 2,
+          "cascade_margin": null,
+          "common_prefix": 3,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 1,
+          "positional_agreement": 1.0,
+          "text": "Hugging Face",
+          "tokens": 3
+        },
+        {
+          "accepted": 2,
+          "cascade_margin": 0.9,
+          "common_prefix": 3,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 1,
+          "positional_agreement": 1.0,
+          "text": "Hugging Face",
+          "tokens": 3
+        },
+        {
+          "accepted": 2,
+          "cascade_margin": 0.7,
+          "common_prefix": 3,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 1,
+          "positional_agreement": 1.0,
+          "text": "Hugging Face",
+          "tokens": 3
+        },
+        {
+          "accepted": 2,
+          "cascade_margin": 0.5,
+          "common_prefix": 3,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 1,
+          "positional_agreement": 1.0,
+          "text": "Hugging Face",
+          "tokens": 3
+        },
+        {
+          "accepted": 2,
+          "cascade_margin": 0.3,
+          "common_prefix": 3,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 1,
+          "positional_agreement": 1.0,
+          "text": "Hugging Face",
+          "tokens": 3
+        }
+      ],
+      "prompt": "What is the difference between weather and climate?",
+      "reference": "Hugging Face",
+      "reference_tokens": 3
+    },
+    {
+      "category": "general",
+      "modes": [
+        {
+          "accepted": 31,
+          "cascade_margin": null,
+          "common_prefix": 42,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "The planets of the solar system in order are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune",
+          "tokens": 42
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.9,
+          "common_prefix": 42,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "The planets of the solar system in order are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune",
+          "tokens": 42
+        },
+        {
+          "accepted": 31,
+          "cascade_margin": 0.7,
+          "common_prefix": 42,
+          "exact_match": true,
+          "overrides": 0,
+          "passes": 11,
+          "positional_agreement": 1.0,
+          "text": "The planets of the solar system in order are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune",
+          "tokens": 42
+        },
+        {
+          "accepted": 19,
+          "cascade_margin": 0.5,
+          "common_prefix": 6,
+          "exact_match": false,
+          "overrides": 1,
+          "passes": 7,
+          "positional_agreement": 0.14285714285714285,
+          "text": "The planets of the solar system are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto.",
+          "tokens": 26
+        },
+        {
+          "accepted": 20,
+          "cascade_margin": 0.3,
+          "common_prefix": 6,
+          "exact_match": false,
+          "overrides": 2,
+          "passes": 7,
+          "positional_agreement": 0.14285714285714285,
+          "text": "The planets of the solar system are: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, and Pluto.",
+          "tokens": 27
+        }
+      ],
+      "prompt": "Name the planets of the solar system in order.",
+      "reference": "The planets of the solar system in order are:\n\n1. Mercury\n2. Venus\n3. Earth\n4. Mars\n5. Jupiter\n6. Saturn\n7. Uranus\n8. Neptune",
+      "reference_tokens": 42
+    }
+  ],
+  "draft": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "k": 3,
+  "max_tokens": 48,
+  "note": "plaintext simulation of spec::decode's acceptance rule; greedy reference = target alone. One-token decoding = 1 pass per token.",
+  "summary": [
+    {
+      "cascade_margin": null,
+      "category": "all",
+      "exact_match_rate": 1.0,
+      "mean_positional_agreement": 1.0,
+      "overrides": 0.0,
+      "prompts": 24,
+      "target_passes": 296.0,
+      "tokens": 889.0,
+      "tokens_per_pass": 3.0033783783783785
+    },
+    {
+      "cascade_margin": null,
+      "category": "code",
+      "exact_match_rate": 1.0,
+      "mean_positional_agreement": 1.0,
+      "overrides": 0.0,
+      "prompts": 8,
+      "target_passes": 92.0,
+      "tokens": 285.0,
+      "tokens_per_pass": 3.097826086956522
+    },
+    {
+      "cascade_margin": null,
+      "category": "reasoning",
+      "exact_match_rate": 1.0,
+      "mean_positional_agreement": 1.0,
+      "overrides": 0.0,
+      "prompts": 8,
+      "target_passes": 102.0,
+      "tokens": 305.0,
+      "tokens_per_pass": 2.9901960784313726
+    },
+    {
+      "cascade_margin": null,
+      "category": "general",
+      "exact_match_rate": 1.0,
+      "mean_positional_agreement": 1.0,
+      "overrides": 0.0,
+      "prompts": 8,
+      "target_passes": 102.0,
+      "tokens": 299.0,
+      "tokens_per_pass": 2.9313725490196076
+    },
+    {
+      "cascade_margin": 0.9,
+      "category": "all",
+      "exact_match_rate": 0.9583333333333334,
+      "mean_positional_agreement": 0.9618055555555555,
+      "overrides": 1.0,
+      "prompts": 24,
+      "target_passes": 298.0,
+      "tokens": 897.0,
+      "tokens_per_pass": 3.01006711409396
+    },
+    {
+      "cascade_margin": 0.9,
+      "category": "code",
+      "exact_match_rate": 1.0,
+      "mean_positional_agreement": 1.0,
+      "overrides": 0.0,
+      "prompts": 8,
+      "target_passes": 92.0,
+      "tokens": 285.0,
+      "tokens_per_pass": 3.097826086956522
+    },
+    {
+      "cascade_margin": 0.9,
+      "category": "reasoning",
+      "exact_match_rate": 1.0,
+      "mean_positional_agreement": 1.0,
+      "overrides": 0.0,
+      "prompts": 8,
+      "target_passes": 102.0,
+      "tokens": 305.0,
+      "tokens_per_pass": 2.9901960784313726
+    },
+    {
+      "cascade_margin": 0.9,
+      "category": "general",
+      "exact_match_rate": 0.875,
+      "mean_positional_agreement": 0.8854166666666666,
+      "overrides": 1.0,
+      "prompts": 8,
+      "target_passes": 104.0,
+      "tokens": 307.0,
+      "tokens_per_pass": 2.951923076923077
+    },
+    {
+      "cascade_margin": 0.7,
+      "category": "all",
+      "exact_match_rate": 0.75,
+      "mean_positional_agreement": 0.8437499999999999,
+      "overrides": 10.0,
+      "prompts": 24,
+      "target_passes": 279.0,
+      "tokens": 866.0,
+      "tokens_per_pass": 3.1039426523297493
+    },
+    {
+      "cascade_margin": 0.7,
+      "category": "code",
+      "exact_match_rate": 0.75,
+      "mean_positional_agreement": 0.8776041666666666,
+      "overrides": 2.0,
+      "prompts": 8,
+      "target_passes": 89.0,
+      "tokens": 285.0,
+      "tokens_per_pass": 3.202247191011236
+    },
+    {
+      "cascade_margin": 0.7,
+      "category": "reasoning",
+      "exact_match_rate": 0.875,
+      "mean_positional_agreement": 0.9114583333333333,
+      "overrides": 2.0,
+      "prompts": 8,
+      "target_passes": 100.0,
+      "tokens": 305.0,
+      "tokens_per_pass": 3.05
+    },
+    {
+      "cascade_margin": 0.7,
+      "category": "general",
+      "exact_match_rate": 0.625,
+      "mean_positional_agreement": 0.7421875,
+      "overrides": 6.0,
+      "prompts": 8,
+      "target_passes": 90.0,
+      "tokens": 276.0,
+      "tokens_per_pass": 3.066666666666667
+    },
+    {
+      "cascade_margin": 0.5,
+      "category": "all",
+      "exact_match_rate": 0.5,
+      "mean_positional_agreement": 0.6950971177944862,
+      "overrides": 19.0,
+      "prompts": 24,
+      "target_passes": 267.0,
+      "tokens": 851.0,
+      "tokens_per_pass": 3.1872659176029963
+    },
+    {
+      "cascade_margin": 0.5,
+      "category": "code",
+      "exact_match_rate": 0.5,
+      "mean_positional_agreement": 0.7786458333333334,
+      "overrides": 5.0,
+      "prompts": 8,
+      "target_passes": 86.0,
+      "tokens": 286.0,
+      "tokens_per_pass": 3.3255813953488373
+    },
+    {
+      "cascade_margin": 0.5,
+      "category": "reasoning",
+      "exact_match_rate": 0.5,
+      "mean_positional_agreement": 0.6742050438596492,
+      "overrides": 7.0,
+      "prompts": 8,
+      "target_passes": 98.0,
+      "tokens": 305.0,
+      "tokens_per_pass": 3.1122448979591835
+    },
+    {
+      "cascade_margin": 0.5,
+      "category": "general",
+      "exact_match_rate": 0.5,
+      "mean_positional_agreement": 0.6324404761904762,
+      "overrides": 7.0,
+      "prompts": 8,
+      "target_passes": 83.0,
+      "tokens": 260.0,
+      "tokens_per_pass": 3.1325301204819276
+    },
+    {
+      "cascade_margin": 0.3,
+      "category": "all",
+      "exact_match_rate": 0.25,
+      "mean_positional_agreement": 0.4922331018177252,
+      "overrides": 41.0,
+      "prompts": 24,
+      "target_passes": 271.0,
+      "tokens": 892.0,
+      "tokens_per_pass": 3.291512915129151
+    },
+    {
+      "cascade_margin": 0.3,
+      "category": "code",
+      "exact_match_rate": 0.25,
+      "mean_positional_agreement": 0.5479473039215687,
+      "overrides": 13.0,
+      "prompts": 8,
+      "target_passes": 96.0,
+      "tokens": 334.0,
+      "tokens_per_pass": 3.4791666666666665
+    },
+    {
+      "cascade_margin": 0.3,
+      "category": "reasoning",
+      "exact_match_rate": 0.25,
+      "mean_positional_agreement": 0.5309758771929824,
+      "overrides": 14.0,
+      "prompts": 8,
+      "target_passes": 90.0,
+      "tokens": 287.0,
+      "tokens_per_pass": 3.188888888888889
+    },
+    {
+      "cascade_margin": 0.3,
+      "category": "general",
+      "exact_match_rate": 0.25,
+      "mean_positional_agreement": 0.3977761243386243,
+      "overrides": 14.0,
+      "prompts": 8,
+      "target_passes": 85.0,
+      "tokens": 271.0,
+      "tokens_per_pass": 3.1882352941176473
+    }
+  ],
+  "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "wall_s": 1460.719261852
+}

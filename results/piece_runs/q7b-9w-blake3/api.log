@@ -1,0 +1,10 @@
+Latent0 API listening on 127.0.0.1:18789
+verifier kernel metadata: from the client cache (no pass over the model)
+verifier set pool: 2 unused set(s) on disk
+local LM head: not possible (untied or bf16 table)
+latent0 verified client ready for Qwen/Qwen2.5-7B-Instruct in 1.2s on /tmp/latent0-api-client-460727-6afec997ff274b34bb0fe1d7effd8afa/client.sock
+task 267067fe-a0f3-4d95-8b6e-c27efda255f9 quorum at 1795163525096 ms: 3 shares + 0 spare x 3 pieces [(0, 10), (10, 20), (20, 29)] | worker-62ed28ae85a7(operator:op0) worker-f913b0afed18(operator:op0) worker-aa451f67adb5(operator:op0) worker-bdfa415297bc(operator:op1) worker-be5bdf75d528(operator:op1) worker-52a6d38d1e2b(operator:op1) worker-6e8144de1f52(operator:op2) worker-2087d0af706c(operator:op2) worker-2384154e6161(operator:op2)
+freivalds: 6 set(s) streamed in 564.3s (read+verify 390.8s, r^T W 78.5s, assemble 95.0s)
+task 267067fe-a0f3-4d95-8b6e-c27efda255f9 verified: setup 754.94s (worker load 754.54s, freivalds 0.102s) | prefill 34 tokens (0 cached) 182.33s | decode 1 tokens 0.00s | client wall 937.38s | receipts 339 rejected 0 | rounds 113 | up 220.37 MB down 956.04 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":0,"proposed":0,"stop_in_pass":false,"width":1}
+task 97ca7112-3b5e-4903-b92e-5691b6de4ca6 quorum at 1795164463527 ms: 3 shares + 0 spare x 3 pieces [(0, 10), (10, 20), (20, 29)] | worker-bdfa415297bc(operator:op1) worker-52a6d38d1e2b(operator:op1) worker-be5bdf75d528(operator:op1) worker-62ed28ae85a7(operator:op0) worker-aa451f67adb5(operator:op0) worker-f913b0afed18(operator:op0) worker-6e8144de1f52(operator:op2) worker-2384154e6161(operator:op2) worker-2087d0af706c(operator:op2)
+task 97ca7112-3b5e-4903-b92e-5691b6de4ca6 verified: setup 28.54s (worker load 27.90s, freivalds 0.458s) | prefill 40 tokens (24 cached) 44.23s | decode 32 tokens 92.65s | client wall 165.76s | receipts 10850 rejected 0 | rounds 3616 | up 304.46 MB down 1461.21 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":31,"proposed":0,"stop_in_pass":false,"width":1}

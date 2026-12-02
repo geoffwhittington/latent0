@@ -1,0 +1,5 @@
+Preparing the private client for HuggingFaceTB/SmolVLM-256M-Instruct (verifying the signed model kernel)...
+verifier kernel metadata: 3.1s (read+verify 0.2s, norms/scales 0.3s, assemble 2.7s), resident true
+local LM head: not possible (untied or bf16 table)
+Latent0 private OpenAI-compatible endpoint: http://127.0.0.1:18800/v1 (model HuggingFaceTB/SmolVLM-256M-Instruct); prompts stay on this machine
+API key (any request spends this account's credits): /home/jdt/latent0/.latent0-workers/lab/xdg/latent0/serve.key

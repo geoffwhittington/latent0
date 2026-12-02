@@ -1,0 +1,17 @@
+[Unit]
+Description=Latent0 WebSocket Coordinator Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=latent0
+WorkingDirectory=/opt/latent0/current
+EnvironmentFile=/etc/latent0/coordinator.env
+ExecStart=/opt/latent0/current/bin/latent0-coordinator --bind 127.0.0.1:8787 --state-file /var/lib/latent0/coordinator/workers.json
+Restart=always
+RestartSec=2
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

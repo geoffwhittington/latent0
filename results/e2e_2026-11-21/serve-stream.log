@@ -1,0 +1,25 @@
+{
+ "stream": {
+  "text": "Hugging Face:",
+  "chunks": 2,
+  "first_delta_ms": 2759,
+  "total_ms": 3268,
+  "finish": "stop",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 34,
+   "total_tokens": 38
+  }
+ },
+ "nonstream": {
+  "text": "Hugging Face:",
+  "finish": "stop",
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 34,
+   "total_tokens": 38
+  }
+ },
+ "identical": true
+}
+server alive after abort: HuggingFaceTB/SmolLM2-135M-Instruct

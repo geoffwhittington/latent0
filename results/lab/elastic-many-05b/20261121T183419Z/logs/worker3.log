@@ -1,0 +1,45 @@
+Registered worker-4c33e51c3a0f with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795286060294,
+  "registered_at_unix_ms": 1795286060294,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:3",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:3221225472",
+      "operator:op0",
+      "mem:805306368",
+      "threads:3",
+      "verified-id:w-bd382b14db77b1d1"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-4c33e51c3a0f/session",
+    "max_cache_bytes": 3221225472,
+    "max_memory_bytes": 2415919104,
+    "max_threads": 3,
+    "platform": "linux-x86_64",
+    "public_key": "4c33e51c3a0f1e1919ccd614a8c32a86a38f8320d02e4bf58796be3e0dbb6039",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-4c33e51c3a0f"
+  },
+  "relay_connected": false
+}
+Linked worker worker-4c33e51c3a0f to account 81cf5641-7142-494f-ade7-98ae53c69350: "online"
+Worker worker-4c33e51c3a0f starting; Ctrl-C stops it
+worker active at ws://127.0.0.1:18788/v1/workers/worker-4c33e51c3a0f/session (in-process party host)
+connected to account API worker event stream
+[party 0] w-bd382b14db77b1d1 job Some([14, 21]): 29 shards (425.5 MB), cache hits 0 misses 29, downloaded 425.5 MB, resident 425.5 MB / budget 0.8 GB
+[party 0] w-bd382b14db77b1d1 job Some([14, 21]): 29 shards (425.5 MB), cache hits 0 misses 29, downloaded 425.5 MB, resident 425.5 MB / budget 0.8 GB
+[party 0] w-bd382b14db77b1d1 job Some([7, 14]): 29 shards (425.5 MB), cache hits 1 misses 57, downloaded 835.3 MB, resident 425.5 MB / budget 0.8 GB
+prefetched piece [14, 21] of sha256:deca2a2ad62bb680154f990520af962f357de237f1af06532bc85390523adb83 (29 shards, 425.5 MB, 57 downloaded) in 0.0s
+[party 0] w-bd382b14db77b1d1 job Some([14, 21]): 29 shards (425.5 MB), cache hits 30 misses 57, downloaded 835.3 MB, resident 425.5 MB / budget 0.8 GB
+[party 0] w-bd382b14db77b1d1 job Some([14, 21]): 29 shards (425.5 MB), cache hits 30 misses 57, downloaded 835.3 MB, resident 425.5 MB / budget 0.8 GB

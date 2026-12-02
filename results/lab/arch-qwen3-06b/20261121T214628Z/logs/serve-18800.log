@@ -1,0 +1,5 @@
+Preparing the private client for Qwen/Qwen3-0.6B (verifying the signed model kernel)...
+verifier kernel metadata: 20.9s (read+verify 1.3s, norms/scales 1.6s, assemble 18.0s), resident true
+local LM head: 27.63 ms/row
+Latent0 private OpenAI-compatible endpoint: http://127.0.0.1:18800/v1 (model Qwen/Qwen3-0.6B); prompts stay on this machine
+API key (any request spends this account's credits): /home/jdt/latent0/.latent0-workers/lab/xdg/latent0/serve.key

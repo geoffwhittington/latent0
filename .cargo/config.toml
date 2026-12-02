@@ -1,0 +1,5 @@
+# poulpy's AVX backend needs AVX2 + FMA (x86_64). Other targets use the portable backend.
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-feature=+avx2,+fma"]
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "target-feature=+avx2,+fma"]

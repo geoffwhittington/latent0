@@ -1,0 +1,12 @@
+matrix,model_id,rows,cols,q4_entropy_bits,zero_freq_pct,zstd_split_ratio,ctrl_zstd_split_ratio,u4_excess_vs_random_pct,bf16_split_ratio,svd_energy_10pct,svd_energy_25pct,svd_energy_50pct,q4_quant_rel_l2,f32_sha256,q4_sha256
+smol135m_L0_q_proj,HuggingFaceTB/SmolLM2-135M-Instruct,576,576,3.3695,24.13,1.0476,1.0471,-1.62,1.3906,0.8794,0.9065,0.9377,0.11345,c7a3da7a234ea56b,6ba4e032b1cdfba0
+smol135m_L0_k_proj,HuggingFaceTB/SmolLM2-135M-Instruct,192,576,3.3601,24.95,1.0391,1.0391,-0.69,1.3919,0.8056,0.9539,0.9806,0.11071,f31c210454bc31ec,c7e3d8867e12afe2
+smol135m_L0_v_proj,HuggingFaceTB/SmolLM2-135M-Instruct,192,576,3.4412,19.40,1.0433,1.0433,-0.68,1.4093,0.3196,0.5339,0.7096,0.10993,6bc51e00e838786f,f1022569fea80dff
+smol135m_L0_o_proj,HuggingFaceTB/SmolLM2-135M-Instruct,576,576,3.4758,16.96,1.0448,1.0416,-4.28,1.4138,0.6113,0.6864,0.7909,0.11904,93dcbf2aa6e36f24,8cd5ae9978daa790
+smol135m_L15_q_proj,HuggingFaceTB/SmolLM2-135M-Instruct,576,576,3.5725,14.58,1.0400,1.0400,-1.67,1.4147,0.5792,0.6647,0.7765,0.10257,2286951a2527df62,b874dc753aa48b9a
+smol135m_L15_gate_proj,HuggingFaceTB/SmolLM2-135M-Instruct,1536,576,3.5836,14.53,1.0428,1.0428,-2.35,1.4149,0.2941,0.4187,0.6125,0.10180,9c92f63327e967ac,fce291fa9b834803
+smol135m_L15_up_proj,HuggingFaceTB/SmolLM2-135M-Instruct,1536,576,3.5825,14.48,1.0457,1.0457,-2.01,1.4190,0.2197,0.3551,0.5701,0.10138,267ba49b332ebb74,731d4bed65ed8e0c
+smol135m_L15_down_proj,HuggingFaceTB/SmolLM2-135M-Instruct,576,1536,3.5434,15.37,1.0446,1.0446,-3.12,1.4155,0.2764,0.4029,0.6019,0.10445,2ef34504ed76b142,be89baa7bb5e4ab8
+smol135m_lm_head,HuggingFaceTB/SmolLM2-135M-Instruct,49152,576,3.4057,18.35,1.0481,1.0475,-8.29,1.4089,0.6009,0.6678,0.7786,0.12625,99d5936a7c7d5d02,c3851589651cf0c0
+granite1b_L0_moe_in_e0,ibm-granite/granite-3.1-1b-a400m-instruct,1024,1024,3.5570,15.01,1.0441,1.0441,-3.47,1.4164,0.4250,0.5210,0.6807,0.10413,6bc86d261f893225,7b2102aed8279d13
+granite1b_L0_moe_out_e0,ibm-granite/granite-3.1-1b-a400m-instruct,1024,512,3.6028,13.75,1.0463,1.0463,-2.24,1.4229,0.2854,0.4221,0.6147,0.09903,fe92ccaaf1d6e922,721480a24e4d1127

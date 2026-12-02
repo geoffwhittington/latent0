@@ -1,0 +1,13 @@
+target/
+*.so
+*.o
+artifacts/exp_a/
+artifacts/compiled-*
+artifacts/*.latent
+artifacts/third_party/
+artifacts/gguf/
+artifacts/runs_stage/
+artifacts/pk_shards_n11/
+artifacts/*.so
+artifacts/*.c
+!artifacts/.gitkeep

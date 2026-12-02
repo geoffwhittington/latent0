@@ -1,0 +1,402 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.010382334439782426,
+      "mean_abs_logit_err": 0.0037089833093720457,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.0091623303196684,
+      "mean_abs_logit_err": 0.002721895239925646,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.008648751132568577,
+      "mean_abs_logit_err": 0.003074341126214445,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.007014386355876923,
+      "mean_abs_logit_err": 0.0011703304340072347,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.\n\n",
+  "generated": " Helsinki.\n\n",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 28706003,
+    "bytes_up": 18590986,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.12010254199999998,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 0.007826129000000001,
+    "generated_tokens": 4,
+    "per_generated_token_wall_s": [
+      0.33754131,
+      0.339953166,
+      0.343092958
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 0.80309307,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 248,
+    "secret_sharing": {
+      "bad_frames": 0,
+      "bytes_down": 28706003,
+      "bytes_down_wire": 28706003,
+      "bytes_up": 18590986,
+      "cheaters_identified": [],
+      "client_share_s": 0.12010254199999998,
+      "compact_bits_sum": 12877,
+      "compact_rounds": 248,
+      "escalations": 0,
+      "freivalds_check_s": 0.004715634000000004,
+      "freivalds_setup_s": 10.789918101,
+      "late_responses_ignored": 0,
+      "links_encrypted": true,
+      "load_wall_s": 19.308129125,
+      "loads": 1,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 5,
+      "party_compute_max_s": 1.2175824999999982,
+      "party_compute_sum_s": 3.1809698789999996,
+      "rounds": 248,
+      "rounds_recovered": 0,
+      "shard_ranges": [
+        [
+          0,
+          31
+        ]
+      ],
+      "shards": 1,
+      "simulated_latency_s": 0.0,
+      "threshold": 2,
+      "verified": {
+        "cdn": "file:///home/jdt/projects/latent0/.latent0-registry/cdn",
+        "cheaters": [],
+        "checkpoint_bytes": 200856,
+        "checkpoint_ledger": "/home/jdt/projects/latent0/.latent0-ledger/bench/checkpoints-job-7e3c3f307308c5a2.jsonl",
+        "checkpoints": 248,
+        "execution_plan_digest": "sha256:754fe8c2d3881abe991c52fc43b9389928ffcb229adfa68011b2e1599a65009e",
+        "exposure_refusals": [],
+        "failed_attempts": 0,
+        "job_id": "job-7e3c3f307308c5a2",
+        "load_receipts_verified": 5,
+        "manifest_bytes": 107222,
+        "model_digest": "sha256:c53b687095e9f4abe24c0dd416365008dfcc1d46f63f133a97773cc5c843cc61",
+        "per_party_checks": 0,
+        "ready": [
+          [
+            3,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 461951232,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 15.159959448999995,
+                "hits": 0,
+                "misses": 34,
+                "retries": 0,
+                "verify_s": 2.1134688730000004
+              },
+              "job_s": 18.089127901,
+              "manifest_verify_s": 0.005218881,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20614663372,
+                "evictions": 0,
+                "load_s": 2.489882815,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-1f05d2c3cbe1f58c"
+            }
+          ],
+          [
+            0,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 461951232,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 15.084597843999996,
+                "hits": 0,
+                "misses": 34,
+                "retries": 0,
+                "verify_s": 2.112925865
+              },
+              "job_s": 18.090503144,
+              "manifest_verify_s": 0.002736284,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20615165132,
+                "evictions": 0,
+                "load_s": 2.491110756,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-286c8c643772241f"
+            }
+          ],
+          [
+            4,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 461951232,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 15.064899536,
+                "hits": 0,
+                "misses": 34,
+                "retries": 0,
+                "verify_s": 2.1314818150000003
+              },
+              "job_s": 18.106164446,
+              "manifest_verify_s": 0.002713805,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20613837619,
+                "evictions": 0,
+                "load_s": 2.506887119,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-4c860b0e25872e8b"
+            }
+          ],
+          [
+            2,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 461951232,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 15.221275814,
+                "hits": 0,
+                "misses": 34,
+                "retries": 0,
+                "verify_s": 3.2035517080000018
+              },
+              "job_s": 19.270542895,
+              "manifest_verify_s": 0.005222537,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20615081984,
+                "evictions": 0,
+                "load_s": 3.6762225749999993,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-4cf084c114c7cefa"
+            }
+          ],
+          [
+            1,
+            {
+              "disk_cache_bytes": 461951232,
+              "fetch": {
+                "bytes_downloaded": 461951232,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 15.063508073,
+                "hits": 0,
+                "misses": 34,
+                "retries": 0,
+                "verify_s": 3.213566353
+              },
+              "job_s": 19.276109845,
+              "manifest_verify_s": 0.002733493,
+              "piece_bytes": 461951232,
+              "piece_shards": 34,
+              "resident": {
+                "budget_bytes": 20615061913,
+                "evictions": 0,
+                "load_s": 3.676550481,
+                "loads": 34,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 461951232,
+                "preloaded_shards": 34,
+                "resident_bytes": 461951232
+              },
+              "worker_id": "w-150660ca098f2ce4"
+            }
+          ]
+        ],
+        "receipt_reject_reasons": [],
+        "receipt_verify_s": 0.055372488000000004,
+        "receipts_rejected": 0,
+        "receipts_verified": 744,
+        "replacements": [],
+        "resident": [
+          [
+            34,
+            0,
+            461951232
+          ],
+          [
+            34,
+            0,
+            461951232
+          ],
+          [
+            34,
+            0,
+            461951232
+          ],
+          [
+            34,
+            0,
+            461951232
+          ],
+          [
+            34,
+            0,
+            461951232
+          ]
+        ],
+        "retried_rounds": 0,
+        "stale_rejected": 0,
+        "worker_sign_s": 0.05516268600000002,
+        "workers": [
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "c3afa9ea3066cccf430e89c3bb5d9386",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20615165132,
+            "operator": "op-0",
+            "ram_available_bytes": 29450063872,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-286c8c643772241f",
+            "worker_key": "e160124fce93f2ab465b69d76c441ba0da09a6d6c026c3eb053ac2ff16742946"
+          },
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "f5c65af8e7569b125897548db2f22c45",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20615061913,
+            "operator": "op-1",
+            "ram_available_bytes": 29450088448,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-150660ca098f2ce4",
+            "worker_key": "bf057298935c443749b57bf123b2cf31a7fa0dcc0b9f1ce9ed7c3f014858a747"
+          },
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "a7cad2cab4b10e1e9e3eddda3952432e",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20615081984,
+            "operator": "op-2",
+            "ram_available_bytes": 29450117120,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-4cf084c114c7cefa",
+            "worker_key": "128f8ae1d23ea41572496473afb3bdd350ac1a74011e7fccd19556113c101642"
+          },
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "80440c595e89ea42f94f001d982f7af4",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20614663372,
+            "operator": "op-3",
+            "ram_available_bytes": 29449519104,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-1f05d2c3cbe1f58c",
+            "worker_key": "d5c3321e23f123fc2a71d666d2f8611497a7c5070dd9c6dff195424f8be6c971"
+          },
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "2f85b1e69828e72c752a6350dc726332",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 20613837619,
+            "operator": "op-4",
+            "ram_available_bytes": 29448339456,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-4c860b0e25872e8b",
+            "worker_key": "d71e77a7e6070242051166db88b0b6be5bd38371af6033e9a9875de5c32e7f85"
+          }
+        ]
+      },
+      "worker_rss_bytes": [
+        493137920,
+        492871680,
+        493101056,
+        492998656,
+        492564480
+      ]
+    },
+    "server_compute_s": 1.8150547000000004,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "shard_ranges": [],
+    "shard_rss_bytes": [],
+    "wall_s": 33.245586776,
+    "worker_compute_critical_path_s": 1.2175824999999982,
+    "worker_compute_sum_s": 3.1809698789999996,
+    "worker_stats": {},
+    "workers": 5
+  }
+}

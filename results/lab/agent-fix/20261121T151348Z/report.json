@@ -1,0 +1,56 @@
+{
+ "task": "agent-fix",
+ "goal": "Can `latent0 do` with Qwen2.5-1.5B really fix a one-line bug (checked by running the test, not by the agent's claim)? 0.5B failed this (results/e2e_2026-11-21/do-agent.md).",
+ "started": "2026-11-21T15:13:56.940Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 7168,
+  "threads": 2
+ },
+ "cases": [
+  {
+   "id": "fix-add-1.5b",
+   "kind": "do",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 748092.1170249999,
+     "agent_exit_ok": true,
+     "claimed_done": true,
+     "check_passed": true,
+     "steps": "6",
+     "transcript": "✓ Task complete (6 steps)\nThe bug in calc.py has been fixed. The test_calc.py passed successfully.\n",
+     "check_output": "ok\n",
+     "answer": "PASS (claimed done, 6 steps)"
+    },
+    {
+     "wall_ms": 1800313.7134369998,
+     "agent_exit_ok": false,
+     "claimed_done": false,
+     "check_passed": false,
+     "steps": null,
+     "transcript": "esults/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1)\nfreivalds: 1 set(s) streamed in 67.7s (read+verify 4.3s, r^T W 11.6s, assemble 51.8s)\nSearching for \"add\"...\nfreivalds: 1 set(s) streamed in 64.8s (read+verify 3.0s, r^T W 11.5s, assemble 50.3s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 66.4s (read+verify 2.8s, r^T W 11.9s, assemble 51.7s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 65.2s (read+verify 2.7s, r^T W 11.1s, assemble 51.4s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 65.2s (read+verify 2.5s, r^T W 11.5s, assemble 51.2s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 63.3s (read+verify 2.5s, r^T W 11.4s, assemble 49.4s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 62.9s (read+verify 2.4s, r^T W 11.3s, assemble 49.2s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 60.7s (read+verify 2.7s, r^T W 10.2s, assemble 47.9s)\nInspecting /home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1....\nfreivalds: 1 set(s) streamed in 60.1s (read+verify 1.7s, r^T W 10.6s, assemble 47.8s)\n",
+     "check_output": "Traceback (most recent call last):\n  File \"/home/jdt/latent0/results/lab/agent-fix/20261121T151348Z/work/fix-add-1.5b-1/test_calc.py\", line 2, in <module>\n    assert add(2, 3) == 5\n           ^^^^^^^^^^^^^^\nAssertionError\n",
+     "answer": "FAIL (claimed not done, ? steps)"
+    }
+   ],
+   "checks": {},
+   "wall_ms": {
+    "median": 748092,
+    "p90": 1800314
+   },
+   "success_rate": 0.5,
+   "false_claims": 0
+  },
+  {
+   "id": "decide-1.5b",
+   "kind": "decision",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for Qwen/Qwen2.5-1.5B-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  }
+ ],
+ "finished": "2026-11-21T15:57:26.524Z",
+ "failures": 1
+}

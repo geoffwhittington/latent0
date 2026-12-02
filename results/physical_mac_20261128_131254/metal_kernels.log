@@ -1,0 +1,11 @@
+{
+  "backend": "apple_metal",
+  "device_name": "Apple M1 Max",
+  "has_unified_memory": true,
+  "recommended_max_working_set_mb": 25559,
+  "golden_vector_match": true,
+  "q8_z64_matmul_3584x3584_ms": 1.3171,
+  "gpu_resident_8layer_ms": 5.5500,
+  "ntt_n8192_ms": 0.0465,
+  "preprocessing_64k_triples_ms": 0.0167
+}

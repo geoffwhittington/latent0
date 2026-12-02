@@ -1,0 +1,17 @@
+[Unit]
+Description=Latent0 Account, Task & OpenAI API
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=latent0
+WorkingDirectory=/opt/latent0/current
+EnvironmentFile=/etc/latent0/api.env
+ExecStart=/opt/latent0/current/bin/latent0-api --bind 127.0.0.1:8788
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

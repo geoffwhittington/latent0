@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic sync of Latent0 registry metadata from GCS bucket
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=5min
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

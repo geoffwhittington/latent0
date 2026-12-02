@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T16:23:10.190Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 29.64,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.034,
+      "measurements": [
+        {
+          "elapsed_s": 29.64,
+          "first_delta_s": 29.59,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.034,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "I",
+          "task_id": "4d55d06f-b7d3-4b44-9f46-e75aaf7dc01a"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 79.08,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.405,
+      "measurements": [
+        {
+          "elapsed_s": 79.08,
+          "first_delta_s": 19.18,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.405,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky is blue because of a phenomenon known as Rayleigh scattering, which occurs when sunlight enters Earth's atmosphere and encounters tiny molecules of gase",
+          "task_id": "b05b77fc-2b8b-4355-bd7f-6f0765998001"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "4d55d06f-b7d3-4b44-9f46-e75aaf7dc01a",
+    "b05b77fc-2b8b-4355-bd7f-6f0765998001"
+  ]
+}

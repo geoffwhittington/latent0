@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "registered": "available 0.2.0 latent0-ss/3",
+  "upgrade_notice": true,
+  "refused": {
+    "old_version": 426,
+    "foreign_protocol": 426,
+    "legacy_build": 426
+  },
+  "after_min_raised": "outdated 0.2.0 latent0-ss/3",
+  "session_request_status": 503,
+  "after_min_lowered": "available 0.2.0 latent0-ss/3"
+}

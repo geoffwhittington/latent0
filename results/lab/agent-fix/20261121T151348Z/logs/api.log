@@ -1,0 +1,20 @@
+worker version policy: minimum 0.0.0, protocols latent0-ss/3, latest 0.2.0 (0 known workers marked outdated)
+Latent0 API listening on 127.0.0.1:18789
+verifier kernel metadata: 3.4s (read+verify 0.2s, norms/scales 0.3s, assemble 2.9s), resident true
+local LM head: 11.00 ms/row
+latent0 verified client ready for HuggingFaceTB/SmolLM2-135M-Instruct in 4.8s on /tmp/latent0-api-client-257492-6aa6db646bec4a2f8cdc8b930e6c1987/client.sock
+session 51418c95-ab51-4297-b586-2631afa7ae61 reserved 508 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 81efb3fd-3d6d-44b7-b1dc-77dafc138a49 reserved 536 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 6ac3d980-7b82-4a96-9637-b9a51cdb6c63 reserved 553 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 9e088006-3a2d-43b0-9297-6672bf28ab76 reserved 586 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 2cdd17e3-dfc8-4867-9272-fa83aa4290e6 reserved 618 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 8e374799-7ef2-4080-a01a-5adf03327538 reserved 636 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session d54e53fc-47af-40f2-b9bf-9972aee67563 reserved 508 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 1fb6112a-79cb-413d-8db2-4e168c6aef6a reserved 536 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 5cb3854c-bf10-4b74-8c5d-209512de9fbc reserved 563 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session a8480c53-4d80-4644-8632-66daaa86ef2e reserved 595 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 9a7c5610-763c-4288-87e1-c135a2c435a1 reserved 628 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 82ad00a7-9903-4ae1-a980-ea3302643821 reserved 660 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session d2fc31c4-e1a9-4f5b-8381-c91d0b214755 reserved 693 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session b91ad31b-155e-4f42-a86b-5ab29b3225f9 reserved 700 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session 03beb172-9a96-4c06-a3b4-a4a8009edd8a reserved 706 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)

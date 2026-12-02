@@ -1,0 +1,16 @@
+[package]
+name = "latent0-worker-service"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[workspace]
+
+[[bin]]
+name = "latent0-worker"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+latent0-proto = { path = "../../crates/latent0-proto" }

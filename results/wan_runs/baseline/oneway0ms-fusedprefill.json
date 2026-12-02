@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T15:24:32.214Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 15.82,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.063,
+      "measurements": [
+        {
+          "elapsed_s": 15.82,
+          "first_delta_s": 15.44,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.063,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "task_id": "38e55289-0ede-4834-9f51-905db75f00e5"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "38e55289-0ede-4834-9f51-905db75f00e5"
+  ]
+}

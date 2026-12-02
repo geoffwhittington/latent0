@@ -1,0 +1,15 @@
+[package]
+name = "latent0-ffi"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 Phase 8 (§33): Stable Native C ABI (cdylib + staticlib) for Offline Compiled Artifact Execution"
+
+[lib]
+name = "latent0_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+ed25519-dalek = "2.2"
+latent0-universal = { path = "../latent0-universal" }
+serde_json = "1"

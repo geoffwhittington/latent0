@@ -1,0 +1,125 @@
+{
+ "task": "elastic-swap-05b",
+ "goal": "S8 CP5: nodes too small to hold the model in RAM (1 GiB) but with a 3 GiB disk cache. The planner places Qwen2.5-0.5B (1.67 GB kernel) in swap mode and the workers' LRU streams shards from disk every token. Outputs must be identical to plaintext; measure the cost.",
+ "started": "2026-11-21T18:27:00.515Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 1024,
+  "cache_mib": 3072,
+  "threads": 2,
+  "sessions": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 10110,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 0.59,
+     "finish": "stop",
+     "answer": "\"Hello, how are you?\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-2d16590df077df4a",
+      "receipts_rejected": 0,
+      "receipts_verified": 1191,
+      "round_trips": 397,
+      "verified": true,
+      "wall_s": 9.834534552000001,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 3826,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 1.57,
+     "finish": "stop",
+     "answer": "\"Hello, how are you?\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-0c2a8ba17128b626",
+      "receipts_rejected": 0,
+      "receipts_verified": 1050,
+      "round_trips": 350,
+      "verified": true,
+      "wall_s": 3.594349965,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Hello, how are you?\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 3826,
+    "p90": 10110
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2241,
+   "plaintext": "\"Hello, how are you?\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decision",
+   "kind": "decision",
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 14282,
+     "first_delta_ms": null,
+     "completion_tokens": 5,
+     "tok_per_s": 0.35,
+     "answer": "{\"decision\":\"north\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-c07294343081d50f",
+      "receipts_rejected": 0,
+      "receipts_verified": 1041,
+      "round_trips": 347,
+      "verified": true,
+      "wall_s": 14.235025315,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "{\"decision\":\"north\"}"
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 14282,
+    "p90": 14282
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1041,
+   "plaintext": "{\"decision\":\"north\"}",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T18:27:35.231Z",
+ "failures": 0
+}

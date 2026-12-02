@@ -1,0 +1,10 @@
+lab smoke -> /home/jdt/latent0/results/regression/20261121T160251Z/lab-smoke
+ERROR hello HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR stream HTTP 502: {"error":{"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}}
+ERROR object HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR tool HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR decide HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR catalog-decode-4 HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+ERROR catalog-long-prefill HTTP 502: {"message":"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute","type":"api_error"}
+/home/jdt/latent0/results/regression/20261121T160251Z/lab-smoke/report.md
+lab stack stopped; report: /home/jdt/latent0/results/regression/20261121T160251Z/lab-smoke/report.md

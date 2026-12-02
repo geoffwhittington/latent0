@@ -1,0 +1,39 @@
+Registered worker-6e8144de1f52 with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795158259597,
+  "registered_at_unix_ms": 1795158259597,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:1",
+      "operator:op2",
+      "mem:6291456000",
+      "verified-id:w-2b9941c367dcc296"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-6e8144de1f52/session",
+    "max_cache_bytes": 31457280000,
+    "max_memory_bytes": 6291456000,
+    "max_threads": 2,
+    "platform": "linux-x86_64",
+    "public_key": "6e8144de1f526e5468e313521f8041cce3820c87f2c81c38f07883306d64ba6a",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-6e8144de1f52"
+  },
+  "relay_connected": false
+}
+Linked worker worker-6e8144de1f52 to account d31cfa4a-b66f-4a2b-aa93-33be1514774f: "online"
+Worker worker-6e8144de1f52 starting; Ctrl-C stops it
+worker service active at ws://127.0.0.1:18788/v1/workers/worker-6e8144de1f52/session
+worker Noise public key: 6e8144de1f526e5468e313521f8041cce3820c87f2c81c38f07883306d64ba6a
+connected to account API worker event stream
+[party 0] warm preload skipped: warm preload skipped: 34 shards are not in the local cache
+[party 0] w-2b9941c367dcc296 job Some([0, 10]): 300 shards (4662.9 MB), cache hits 300 misses 0, downloaded 0.0 MB, resident 4662.9 MB / budget 6.3 GB
+[party 0] w-2b9941c367dcc296 job Some([0, 10]): 300 shards (4662.9 MB), cache hits 300 misses 0, downloaded 0.0 MB, resident 4662.9 MB / budget 6.3 GB

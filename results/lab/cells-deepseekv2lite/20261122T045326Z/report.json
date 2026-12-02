@@ -1,0 +1,62 @@
+{
+ "task": "cells-deepseekv2lite",
+ "goal": "Small cells + parallel slices (no-leak speed-up): real DeepSeek-V2-Lite on the same 12 nodes x 1.5 GiB (3 operators x 4) but 4 session slots per node, so the planner cuts the 31.9 GB kernel into pieces x row slices of <= 1 GiB per party; the slices of a piece run on different nodes at the same time. Compare with real-deepseekv2lite (one 8 GB piece per node, 244 s).",
+ "started": "2026-11-22T04:57:41.634Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "mem_mib": 1536,
+  "cache_mib": 196608,
+  "shared_cache": true,
+  "threads": 4,
+  "sessions": 4
+ },
+ "cases": [
+  {
+   "id": "capital",
+   "kind": "chat",
+   "model": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+   "runs": [
+    {
+     "wall_ms": 359320,
+     "first_delta_ms": null,
+     "completion_tokens": 1,
+     "tok_per_s": 0,
+     "finish": "stop",
+     "answer": "\" Helsinki\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-3ee91c7d3f810bb8",
+      "receipts_rejected": 0,
+      "receipts_verified": 2616,
+      "round_trips": 218,
+      "verified": true,
+      "wall_s": 359.196116823,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\" Helsinki\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 359320,
+    "p90": 359320
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2616,
+   "plaintext": "\" Helsinki\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-22T05:04:44.044Z",
+ "failures": 0
+}

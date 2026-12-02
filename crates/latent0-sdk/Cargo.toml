@@ -1,0 +1,21 @@
+[package]
+name = "latent0-sdk"
+version = "0.3.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 SDK: accounts and scoped tokens, credits, private inference on your own device, and in-process contribution (CLI, desktop and third-party apps)"
+
+[dependencies]
+anyhow = "1"
+latent0 = { path = "../latent0-research" }
+latent0-engine = { path = "../latent0-engine" }
+latent0-client = { path = "../latent0-client" }
+latent0-proto = { path = "../latent0-proto" }
+latent0-registry = { path = "../latent0-registry" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.12", features = ["json"] }
+zeroize = "1"
+base64 = "0.22"
+ed25519-dalek = "2.2"
+sha2 = "0.11"

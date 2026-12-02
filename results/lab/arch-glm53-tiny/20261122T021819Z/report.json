@@ -1,0 +1,125 @@
+{
+ "task": "arch-glm53-tiny",
+ "goal": "Architecture step B2 toward GLM 5.3: glm_moe_dsa (MLA with q/kv low rank, interleaved RoPE, FP8-capable loading, sigmoid MoE, DSA indexer ignored = full attention while the context <= index_topk) on the verified tier. Workers compute MLA stage 1 [q_a | kv_a] on shares; the client applies the public expansions. Tiny random-weight model; expect identical to plaintext.",
+ "started": "2026-11-22T02:18:50.914Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "tiny-random/glm-5.3",
+   "runs": [
+    {
+     "wall_ms": 26544,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 0.45,
+     "finish": "length",
+     "answer": "\" компонентов_sales компонентов共同 каж(varFormats frances筹 usw Bolivia项羽\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-7ec1f077ebdf43e2",
+      "receipts_rejected": 0,
+      "receipts_verified": 927,
+      "round_trips": 309,
+      "verified": true,
+      "wall_s": 26.464167953,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 18776,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 0.64,
+     "finish": "length",
+     "answer": "\" компонентов_sales компонентов共同 каж(varFormats frances筹 usw Bolivia项羽\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-6bd5979cfdde3dc7",
+      "receipts_rejected": 0,
+      "receipts_verified": 864,
+      "round_trips": 288,
+      "verified": true,
+      "wall_s": 18.615505559,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\" компонентов_sales компонентов共同 каж(varFormats frances筹 usw Bolivia项羽\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 18776,
+    "p90": 26544
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1791,
+   "plaintext": "\" компонентов_sales компонентов共同 каж(varFormats frances筹 usw Bolivia项羽\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "tiny-random/glm-5.3",
+   "runs": [
+    {
+     "wall_ms": 67293,
+     "first_delta_ms": null,
+     "completion_tokens": 9,
+     "tok_per_s": 0.13,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":false}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-572ffd9bdb83265a",
+      "receipts_rejected": 0,
+      "receipts_verified": 720,
+      "round_trips": 240,
+      "verified": true,
+      "wall_s": 67.040957453,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":false}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 67293,
+    "p90": 67293
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 720,
+   "plaintext": "\"{\\\"ok\\\":false}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-22T02:20:48.339Z",
+ "failures": 0
+}

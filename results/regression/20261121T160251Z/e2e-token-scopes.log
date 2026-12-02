@@ -1,0 +1,3 @@
+ Container latent0-redis-1  Running
+ Container latent0-postgres-1  Running
+token scopes e2e: OK (/home/jdt/latent0/results/regression/20261121T160251Z/token-scopes.json)

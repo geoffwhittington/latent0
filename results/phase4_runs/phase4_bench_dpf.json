@@ -1,0 +1,185 @@
+{
+  "host_info": "Intel Core i7-7820HQ (4C/8T AVX2+FMA), 30 GiB DDR4, local loopback TCP",
+  "model_scaling": [],
+  "rtt_sweep_uniform_135m": [],
+  "rtt_sweep_wan_api_metro_peer_135m": [],
+  "dpf_vs_api_fallback_135m": [
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "WorkerDpfEmbedding",
+      "emulated_rtt_ms": 0,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 504,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 877.6368239999999,
+      "peak_rss_mib": 255.11328125,
+      "report": {
+        "session_id": "7366f786-16a4-48e7-bc53-1e48231bfa4d",
+        "path_id": "05f37f36-fd9a-4784-9c8a-b0579a3f9089",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "WorkerDpfEmbedding",
+        "prompt_tokens": 43,
+        "generated_tokens": 7,
+        "generated_token_ids": [
+          504,
+          3575,
+          282,
+          4649,
+          314,
+          7042,
+          30
+        ],
+        "generated_text": "The capital of France is Paris.",
+        "finish_reason": "stop",
+        "ttft_ms": 21989.125829,
+        "prefill_ms": 21984.755182,
+        "decode_ms": 4269.383837,
+        "total_ms": 26260.553738,
+        "decode_tok_s": 1.6395808545803514,
+        "per_token_latencies_ms": [
+          599.713381,
+          600.620932,
+          602.8907780000001,
+          621.0392139999999,
+          612.196161,
+          616.052682,
+          616.371456
+        ],
+        "p50_ms": 612.196161,
+        "p95_ms": 621.0392139999999,
+        "p99_ms": 621.0392139999999,
+        "api_bytes_sent": 66444,
+        "api_bytes_recv": 6310712,
+        "worker_p2p_bytes_total": 7394168392,
+        "mpc_rounds_total": 231252,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 200,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            504,
+            29.74908447265625
+          ],
+          [
+            30904,
+            27.707183837890625
+          ],
+          [
+            38634,
+            27.649169921875
+          ],
+          [
+            21350,
+            26.980026245117188
+          ],
+          [
+            57,
+            26.402236938476562
+          ]
+        ]
+      }
+    },
+    {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "quant_format": "q8_row_z64",
+      "shards_per_lane": 2,
+      "total_worker_servers": 4,
+      "input_mode": "ApiEmbeddingFallback",
+      "emulated_rtt_ms": 0,
+      "native_fp32_top1_id": null,
+      "native_fp32_top1_text": null,
+      "native_fp32_prefill_ms": null,
+      "protected_top1_id": 504,
+      "protected_top1_matches_fp32_top1": null,
+      "protected_top1_in_fp32_top5": null,
+      "shard_load_init_ms": 839.163815,
+      "peak_rss_mib": 306.3671875,
+      "report": {
+        "session_id": "ad788a6d-74b6-4f97-98c7-21353896f11b",
+        "path_id": "900fe149-b2ad-48aa-b39b-8e98d645af41",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "input_mode": "ApiEmbeddingFallback",
+        "prompt_tokens": 43,
+        "generated_tokens": 7,
+        "generated_token_ids": [
+          504,
+          3575,
+          282,
+          4649,
+          314,
+          7042,
+          30
+        ],
+        "generated_text": "The capital of France is Paris.",
+        "finish_reason": "stop",
+        "ttft_ms": 21559.610947,
+        "prefill_ms": 21557.50196,
+        "decode_ms": 4268.949111000001,
+        "total_ms": 25830.60185,
+        "decode_tok_s": 1.6397478203623401,
+        "per_token_latencies_ms": [
+          593.88162,
+          598.982632,
+          609.1324510000001,
+          625.1219289999999,
+          628.574843,
+          610.303797,
+          602.459053
+        ],
+        "p50_ms": 609.1324510000001,
+        "p95_ms": 628.574843,
+        "p99_ms": 628.574843,
+        "api_bytes_sent": 495844,
+        "api_bytes_recv": 6310712,
+        "worker_p2p_bytes_total": 7394597792,
+        "mpc_rounds_total": 231252,
+        "coordinator_payload_bytes": 0,
+        "coordinator_decode_requests": 0,
+        "worker_artifact_reloads": 0,
+        "window_renewals": 0,
+        "failovers_recovered": 0,
+        "failover_recovery_ms": 0.0,
+        "receipts_verified": 200,
+        "speculative_accepted": 0,
+        "speculative_proposed": 0,
+        "first_token_top5": [
+          [
+            504,
+            29.81561279296875
+          ],
+          [
+            30904,
+            27.745803833007812
+          ],
+          [
+            38634,
+            27.710342407226562
+          ],
+          [
+            21350,
+            27.04608154296875
+          ],
+          [
+            57,
+            26.467376708984375
+          ]
+        ]
+      }
+    }
+  ],
+  "speculative_135m": null,
+  "failover_135m": null,
+  "concurrent_2sessions_135m": null
+}

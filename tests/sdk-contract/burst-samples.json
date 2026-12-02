@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "cases": [
+    {
+      "name": "burst-6x16",
+      "requests": 6,
+      "max_tokens": 16,
+      "prompt": "Explain in two sentences why the sky is blue."
+    }
+  ]
+}

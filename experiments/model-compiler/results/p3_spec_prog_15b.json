@@ -1,0 +1,100 @@
+{
+  "g1_block_sparsity_ratio_max_over_p10": 1.7633039951324463,
+  "g2_progressive": [
+    {
+      "active_bits": 4,
+      "active_mib": 788.98828125,
+      "decode_4t_tps": 27.21855103572337,
+      "heldout_ppl": 7.484750475866012,
+      "prefill_4t_tps": 42.68088179043226,
+      "ttft_ms": 421.734492
+    },
+    {
+      "active_bits": 3,
+      "active_mib": 632.80078125,
+      "decode_4t_tps": 32.77365749328261,
+      "heldout_ppl": 16.21988861613786,
+      "prefill_4t_tps": 52.30686906910392,
+      "ttft_ms": 344.123063
+    },
+    {
+      "active_bits": 2,
+      "active_mib": 476.61328125,
+      "decode_4t_tps": 41.08493733550747,
+      "heldout_ppl": 62925.05562830277,
+      "prefill_4t_tps": 64.95004069931926,
+      "ttft_ms": 277.136085
+    }
+  ],
+  "g6_entropy": {
+    "orig_cond_h": 3.7529056319395364,
+    "orig_h1": 3.7543935531850723,
+    "quarot_cond_h": 3.7892116841564993,
+    "quarot_h1": 3.790189044983106,
+    "random_ctrl_cond_h": 3.7897747782609437,
+    "random_ctrl_h1": 3.7898006022551356
+  },
+  "j_self_speculative": [
+    {
+      "acceptance_rate": 0.6190476190476191,
+      "draft_bits": 3,
+      "draft_ms": 1492.1041430000005,
+      "effective_tps": 14.67434621870794,
+      "exact_match": true,
+      "gamma": 2,
+      "verify_bits": 4,
+      "verify_ms": 1702.233329
+    },
+    {
+      "acceptance_rate": 0.6595744680851063,
+      "draft_bits": 3,
+      "draft_ms": 1651.865432,
+      "effective_tps": 14.221197644035671,
+      "exact_match": true,
+      "gamma": 3,
+      "verify_bits": 4,
+      "verify_ms": 1644.532438
+    },
+    {
+      "acceptance_rate": 0.5423728813559322,
+      "draft_bits": 3,
+      "draft_ms": 2079.245573,
+      "effective_tps": 11.83906129797869,
+      "exact_match": true,
+      "gamma": 4,
+      "verify_bits": 4,
+      "verify_ms": 1882.0764520000002
+    },
+    {
+      "acceptance_rate": 0.4444444444444444,
+      "draft_bits": 3,
+      "draft_ms": 2544.8432439999997,
+      "effective_tps": 9.856604974180327,
+      "exact_match": true,
+      "gamma": 5,
+      "verify_bits": 4,
+      "verify_ms": 2214.9162399999996
+    },
+    {
+      "acceptance_rate": 0.2153846153846154,
+      "draft_bits": 2,
+      "draft_ms": 1611.2034119999998,
+      "effective_tps": 10.98598818550001,
+      "exact_match": true,
+      "gamma": 2,
+      "verify_bits": 4,
+      "verify_ms": 2658.381421
+    },
+    {
+      "acceptance_rate": 0.14583333333333334,
+      "draft_bits": 2,
+      "draft_ms": 2359.012193999999,
+      "effective_tps": 8.188303017675992,
+      "exact_match": true,
+      "gamma": 3,
+      "verify_bits": 4,
+      "verify_ms": 3372.282152999999
+    }
+  ],
+  "model": "Qwen/Qwen2.5-1.5B-Instruct"
+}

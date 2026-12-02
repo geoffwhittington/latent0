@@ -1,0 +1,11 @@
+{
+  "name": "wan-50ms",
+  "goal": "Latency at a simulated 50 ms client-worker round trip (no real WAN): text and structured output on SmolLM2-360M.",
+  "models": ["HuggingFaceTB/SmolLM2-360M-Instruct"],
+  "stack": {"workers": 3, "mem_mib": 2048, "threads": 1, "rtt_ms": 50},
+  "defaults": {"repeat": 2, "compare_plaintext": true, "max_tokens": 32},
+  "cases": [
+    {"id": "text-32", "kind": "chat", "prompt": "Explain what a lighthouse does.", "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "decision", "kind": "decision", "input": "The test suite failed with a missing import. Next step?", "options": ["add_import", "delete_test", "ignore"], "expect": {"receipts_rejected": 0}}
+  ]
+}

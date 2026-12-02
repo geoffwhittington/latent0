@@ -1,0 +1,95 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"short-next-token","batch_wall_s":961.27,"requests":[{"elapsed_s":961.26,"first_delta_s":961.09,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-32-token-decode","batch_wall_s":52.85,"requests":[{"elapsed_s":52.85,"first_delta_s":10.12,"completion_tokens":32,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T23:17:03.720Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 961.27,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.001,
+      "measurements": [
+        {
+          "elapsed_s": 961.26,
+          "first_delta_s": 961.09,
+          "completion_tokens": 1,
+          "prompt_tokens": 34,
+          "completion_tokens_per_end_to_end_second": 0.001,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "ec784ff6-552a-463a-9d93-1baf50dfca75"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 52.85,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.605,
+      "measurements": [
+        {
+          "elapsed_s": 52.85,
+          "first_delta_s": 10.12,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.605,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, with shorter blue wavelengths being scattered more than longer red wave",
+          "output_chars": 190,
+          "output_sha256": "f18e1bcc6a3ad351d6096ef1507b62f1115a08aef82dedeba2a062aa7798165f",
+          "task_id": "f56666b6-03e7-425d-ba1a-ce222f314b49"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "ec784ff6-552a-463a-9d93-1baf50dfca75",
+    "f56666b6-03e7-425d-ba1a-ce222f314b49"
+  ]
+}
+Benchmark cleanup removed 2 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)
+	Command being timed: "timeout 7200 scripts/e2e-full-stack.sh"
+	User time (seconds): 11.45
+	System time (seconds): 10.67
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:05.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 94628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 92
+	Minor (reclaiming a frame) page faults: 393888
+	Voluntary context switches: 187317
+	Involuntary context switches: 3369
+	Swaps: 0
+	File system inputs: 13728
+	File system outputs: 8632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

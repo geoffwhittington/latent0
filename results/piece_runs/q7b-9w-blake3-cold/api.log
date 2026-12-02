@@ -1,0 +1,10 @@
+Latent0 API listening on 127.0.0.1:18789
+verifier kernel metadata: from the client cache (no pass over the model)
+verifier set pool: 6 unused set(s) on disk
+local LM head: not possible (untied or bf16 table)
+latent0 verified client ready for Qwen/Qwen2.5-7B-Instruct in 1.9s on /tmp/latent0-api-client-471497-a261f794f0814dd58292f873ae502d5a/client.sock
+task f3e3f654-c45d-48a5-9db6-d7b9714bd3e0 quorum at 1795164820935 ms: 3 shares + 0 spare x 3 pieces [(0, 10), (10, 20), (20, 29)] | worker-bdfa415297bc(operator:op1) worker-52a6d38d1e2b(operator:op1) worker-be5bdf75d528(operator:op1) worker-62ed28ae85a7(operator:op0) worker-aa451f67adb5(operator:op0) worker-f913b0afed18(operator:op0) worker-6e8144de1f52(operator:op2) worker-2384154e6161(operator:op2) worker-2087d0af706c(operator:op2)
+cloud task f3e3f654-c45d-48a5-9db6-d7b9714bd3e0 failed: verified inference failed: worker process 3 cannot execute job: syncfs failed: Input/output error (os error 5)
+task cc2bba92-9b62-4713-b6dd-6ccdc0b55723 quorum at 1795165521023 ms: 3 shares + 0 spare x 3 pieces [(0, 10), (10, 20), (20, 29)] | worker-bdfa415297bc(operator:op1) worker-52a6d38d1e2b(operator:op1) worker-be5bdf75d528(operator:op1) worker-62ed28ae85a7(operator:op0) worker-aa451f67adb5(operator:op0) worker-f913b0afed18(operator:op0) worker-6e8144de1f52(operator:op2) worker-2384154e6161(operator:op2) worker-2087d0af706c(operator:op2)
+task cc2bba92-9b62-4713-b6dd-6ccdc0b55723 slot 0 piece 1: no fresh spare available
+cloud task cc2bba92-9b62-4713-b6dd-6ccdc0b55723 failed: verified inference failed: worker for slot 0 is unreachable at session start and no replacement is available: ["connect: connect worker endpoint ws://127.0.0.1:18788/v1/workers/worker-52a6d38d1e2b/session: websocket error: HTTP error: 503 Service Unavailable"]

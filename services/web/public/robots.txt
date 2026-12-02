@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /playground
+Disallow: /auth/
+
+Sitemap: https://latent0.com/sitemap.xml

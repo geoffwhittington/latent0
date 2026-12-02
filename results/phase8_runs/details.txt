@@ -1,0 +1,19 @@
+Run UID:     phase8-adaptive-ffi
+Date (UTC):  2026/11/27
+Uploaded At: 2026-11-27T22:28:35Z
+GCS Path:    gs://runs.latent0.com/2026/11/27/phase8-adaptive-ffi/
+URL:         https://runs.latent0.com/2026/11/27/phase8-adaptive-ffi/
+Source Dir:  /home/jdt/latent0/results/phase8_runs
+Title:       Phase 8 Virtual Models, Progressive Families, Adaptive Decoding & C ABI
+Verdict:     good
+What We Did: Laya-backed virtual models (0B prompts to coordinator), progressive Q4+Q4-residual L0ART003 family, exact speculative vs confidence escalation, universal DAG scheduler, liblatent0_ffi C/Python offline demos
+What Next:   Run scripts/bench-targets/run_target_bench.sh on Apple Metal, NVIDIA CUDA, AVX-512, and ARM64 NEON hosts
+
+Purpose / Notes:
+  Progressive Q4+residual cuts error 14.3x while saving 28.3% storage; exact speculative 100% match (64% accept); 104/104 workspace+coordinator tests passing.
+
+Files (4):
+  hardware_targets_host.json
+  phase8_adaptive.json
+  smollm2_q4_base.l0art
+  smollm2_q4_residual.l0art

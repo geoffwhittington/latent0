@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="480" viewBox="0 0 980 480" style="background:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Hardware Bandwidth Roofline & Cache-Line Split Discovery (Separate vs Interleaved Bitplanes)</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">Measured i7-7820HQ memory hierarchy (33.36 GB/s DDR4 ceiling) & why 96B interleaved 3-bit tiles lose up to -21%</text>
+  <rect x="28" y="76" width="465" height="365" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="44" y="102" fill="#f8fafc" font-size="14" font-weight="700">Memory Roofline vs Measured 7B Utilization</text>
+  <text x="44" y="136" fill="#cbd5e1" font-size="11.5">L3 Cache (4T Seq Read)</text>
+  <rect x="44" y="142" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="142" width="229" height="16" rx="3" fill="#38bdf8"/>
+  <text x="302" y="154" fill="#f8fafc" font-size="12" font-weight="700">148.14 GB/s</text>
+  <text x="44" y="180" fill="#cbd5e1" font-size="11.5">L1d Cache (1T Seq Read)</text>
+  <rect x="44" y="186" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="186" width="169" height="16" rx="3" fill="#38bdf8"/>
+  <text x="302" y="198" fill="#f8fafc" font-size="12" font-weight="700">109.31 GB/s</text>
+  <text x="44" y="224" fill="#cbd5e1" font-size="11.5">DDR4 Peak Read (4T+Prefetch)</text>
+  <rect x="44" y="230" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="230" width="200" height="16" rx="3" fill="#f59e0b"/>
+  <text x="302" y="242" fill="#f8fafc" font-size="12" font-weight="700">33.36 GB/s</text>
+  <text x="44" y="268" fill="#cbd5e1" font-size="11.5">Latent0 7B Q4Repack (86.9% DDR4)</text>
+  <rect x="44" y="274" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="274" width="173" height="16" rx="3" fill="#22c55e"/>
+  <text x="302" y="286" fill="#f8fafc" font-size="12" font-weight="700">28.98 GB/s</text>
+  <text x="44" y="312" fill="#cbd5e1" font-size="11.5">Latent0 7B BP3_g64 (81.4% DDR4)</text>
+  <rect x="44" y="318" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="318" width="163" height="16" rx="3" fill="#a855f7"/>
+  <text x="302" y="330" fill="#f8fafc" font-size="12" font-weight="700">27.17 GB/s</text>
+  <text x="44" y="356" fill="#cbd5e1" font-size="11.5">Latent0 1.5B Q4Repack (75.4% DDR4)</text>
+  <rect x="44" y="362" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="362" width="150" height="16" rx="3" fill="#22c55e"/>
+  <text x="302" y="374" fill="#f8fafc" font-size="12" font-weight="700">25.14 GB/s</text>
+  <text x="44" y="400" fill="#cbd5e1" font-size="11.5">NVMe Cold Seq Read (990 EVO+)</text>
+  <rect x="44" y="406" width="250" height="16" rx="3" fill="#0f172a"/>
+  <rect x="44" y="406" width="18" height="16" rx="3" fill="#ef4444"/>
+  <text x="302" y="418" fill="#f8fafc" font-size="12" font-weight="700">3.12 GB/s</text>
+  <rect x="510" y="76" width="442" height="365" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="526" y="102" fill="#f8fafc" font-size="14" font-weight="700">Falsified Hypothesis: Interleaved 96B Tiles</text>
+  <text x="526" y="120" fill="#94a3b8" font-size="11">Separate 32B-aligned planes beat interleaved 96B tiles everywhere!</text>
+  <text x="526" y="151" fill="#e2e8f0" font-size="11.5" font-weight="600">Qwen2.5-7B 1T <tspan fill="#ef4444">(-21.1%)</tspan></text>
+  <rect x="526" y="157" width="230" height="12" rx="2" fill="#22c55e"/>
+  <text x="762" y="167" fill="#bbf7d0" font-size="10.5">Sep: 3.55</text>
+  <rect x="526" y="172" width="182" height="12" rx="2" fill="#ef4444"/>
+  <text x="714" y="182" fill="#fecaca" font-size="10.5">Int: 2.80</text>
+  <text x="526" y="207" fill="#e2e8f0" font-size="11.5" font-weight="600">Qwen2.5-7B 4T <tspan fill="#ef4444">(-4.7%)</tspan></text>
+  <rect x="526" y="213" width="227" height="12" rx="2" fill="#22c55e"/>
+  <text x="759" y="223" fill="#bbf7d0" font-size="10.5">Sep: 8.32</text>
+  <rect x="526" y="228" width="217" height="12" rx="2" fill="#ef4444"/>
+  <text x="749" y="238" fill="#fecaca" font-size="10.5">Int: 7.93</text>
+  <text x="526" y="263" fill="#e2e8f0" font-size="11.5" font-weight="600">Qwen2.5-1.5B 1T <tspan fill="#ef4444">(-18.9%)</tspan></text>
+  <rect x="526" y="269" width="231" height="12" rx="2" fill="#22c55e"/>
+  <text x="763" y="279" fill="#bbf7d0" font-size="10.5">Sep: 14.27</text>
+  <rect x="526" y="284" width="188" height="12" rx="2" fill="#ef4444"/>
+  <text x="720" y="294" fill="#fecaca" font-size="10.5">Int: 11.57</text>
+  <text x="526" y="319" fill="#e2e8f0" font-size="11.5" font-weight="600">Qwen2.5-1.5B 4T <tspan fill="#ef4444">(-3.5%)</tspan></text>
+  <rect x="526" y="325" width="230" height="12" rx="2" fill="#22c55e"/>
+  <text x="762" y="335" fill="#bbf7d0" font-size="10.5">Sep: 31.96</text>
+  <rect x="526" y="340" width="222" height="12" rx="2" fill="#ef4444"/>
+  <text x="754" y="350" fill="#fecaca" font-size="10.5">Int: 30.83</text>
+  <text x="526" y="375" fill="#e2e8f0" font-size="11.5" font-weight="600">SmolLM2-360M 1T <tspan fill="#ef4444">(-16.0%)</tspan></text>
+  <rect x="526" y="381" width="229" height="12" rx="2" fill="#22c55e"/>
+  <text x="761" y="391" fill="#bbf7d0" font-size="10.5">Sep: 54.68</text>
+  <rect x="526" y="396" width="192" height="12" rx="2" fill="#ef4444"/>
+  <text x="724" y="406" fill="#fecaca" font-size="10.5">Int: 45.94</text>
+  <text x="28" y="462" fill="#94a3b8" font-size="11.5">Separate MSB-first planes avoid 64B cache-line splits AND unlock free zero-copy progressive precision (4b -&gt; 3b -&gt; 2b).</text>
+</svg>

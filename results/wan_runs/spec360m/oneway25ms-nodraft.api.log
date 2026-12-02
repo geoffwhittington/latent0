@@ -1,0 +1,5 @@
+Latent0 API listening on 127.0.0.1:18789
+local LM head: 13.45 ms/row
+latent0 verified client ready for HuggingFaceTB/SmolLM2-360M-Instruct in 27.8s on /tmp/latent0-api-client-3890127-8823ded10ceb4702b414be60f593d73c/client.sock
+task 4bf674fb-d5f6-4a9c-891e-d2dfc07fee37 verified: setup 1.27s (worker load 0.16s, freivalds 0.005s) | prefill 35 tokens (0 cached) 21.77s | decode 1 tokens 0.00s | client wall 23.28s | receipts 387 rejected 0
+task d8dd5490-fd8b-4485-abd5-1524ab057866 verified: setup 1.35s (worker load 0.25s, freivalds 0.000s) | prefill 40 tokens (24 cached) 17.21s | decode 32 tokens 253.81s | client wall 272.58s | receipts 6525 rejected 0

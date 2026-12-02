@@ -1,0 +1,1307 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "key": "smollm2-135m",
+      "friendly_name": "SmolLM2 135M Instruct",
+      "status": "stable",
+      "hf_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "main",
+      "architecture": "llama",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/smollm2-135m",
+      "kernel": {
+        "mode": "fused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 8192,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 14,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 1024,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 64,
+        "net_bytes_per_token": 18432,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "smolvlm-256m",
+      "friendly_name": "SmolVLM 256M Instruct (vision)",
+      "status": "beta",
+      "hf_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "revision": "main",
+      "architecture": "idefics3",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": true,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/smolvlm-256m",
+      "kernel": {
+        "mode": "fused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 8192,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 12.9,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 1536,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 90.0,
+        "net_bytes_per_token": 18432,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "smollm2-360m",
+      "friendly_name": "SmolLM2 360M Instruct",
+      "status": "beta",
+      "hf_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "main",
+      "architecture": "llama",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/smollm2-360m",
+      "kernel": {
+        "mode": "fused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 8192,
+        "draft_model_key": "smollm2-135m"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 24,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 1536,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 128,
+        "net_bytes_per_token": 28672,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-0.5b",
+      "friendly_name": "Qwen 2.5 0.5B Instruct",
+      "status": "beta",
+      "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen2.5-0.5b",
+      "kernel": {
+        "mode": "fused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 40,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 2048,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 128,
+        "net_bytes_per_token": 28672,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-1.5b",
+      "friendly_name": "Qwen 2.5 1.5B Instruct",
+      "status": "beta",
+      "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen2.5-1.5b",
+      "kernel": {
+        "mode": "fused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen2.5-0.5b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 100,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 4096,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 256,
+        "net_bytes_per_token": 49152,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-7b",
+      "friendly_name": "Qwen 2.5 7B Instruct",
+      "status": "beta",
+      "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen2.5-7b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen2.5-0.5b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 444.7,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 6144,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 224.0,
+        "net_bytes_per_token": 229376,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-14b",
+      "friendly_name": "Qwen 2.5 14B Instruct",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen2.5-14b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen2.5-0.5b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 580,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 10240,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 768,
+        "net_bytes_per_token": 163840,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-32b",
+      "friendly_name": "Qwen 2.5 32B Instruct",
+      "status": "beta",
+      "hf_id": "Qwen/Qwen2.5-32B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen2.5-32b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen2.5-0.5b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 930.3,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 18432,
+        "recommended_pieces": 4,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 1024.0,
+        "net_bytes_per_token": 327680,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-72b",
+      "friendly_name": "Qwen 2.5 72B Instruct",
+      "status": "beta",
+      "hf_id": "Qwen/Qwen2.5-72B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen2.5-72b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen2.5-0.5b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 1674.3,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 32768,
+        "recommended_pieces": 6,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 1280.0,
+        "net_bytes_per_token": 524288,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "llama-3.1-8b",
+      "friendly_name": "Llama 3.1 8B Instruct",
+      "status": "alpha",
+      "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "main",
+      "architecture": "llama",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/llama-3.1-8b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 131072,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 480,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 6144,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 512,
+        "net_bytes_per_token": 131072,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen3-0.6b",
+      "friendly_name": "Qwen3 0.6B",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen3-0.6B",
+      "revision": "main",
+      "architecture": "qwen3",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen3-0.6b",
+      "kernel": {
+        "mode": "fused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 8192,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 14,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 1024,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 64,
+        "net_bytes_per_token": 18432,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen3-8b",
+      "friendly_name": "Qwen 3 8B",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen3-8B",
+      "revision": "main",
+      "architecture": "qwen3",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen3-8b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen3-0.6b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 6144,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen3.5-9b",
+      "friendly_name": "Qwen 3.5 9B",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen3.5-9B",
+      "revision": "main",
+      "architecture": "qwen3_5",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen3.5-9b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 8192,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen3-30b-a3b",
+      "friendly_name": "Qwen 3 30B-A3B MoE",
+      "status": "beta",
+      "hf_id": "Qwen/Qwen3-30B-A3B",
+      "revision": "main",
+      "architecture": "moe",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": true,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/qwen3-30b-a3b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 40960,
+        "draft_model_key": "qwen3-0.6b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 1188.8,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 18432,
+        "recommended_pieces": 4,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 384.0,
+        "net_bytes_per_token": 131072,
+        "gpu_compatible": true,
+        "moe_experts": {
+          "total": 128,
+          "active": 8
+        }
+      }
+    },
+    {
+      "key": "qwen3-235b-a22b",
+      "friendly_name": "Qwen 3 235B-A22B MoE",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen3-235B-A22B",
+      "revision": "main",
+      "architecture": "moe",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen3-235b-a22b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": "qwen3-0.6b"
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 65536,
+        "recommended_pieces": 8,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": {
+          "total": 128,
+          "active": 8
+        }
+      }
+    },
+    {
+      "key": "hybrid-default",
+      "friendly_name": "Hybrid Attention/SSM Reference",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "revision": "main",
+      "architecture": "hybrid",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/hybrid-default",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 32768,
+        "recommended_pieces": 6,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": false,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "glm-4.5-air",
+      "friendly_name": "GLM-4.5 Air (106B MoE)",
+      "status": "beta",
+      "hf_id": "zai-org/GLM-4.5-Air",
+      "revision": "main",
+      "architecture": "glm",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": true,
+        "vision": false,
+        "audio": false,
+        "moe": true,
+        "verified": true
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": [
+          "language_decoder",
+          "attention",
+          "mlp"
+        ]
+      },
+      "cdn_path": "models/glm-4.5-air",
+      "kernel": {
+        "mode": "unfused-q4",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 131072,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": 1284.9,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 24576,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": 736.0,
+        "net_bytes_per_token": 262144,
+        "gpu_compatible": true,
+        "moe_experts": {
+          "total": 128,
+          "active": 8
+        }
+      }
+    },
+    {
+      "key": "glm-4.5",
+      "friendly_name": "GLM-4.5",
+      "status": "alpha",
+      "hf_id": "zai-org/GLM-4.5",
+      "revision": "main",
+      "architecture": "glm",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/glm-4.5",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 131072,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 65536,
+        "recommended_pieces": 8,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": {
+          "total": 160,
+          "active": 8
+        }
+      }
+    },
+    {
+      "key": "glm-4.7",
+      "friendly_name": "GLM-4.7",
+      "status": "alpha",
+      "hf_id": "zai-org/GLM-4.7",
+      "revision": "main",
+      "architecture": "glm",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/glm-4.7",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 131072,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 65536,
+        "recommended_pieces": 8,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "glm-5",
+      "friendly_name": "GLM-5",
+      "status": "alpha",
+      "hf_id": "zai-org/GLM-5",
+      "revision": "main",
+      "architecture": "glm",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/glm-5",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 131072,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 65536,
+        "recommended_pieces": 12,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "glm-5.3",
+      "friendly_name": "GLM-5.3",
+      "status": "alpha",
+      "hf_id": "zai-org/GLM-5.3",
+      "revision": "main",
+      "architecture": "glm",
+      "modalities": [
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/glm-5.3",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 131072,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 65536,
+        "recommended_pieces": 12,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-vl-3b",
+      "friendly_name": "Qwen 2.5 VL 3B Instruct",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2_vl",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen2.5-vl-3b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 4096,
+        "recommended_pieces": 2,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-vl-7b",
+      "friendly_name": "Qwen 2.5 VL 7B Instruct",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2_vl",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen2.5-vl-7b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 8192,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-vl-32b",
+      "friendly_name": "Qwen 2.5 VL 32B Instruct",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2_vl",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen2.5-vl-32b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 16384,
+        "recommended_pieces": 4,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-vl-72b",
+      "friendly_name": "Qwen 2.5 VL 72B Instruct",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "revision": "main",
+      "architecture": "qwen2_vl",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen2.5-vl-72b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 32768,
+        "recommended_pieces": 6,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "vision-moe-default",
+      "friendly_name": "Vision MoE Reference",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "revision": "main",
+      "architecture": "moe",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/vision-moe-default",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 16384,
+        "recommended_pieces": 4,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": {
+          "total": 128,
+          "active": 8
+        }
+      }
+    },
+    {
+      "key": "glm-4.5v",
+      "friendly_name": "GLM-4.5V",
+      "status": "alpha",
+      "hf_id": "zai-org/GLM-4.5V",
+      "revision": "main",
+      "architecture": "glm_v",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/glm-4.5v",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 65536,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 32768,
+        "recommended_pieces": 6,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "whisper-large-v3",
+      "friendly_name": "Whisper Large v3",
+      "status": "alpha",
+      "hf_id": "openai/whisper-large-v3",
+      "revision": "main",
+      "architecture": "whisper",
+      "modalities": [
+        "audio",
+        "text"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/whisper-large-v3",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 1500,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 4096,
+        "recommended_pieces": 1,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    },
+    {
+      "key": "qwen2.5-omni-7b",
+      "friendly_name": "Qwen 2.5 Omni 7B",
+      "status": "alpha",
+      "hf_id": "Qwen/Qwen2.5-Omni-7B",
+      "revision": "main",
+      "architecture": "omni",
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "capabilities": {
+        "text": false,
+        "vision": false,
+        "audio": false,
+        "moe": false,
+        "verified": false
+      },
+      "verification": {
+        "protocol": "latent0-ss/3",
+        "required": true,
+        "components": []
+      },
+      "cdn_path": "models/qwen2.5-omni-7b",
+      "kernel": {
+        "mode": "unfused",
+        "i32_weights": false,
+        "payload_hash": "blake3",
+        "context_length": 32768,
+        "draft_model_key": null
+      },
+      "scheduler_estimates": {
+        "weight_bytes_per_layer_mib": null,
+        "supported_partition_boundaries": "layer",
+        "min_worker_mem_mib": 10240,
+        "recommended_pieces": 3,
+        "recommended_parties": 3,
+        "kv_cache_mib_per_4k_ctx": null,
+        "net_bytes_per_token": null,
+        "gpu_compatible": true,
+        "moe_experts": null
+      }
+    }
+  ]
+}

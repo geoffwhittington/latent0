@@ -1,0 +1,23 @@
+{
+  "name": "smoke",
+  "goal": "The whole product surface on one small model: text, streaming, typed structured output, tool calls, decisions and catalog tests through the private verified client, each compared with plaintext.",
+  "models": ["HuggingFaceTB/SmolLM2-135M-Instruct"],
+  "stack": {"workers": 3, "mem_mib": 2048, "threads": 1},
+  "defaults": {"repeat": 1, "compare_plaintext": true, "max_tokens": 48},
+  "cases": [
+    {"id": "hello", "kind": "chat", "prompt": "Say hi in five words.", "max_tokens": 12, "repeat": 3,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0, "deterministic": true}},
+    {"id": "stream", "kind": "chat", "prompt": "Count from one to five.", "stream": true, "max_tokens": 24,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "object", "kind": "chat", "prompt": "Describe the city of Helsinki.", "max_tokens": 96,
+     "response_format": {"type": "json_schema", "json_schema": {"name": "city", "schema": {"type": "object", "properties": {"city": {"type": "string"}, "country": {"type": "string"}, "capital": {"type": "boolean"}}, "required": ["city", "country", "capital"], "additionalProperties": false}}},
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "tool", "kind": "chat", "prompt": "What is the weather in Oslo?", "max_tokens": 64, "tool_choice": "required",
+     "tools": [{"type": "function", "function": {"name": "weather", "description": "Weather for a city", "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "unit": {"enum": ["C", "F"]}}, "required": ["city", "unit"]}}}],
+     "expect": {"tool": "weather", "identical_to_plaintext": true}},
+    {"id": "decide", "kind": "decision", "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?", "options": ["north", "east", "south", "west"], "explain": true,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "catalog-decode-4", "kind": "tests.json", "test": "text-decode-4"},
+    {"id": "catalog-long-prefill", "kind": "tests.json", "test": "text-long-prefill"}
+  ]
+}

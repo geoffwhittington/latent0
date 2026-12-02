@@ -1,0 +1,92 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"short-next-token","batch_wall_s":4.21,"requests":[{"elapsed_s":4.21,"first_delta_s":3.94,"completion_tokens":1,"verified":true}]}
+{"case":"long-prefill-next-token","batch_wall_s":11.34,"requests":[{"elapsed_s":11.34,"first_delta_s":11.2,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-32-token-decode","batch_wall_s":22.67,"requests":[{"elapsed_s":22.67,"first_delta_s":3,"completion_tokens":32,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T15:25:02.948Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 4.21,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.237,
+      "measurements": [
+        {
+          "elapsed_s": 4.21,
+          "first_delta_s": 3.94,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.237,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "6eac943e-f4d0-4aec-8e76-33af82417b3b"
+        }
+      ]
+    },
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 11.34,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.088,
+      "measurements": [
+        {
+          "elapsed_s": 11.34,
+          "first_delta_s": 11.2,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.088,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "task_id": "4c7d5e74-1257-4522-9392-0972d70c3bf4"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 22.67,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 1.412,
+      "measurements": [
+        {
+          "elapsed_s": 22.67,
+          "first_delta_s": 3,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 1.412,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, including blue light, which is scattered more than other colors by larg",
+          "task_id": "ce2933a8-85fe-4ab2-a6f0-26929d9a4e83"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "6eac943e-f4d0-4aec-8e76-33af82417b3b",
+    "4c7d5e74-1257-4522-9392-0972d70c3bf4",
+    "ce2933a8-85fe-4ab2-a6f0-26929d9a4e83"
+  ]
+}
+Benchmark cleanup removed 3 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

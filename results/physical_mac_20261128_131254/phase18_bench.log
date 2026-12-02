@@ -1,0 +1,17 @@
+=== Latent0 Phase 18: Physical Hardware Acceleration & Adaptive VRAM Compiler ===
+
+[1] Local Hardware Probe: arch=aarch64 os=macos cpus=10 avx2=false fma=false ram=0.0GB | wgpu=Apple M1 Max physical_gpu=true sw_emu=false
+  NOTE: Physical GPU detected (Apple M1 Max via Metal).
+
+[2] GPU-Resident Persistent Encrypted State (T=8 tok, B=16 batch, 4 limbs x N=1024):
+  intermediate_host_copies=0 | residues_verified=65536 | bit_exact=true | cpu=1.00ms | wgpu=5.33ms
+
+[3] 6-Tier Consumer VRAM Hardware-Adaptive Plans (Analytical GPU Projections):
+   4GB | 4 GB Consumer GPU (GTX 1650 / RTX 3050 Mobile) | compact_q8_layer_stream_ntt | batch= 4 | vram=2.1GB | est~=1.8 tok/s
+   6GB | 6 GB Consumer GPU (RTX 3060 Laptop / RTX 2060) | compact_q8_load_ntt      | batch= 8 | vram=3.4GB | est~=3.2 tok/s
+   8GB | 8 GB Consumer GPU (RTX 4060 / RX 7600)         | baked_ntt_resident_vram  | batch=16 | vram=4.8GB | est~=5.5 tok/s
+  12GB | 12 GB Consumer GPU (RTX 4070 / RX 6700 XT)     | baked_ntt_resident_vram  | batch=32 | vram=7.2GB | est~=8.5 tok/s
+  16GB | 16 GB Unified / Workstation (Apple M2/M3 Pro 16GB / RTX 4080) | zero_copy_unified_mmap_ntt | batch=32 | vram=9.8GB | est~=11.2 tok/s
+  24GB | 24 GB+ High-End Consumer GPU (RTX 4090 / RX 7900 XTX / M3 Max) | full_baked_ntt_shoup_vram | batch=64 | vram=16.5GB | est~=18.0 tok/s
+
+Wrote results/phase18_runs/phase18_physical_hw_accel.json

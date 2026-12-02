@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-19",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "sdk_versions": {
+    "openai": "7.60.0",
+    "ai": "7.0.177",
+    "@ai-sdk/openai": "4.0.121"
+  },
+  "models_list": "passed",
+  "openai_chat_completion": {
+    "task_id": "068d01a6-6f7b-4555-82ea-a8e824af1839",
+    "status": "completed",
+    "duration_seconds": 24.219930,
+    "object": "chat.completion",
+    "verified": true,
+    "prompt_tokens": 8,
+    "completion_tokens": 1
+  },
+  "ai_sdk_generate_text": {
+    "task_id": "1e1545f0-5d3f-4fbe-a3b7-b0761014e86f",
+    "status": "completed",
+    "duration_seconds": 24.774179,
+    "finish_reason": "length",
+    "output_tokens": 1,
+    "response_id": "chatcmpl-1e1545f05d3f4fbea3b7b0761014e86f"
+  },
+  "worker_count": 4,
+  "dispatcher_count": 1
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "cases": [
+    {"name": "short-next-token", "requests": 1, "max_tokens": 1, "prompt": "The capital of Finland is"},
+    {"name": "short-prompt-32-token-decode", "requests": 1, "max_tokens": 32, "prompt": "Explain in two sentences why the sky is blue."}
+  ]
+}

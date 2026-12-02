@@ -1,0 +1,28 @@
+[package]
+name = "latent0-coordinator"
+version = "0.3.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[workspace]
+
+[[bin]]
+name = "latent0-coordinator"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", features = ["ws"] }
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+futures-util = "0.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "sync", "time"] }
+tokio-tungstenite = "0.28"
+tower-http = { version = "0.6", features = ["limit", "trace"] }
+latent0-proto = { path = "../../crates/latent0-proto" }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

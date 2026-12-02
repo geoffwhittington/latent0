@@ -1,0 +1,42 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 0.92s
+     Running tests/speculative.rs (target/release/build/latent0-engine/3c733a7040d0e5e0/out/speculative-3c733a7040d0e5e0)
+
+running 4 tests
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+test a_different_draft_never_changes_the_output ... ok
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+test accepted_stop_token_from_the_draft_ends_cleanly has been running for over 60 seconds
+test local_lm_head_saves_a_round_per_pass_with_identical_output has been running for over 60 seconds
+test speculative_output_equals_verified_greedy_and_cuts_passes has been running for over 60 seconds
+test accepted_stop_token_from_the_draft_ends_cleanly ... ok
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.6s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+test local_lm_head_saves_a_round_per_pass_with_identical_output ... ok
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.8s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolLM2-135M-Instruct layers 0..30 + LM head in 5.7s, RSS 0.56 GB
+test speculative_output_equals_verified_greedy_and_cuts_passes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 110.50s
+

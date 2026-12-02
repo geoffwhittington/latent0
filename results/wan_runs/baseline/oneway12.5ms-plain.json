@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T15:28:44.101Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 13.56,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.074,
+      "measurements": [
+        {
+          "elapsed_s": 13.56,
+          "first_delta_s": 13.04,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.074,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "34c0e481-5718-495b-8d81-ab12e6109eb3"
+        }
+      ]
+    },
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 20.26,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.049,
+      "measurements": [
+        {
+          "elapsed_s": 20.26,
+          "first_delta_s": 19.69,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.049,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "task_id": "168daeb8-2df7-4034-8329-e62d398fe9f2"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 136.12,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.235,
+      "measurements": [
+        {
+          "elapsed_s": 136.12,
+          "first_delta_s": 15.03,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.235,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, including blue light, which is scattered more than other colors by larg",
+          "task_id": "cc08e353-793b-4621-acf5-4d282961b657"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "34c0e481-5718-495b-8d81-ab12e6109eb3",
+    "168daeb8-2df7-4034-8329-e62d398fe9f2",
+    "cc08e353-793b-4621-acf5-4d282961b657"
+  ]
+}

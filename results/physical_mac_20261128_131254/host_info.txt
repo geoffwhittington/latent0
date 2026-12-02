@@ -1,0 +1,6 @@
+Darwin Johanns-MBP.local 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:49 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6000 arm64
+Apple M1 Max
+34359738368
+      Chipset Model: Apple M1 Max
+      Total Number of Cores: 32
+      Metal Support: Metal 4

@@ -1,0 +1,13 @@
+{
+  "name": "elastic-swap-many-15b",
+  "goal": "S8 CP7b: Qwen2.5-1.5B (5.6 GB kernel) on 12 nodes with 1 GiB RAM each (3 operators x 4 nodes): no operator has enough RAM even pooled, so the planner spreads each party over its nodes AND swaps from disk caches. Outputs identical to plaintext, 0 rejected receipts; measure the cost.",
+  "models": ["Qwen/Qwen2.5-1.5B-Instruct"],
+  "stack": {"workers": 12, "operators": 3, "mem_mib": 1024, "cache_mib": 4096, "threads": 1, "sessions": 1},
+  "defaults": {"repeat": 1, "compare_plaintext": true, "max_tokens": 8},
+  "cases": [
+    {"id": "text", "kind": "chat", "prompt": "Say hi in five words.", "max_tokens": 8,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "decision", "kind": "decision", "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?", "options": ["north", "east"],
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}}
+  ]
+}

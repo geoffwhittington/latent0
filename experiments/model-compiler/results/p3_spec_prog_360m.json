@@ -1,0 +1,100 @@
+{
+  "g1_block_sparsity_ratio_max_over_p10": 1.1455308198928833,
+  "g2_progressive": [
+    {
+      "active_bits": 4,
+      "active_mib": 184.6875,
+      "decode_4t_tps": 94.54615563384893,
+      "heldout_ppl": 10.450210615351532,
+      "prefill_4t_tps": 116.24600132827041,
+      "ttft_ms": 137.639143
+    },
+    {
+      "active_bits": 3,
+      "active_mib": 147.1875,
+      "decode_4t_tps": 110.56876237355152,
+      "heldout_ppl": 547.1215591453047,
+      "prefill_4t_tps": 139.18754403709036,
+      "ttft_ms": 114.952815
+    },
+    {
+      "active_bits": 2,
+      "active_mib": 109.6875,
+      "decode_4t_tps": 137.30666163636084,
+      "heldout_ppl": 330558.27911154454,
+      "prefill_4t_tps": 207.43731218496106,
+      "ttft_ms": 77.131736
+    }
+  ],
+  "g6_entropy": {
+    "orig_cond_h": 3.7628380739100247,
+    "orig_h1": 3.764610858073778,
+    "quarot_cond_h": 3.789104068784771,
+    "quarot_h1": 3.7901990200368356,
+    "random_ctrl_cond_h": 3.7888511118939974,
+    "random_ctrl_h1": 3.7889967807327034
+  },
+  "j_self_speculative": [
+    {
+      "acceptance_rate": 0.7837837837837838,
+      "draft_bits": 3,
+      "draft_ms": 326.761478,
+      "effective_tps": 61.193646736543016,
+      "exact_match": true,
+      "gamma": 2,
+      "verify_bits": 4,
+      "verify_ms": 438.5107569999999
+    },
+    {
+      "acceptance_rate": 0.7111111111111111,
+      "draft_bits": 3,
+      "draft_ms": 397.777095,
+      "effective_tps": 54.893003748388615,
+      "exact_match": true,
+      "gamma": 3,
+      "verify_bits": 4,
+      "verify_ms": 455.699156
+    },
+    {
+      "acceptance_rate": 0.6730769230769231,
+      "draft_bits": 3,
+      "draft_ms": 459.10120299999994,
+      "effective_tps": 49.63216719131546,
+      "exact_match": true,
+      "gamma": 4,
+      "verify_bits": 4,
+      "verify_ms": 485.0730059999999
+    },
+    {
+      "acceptance_rate": 0.6101694915254238,
+      "draft_bits": 3,
+      "draft_ms": 520.873114,
+      "effective_tps": 44.206856107153655,
+      "exact_match": true,
+      "gamma": 5,
+      "verify_bits": 4,
+      "verify_ms": 539.5179760000001
+    },
+    {
+      "acceptance_rate": 0.060240963855421686,
+      "draft_bits": 2,
+      "draft_ms": 607.5549339999999,
+      "effective_tps": 29.488406939303022,
+      "exact_match": true,
+      "gamma": 2,
+      "verify_bits": 4,
+      "verify_ms": 983.5017429999998
+    },
+    {
+      "acceptance_rate": 0.04065040650406504,
+      "draft_bits": 2,
+      "draft_ms": 904.1286470000001,
+      "effective_tps": 21.57040931707193,
+      "exact_match": true,
+      "gamma": 3,
+      "verify_bits": 4,
+      "verify_ms": 1271.9839590000001
+    }
+  ],
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct"
+}

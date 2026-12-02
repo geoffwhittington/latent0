@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync Latent0 registry metadata (aliases, manifests, pubkey) from GCS bucket
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=latent0
+EnvironmentFile=/etc/latent0/api.env
+ExecStart=/usr/bin/python3 /opt/latent0/current/deploy/sync-registry-metadata.py

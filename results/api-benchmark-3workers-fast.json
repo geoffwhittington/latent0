@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T15:05:55.474Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 8.58,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.117,
+      "measurements": [
+        {
+          "elapsed_s": 8.58,
+          "first_delta_s": 8.18,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.117,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "ae29e232-d8f6-47b8-a72c-bad0bde454d2"
+        }
+      ]
+    },
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 10.16,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.098,
+      "measurements": [
+        {
+          "elapsed_s": 10.16,
+          "first_delta_s": 10.09,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.098,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "task_id": "9b8fafec-884b-4c1b-9c9b-99de67f2320d"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-four-token-decode",
+      "request_count": 1,
+      "max_tokens": 4,
+      "prompt_chars": 45,
+      "batch_wall_s": 2,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 2.003,
+      "measurements": [
+        {
+          "elapsed_s": 2,
+          "first_delta_s": 1.47,
+          "completion_tokens": 4,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 2.004,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Rain forms when warm",
+          "task_id": "f309915e-c122-4c02-b7eb-c6d827e2c609"
+        }
+      ]
+    },
+    {
+      "name": "four-request-burst",
+      "request_count": 4,
+      "max_tokens": 1,
+      "prompt_chars": 35,
+      "batch_wall_s": 5.02,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 0.797,
+      "measurements": [
+        {
+          "elapsed_s": 1.51,
+          "first_delta_s": 1.24,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.663,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "94c956b5-8249-4682-a361-78dd5c7d6e66"
+        },
+        {
+          "elapsed_s": 2.62,
+          "first_delta_s": 2.34,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.382,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "0de607a9-c594-471e-aef1-ace5ebdd9ac5"
+        },
+        {
+          "elapsed_s": 3.74,
+          "first_delta_s": 3.47,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.267,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "0a597f5b-23ab-4008-b440-f75c379f4477"
+        },
+        {
+          "elapsed_s": 5.02,
+          "first_delta_s": 4.62,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.199,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "task_id": "6c57d88c-2995-4efe-9bc5-16d1b36a3c65"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 12.27,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 2.607,
+      "measurements": [
+        {
+          "elapsed_s": 12.27,
+          "first_delta_s": 1.93,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 2.607,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, including blue light, which is scattered more than other colors by larg",
+          "task_id": "c9339e84-45ea-4396-ab11-e808a7105e99"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "ae29e232-d8f6-47b8-a72c-bad0bde454d2",
+    "9b8fafec-884b-4c1b-9c9b-99de67f2320d",
+    "f309915e-c122-4c02-b7eb-c6d827e2c609",
+    "94c956b5-8249-4682-a361-78dd5c7d6e66",
+    "0de607a9-c594-471e-aef1-ace5ebdd9ac5",
+    "0a597f5b-23ab-4008-b440-f75c379f4477",
+    "6c57d88c-2995-4efe-9bc5-16d1b36a3c65",
+    "c9339e84-45ea-4396-ab11-e808a7105e99"
+  ]
+}

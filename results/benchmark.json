@@ -1,0 +1,3142 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "model_download_bytes": 271165969,
+  "model_load_ms": 553.265627,
+  "weights_sha256_before": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "weights_sha256_after": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+  "weights_mtime_unchanged": true,
+  "large_files_written": [],
+  "keys": [
+    {
+      "key": "K1",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "preparation_ms": 1417.634131
+    },
+    {
+      "key": "K2",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "preparation_ms": 1430.347277
+    },
+    {
+      "key": "K3",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "preparation_ms": 1466.153973
+    },
+    {
+      "key": "K4",
+      "transformation": "orthogonal-residual",
+      "preparation_ms": 1009.9947609999999
+    },
+    {
+      "key": "K5",
+      "transformation": "signed-permutation-residual+inner-gauge",
+      "preparation_ms": 1354.898502
+    }
+  ],
+  "cases": [
+    {
+      "key": "K1",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "short",
+      "tokens": 5,
+      "input_bytes": 11775,
+      "output_bytes": 11771,
+      "encrypt_ms": 116.378579,
+      "baseline_forward_ms": 106.09134,
+      "transformed_forward_inprocess_ms": 99.293504,
+      "processor_forward_ms": 106.02213,
+      "processor_weight_transfer_ms": 428.011987,
+      "processor_peak_rss": 1057353728,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00010585784912109375,
+        "mean_abs_logit_error": 0.0000330343639802777,
+        "max_abs_hidden_error": 0.007568359375,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " Helsinki",
+        "recovered_next_token": " Helsinki"
+      },
+      "geometry": {
+        "max_rel_norm_change": 3.093037577907304e-8,
+        "max_abs_cosine_change": 3.620330804587901e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Sam Jack John Th John",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.008085673
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "5 unique vectors, avg 4.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.033067236
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Sh // }\n\n  since",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.696408796
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.392312443320673,
+          "key_recovered": false,
+          "recovered_text": " David Michael from Emily L",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.326433103
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3351528819827934,
+          "key_recovered": false,
+          "recovered_text": "In William from Kath The",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.333206687
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0531217559706094,
+          "key_recovered": false,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.398819949
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.470439578469926e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.551458584
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.215071504437819e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.608287744
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.421324610295943,
+          "key_recovered": false,
+          "recovered_text": " John El John John fish",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.557012572
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000014770355363947701,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "spectra of S and S' agree to 5.0e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.693909926
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K1",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "medium",
+      "tokens": 7,
+      "input_bytes": 16383,
+      "output_bytes": 16379,
+      "encrypt_ms": 112.599589,
+      "baseline_forward_ms": 105.24901100000001,
+      "transformed_forward_inprocess_ms": 107.05584999999999,
+      "processor_forward_ms": 109.21696899999999,
+      "processor_weight_transfer_ms": 421.432624,
+      "processor_peak_rss": 1397202944,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0001068115234375,
+        "mean_abs_logit_error": 0.000027880997517318713,
+        "max_abs_hidden_error": 0.026123046875,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 3.7030777886011154e-8,
+        "max_abs_cosine_change": 3.8411320610332034e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " anti John John Michael political David John",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.009157408
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "7 unique vectors, avg 3.1 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034464923
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " < likeall Time Real Sun first",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.69500264
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.392312443320673,
+          "key_recovered": false,
+          "recovered_text": "William Michael is Jonathan EU Sarah in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.340304048
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3351528819827934,
+          "key_recovered": false,
+          "recovered_text": "February Jewish In Jon rigid Tom In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.336681927
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0531217559706094,
+          "key_recovered": false,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.414110555
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.470439578469926e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.559374134
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.215071504437819e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.610412781
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.421324610295943,
+          "key_recovered": false,
+          "recovered_text": " anti CO Tom John Tom anti Sam",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.552020248
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000014770355363947701,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "spectra of S and S' agree to 5.0e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.679772168
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K1",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "numeric",
+      "tokens": 14,
+      "input_bytes": 32512,
+      "output_bytes": 32508,
+      "encrypt_ms": 110.482312,
+      "baseline_forward_ms": 122.28688,
+      "transformed_forward_inprocess_ms": 122.630362,
+      "processor_forward_ms": 129.48366,
+      "processor_weight_transfer_ms": 446.98399500000005,
+      "processor_peak_rss": 1398661120,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0001163482666015625,
+        "mean_abs_logit_error": 0.00001862500386908193,
+        "max_abs_hidden_error": 0.01513671875,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " The",
+        "recovered_next_token": " The"
+      },
+      "geometry": {
+        "max_rel_norm_change": 4.070622342123582e-8,
+        "max_abs_cosine_change": 3.983979546262617e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Jack David John John Sk John John Re San San San San Hu John",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.012759378
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "12 unique vectors, avg 3.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034064673
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Nor little Houseal Was }able design finding return return return myself first",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.70673118
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.392312443320673,
+          "key_recovered": false,
+          "recovered_text": " Paul Johnny In is relatively from ( UN John John John John psychic in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.329490822
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.07142857142857142,
+          "key_rel_error": 1.3351528819827934,
+          "key_recovered": false,
+          "recovered_text": "In Sak has the Alex from, John John Michael Michael MichaelMetaInfoClass In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.336287655
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.9285714285714286,
+          "key_rel_error": 1.0531217559706094,
+          "key_recovered": false,
+          "recovered_text": "A customer has a balance of 95000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.393218759
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.470439578469926e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.549914148
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.215071504437819e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.639179693
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.421324610295943,
+          "key_recovered": false,
+          "recovered_text": " Sam political John IN political John Sam John John John John John Car Sam",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.561259384
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000014770355363947701,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "spectra of S and S' agree to 5.0e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.669197048
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K1",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "long",
+      "tokens": 125,
+      "input_bytes": 288257,
+      "output_bytes": 288253,
+      "encrypt_ms": 111.612229,
+      "baseline_forward_ms": 277.420479,
+      "transformed_forward_inprocess_ms": 315.41713300000004,
+      "processor_forward_ms": 287.871772,
+      "processor_weight_transfer_ms": 450.558167,
+      "processor_peak_rss": 1400020992,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00010561943054199219,
+        "mean_abs_logit_error": 0.000013822191780567058,
+        "max_abs_hidden_error": 0.01318359375,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 5.0998056899761254e-8,
+        "max_abs_cosine_change": 6.061685221131485e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " James James CO John John John John En Re James John En San Re San John David John John John John Th James John James David John John anti relatively John John Th San San John En John San Re John San San San San John San San San San John Re San John John UN Th John John Re John San San San Hu John Tom James John David John Robert John John David David David John John San John En David John John Re John San David Tom fish John John John environment David David David David John Tom John James John John Th John To Le John James John John John anti John David Sam John John Michael John Con music John",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.061157535
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "74 unique vectors, avg 3.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.037508016
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.04,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " full Way following evensuch Pointable third had Brable third Part design—such me ‘able every every type historybut High myself first World need His number sincehow return returnable third every should hadable finding Once return returnable return return return—able design findingion her since they sinceable hadsuch should finding return myself first History lessall Mc us before like her Finally place History firstable should first third Left usable had first Once Left last Bothsuchion Knowforgettable whomfirst What Word Way History her Original first PhCite Introduction herselfshareall humanionall studynbut Once Mensuch your followingall\n  were first",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.751629874
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.008,
+          "key_rel_error": 1.392312443320673,
+          "key_recovered": false,
+          "recovered_text": " Luke Lily Mat Michael from Chris ( P John Paul ( P John UN John from AD from ( P P Jon Amanda from ChrisMetaInfoClass in Bo spiritual William Michael L VR John John ( P P John John ( John John John John ( John John John John ( UN John from anti Steven Nit L ( John from John John John psychic in Paul Adam is Chris fromWilliam Michael anti brutal Tom EU from ( John in P angry from ( John in John angry John John from from soldiers diversification yoga John Alex Michael Z Jack anti Innovation in J vaccination Michael diversificationcmd is Sarah from is John Emily from Russia fish from has Luke is John IN in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.391109664
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.032,
+          "key_rel_error": 1.3351528819827934,
+          "key_recovered": false,
+          "recovered_text": " Iran yoga politicalIn in cleaning, J John Michael, J Sam John Sam in Laura from, J J Mike creature in brutal metaphysical In Jack artificial Alex John The FI Michael Michael, J J In John, John John Michael Michael, Michael Michael Michael Sam, John John in members yoga tokens The, John in In John MichaelMetaInfoClass In political anxiety In Alex from Nick Jewish members Corporate Alex Getting from, In In JDaniel from, John In JohnDaniel Michael Michael in in creating improvis Analysis John Sarah Michael In Jack members authentication In In undermining This hypnot hitting In Michael in In Paul Lily in Chris David in k angry In John IN In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.393803842
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.984,
+          "key_rel_error": 1.0531217559706094,
+          "key_recovered": false,
+          "recovered_text": "Maria Virtanen, born 14 March 1997, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 95 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.449299254
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.470439578469926e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.614827546
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.215071504437819e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.675964342
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.421324610295943,
+          "key_recovered": false,
+          "recovered_text": " Paul John Paul Paul Although John Sam John Sam John Sam John John John John Although John Sam Sam Sam SamIn Car Sam CO CO Sam John John Jack CO fish Ray John John Sam John Sam Sam Sam Sam John Sam John John Sam John John John John Sam John John Java Ad John John fish Sam Sam Although Sam John John Car Sam IN John Tom CO Sam anti CO Ad Michael Sw Sam fish Sam Sam Sam John John Sam Sam Sam Sam Sam John David Paul Although Java political Che cultural anti Paul Paul Paul John Ad El Sam John Paul Paul Mat John Tom Paul Java Tom CO CO Sam John David Although John Car Tom women Sam Sam",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.615633316
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000014770355363947701,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "spectra of S and S' agree to 5.0e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.622442503
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K2",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "short",
+      "tokens": 5,
+      "input_bytes": 11775,
+      "output_bytes": 11771,
+      "encrypt_ms": 115.498484,
+      "baseline_forward_ms": 106.09134,
+      "transformed_forward_inprocess_ms": 97.78384299999999,
+      "processor_forward_ms": 107.28864300000001,
+      "processor_weight_transfer_ms": 420.421968,
+      "processor_peak_rss": 1421955072,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.000080108642578125,
+        "mean_abs_logit_error": 0.000018011102895343356,
+        "max_abs_hidden_error": 0.00927734375,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " Helsinki",
+        "recovered_next_token": " Helsinki"
+      },
+      "geometry": {
+        "max_rel_norm_change": 2.2124318359946584e-8,
+        "max_abs_cosine_change": 3.374909378350832e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " John anti William Robert John",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.008395272
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "5 unique vectors, avg 4.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034502028
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Is light right what need",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.690887078
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3945113532304751,
+          "key_recovered": false,
+          "recovered_text": " Michael Steve from Lucy P",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.326846126
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.4,
+          "key_rel_error": 1.3319519517176523,
+          "key_recovered": false,
+          "recovered_text": "The Sarah from Finland The",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.328400086
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0536311680052028,
+          "key_recovered": false,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.386200417
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.601431447733908e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.562402657
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2171991064472356e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.599268613
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4298666687493644,
+          "key_recovered": false,
+          "recovered_text": " Paul IN Although John Paul",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.539384623
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000016889634280654624,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "spectra of S and S' agree to 4.9e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.521557816
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K2",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "medium",
+      "tokens": 7,
+      "input_bytes": 16383,
+      "output_bytes": 16379,
+      "encrypt_ms": 111.99414300000001,
+      "baseline_forward_ms": 105.24901100000001,
+      "transformed_forward_inprocess_ms": 107.437485,
+      "processor_forward_ms": 113.680577,
+      "processor_weight_transfer_ms": 423.16188500000004,
+      "processor_peak_rss": 1421955072,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00011730194091796875,
+        "mean_abs_logit_error": 0.00002564914630164865,
+        "max_abs_hidden_error": 0.0048828125,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 2.2946282853422477e-8,
+        "max_abs_cosine_change": 2.0578111825653167e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " John relatively Car CO CO Michael William",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.010343626
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "7 unique vectors, avg 3.1 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.033296875
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " sayhow ‘ know Real North it",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.695606565
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3945113532304751,
+          "key_recovered": false,
+          "recovered_text": " Florida Sarah in Matthew Alice Alex D",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.329763093
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.14285714285714285,
+          "key_rel_error": 1.3319519517176523,
+          "key_recovered": false,
+          "recovered_text": " Corporate creating the Mike Jonathan Chris L",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.334950605
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.8571428571428571,
+          "key_rel_error": 1.0536311680052028,
+          "key_recovered": false,
+          "recovered_text": "Explain Why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.387044265
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.601431447733908e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.548260324
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2171991064472356e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.597068041
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4298666687493644,
+          "key_recovered": false,
+          "recovered_text": " Richard political Paul David Peter Sh Michael",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.536979065
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000016889634280654624,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "spectra of S and S' agree to 4.9e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.5484403310000001
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K2",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "numeric",
+      "tokens": 14,
+      "input_bytes": 32512,
+      "output_bytes": 32508,
+      "encrypt_ms": 110.842569,
+      "baseline_forward_ms": 122.28688,
+      "transformed_forward_inprocess_ms": 119.913065,
+      "processor_forward_ms": 123.877136,
+      "processor_weight_transfer_ms": 415.895102,
+      "processor_peak_rss": 1421955072,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0001201629638671875,
+        "mean_abs_logit_error": 0.00001948537708683164,
+        "max_abs_hidden_error": 0.01611328125,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " The",
+        "recovered_next_token": " The"
+      },
+      "geometry": {
+        "max_rel_norm_change": 2.1082528205639945e-8,
+        "max_abs_cosine_change": 4.4220529224481275e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " John fish John John Michael William Sam IN John IN IN IN drug William",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.012029302
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "12 unique vectors, avg 3.7 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.033697639
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " various number North like Core rightshare low finding Sure Sure Sure myself it",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.717086044
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.07142857142857142,
+          "key_rel_error": 1.3945113532304751,
+          "key_recovered": false,
+          "recovered_text": " Michael Chris has in Peter from in CO CO In In In Brick D",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.348199718
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.07142857142857142,
+          "key_rel_error": 1.3319519517176523,
+          "key_recovered": false,
+          "recovered_text": " En п has the Chris from, John John , , ,MetaInfoClass L",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.344954613
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0536311680052028,
+          "key_recovered": false,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.44602728
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.601431447733908e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.588061869
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2171991064472356e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.62473254
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4298666687493644,
+          "key_recovered": false,
+          "recovered_text": " Un John David CO Car Although music Tom Michael IN IN IN James Michael",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.55091788
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000016889634280654624,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "spectra of S and S' agree to 4.9e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.5474009560000002
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K2",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "long",
+      "tokens": 125,
+      "input_bytes": 288257,
+      "output_bytes": 288253,
+      "encrypt_ms": 111.37004999999999,
+      "baseline_forward_ms": 277.420479,
+      "transformed_forward_inprocess_ms": 303.35319100000004,
+      "processor_forward_ms": 316.000446,
+      "processor_weight_transfer_ms": 429.24462400000004,
+      "processor_peak_rss": 1421955072,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00010013580322265625,
+        "mean_abs_logit_error": 0.000013554209700297785,
+        "max_abs_hidden_error": 0.01123046875,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 3.610378513132184e-8,
+        "max_abs_cosine_change": 6.53429599040134e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Robert Michael John Michael Paul Michael Sam John John Paul Sam John IN IN IN Paul Michael Jack Sam John John Michael Chris John fish CO William John Michael Chris CO John Michael IN IN Sam John John John John Sam John IN IN IN Sam IN IN IN IN Sam IN John John Wilson IN CO John Sam John Paul John John IN drug William Henry Alex Car Michael Tom John relatively Wilson Michael David cl John Sam John William John David Tom Sam John William IN David IN IN Paul John Ben la IN John Michael IN John John Wilson CO William John Michael Paul Thomas CO Car Michael John Car June Michael John Car Ex Paul John Michael Car Peter relatively William",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.057350779
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "74 unique vectors, avg 3.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.036622168
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.024,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Introduction orders no howeverhow wereshare experience low Phshare experience -- low Menhow\n\n   ordershare already already\n\n  date's Cons myself it Cross may since Both needafter Sure Sureshare experience already theory lowshare finding Five Sure Sureshare Sure Sure Sure Menshare low findingeth her over it needshare lowhow theory finding Sure myself it people large ‘ Remreal Pointhow her there\n\n   main aboutshare theory it experience Usrealshare low it Five Us present Bothhoweth useforgettableise many Is should again Son her it it Englishshare Road ourselvesable ‘ doeth ‘ paper new's Blood Sayhowion\", ‘ Instead close it",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.755795906
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.008,
+          "key_rel_error": 1.3945113532304751,
+          "key_recovered": false,
+          "recovered_text": " Chris Julie CO IN in Chris in InIn Chris in In Car CO CO in cats from in In In dramatic Matthew from Chris mystical D Chris Alice mountain Alex P Flower In In in In InInIn in COIn In In in In In In CO in CO CO in Chris Luke Doug P inIn inIn CO In Brick D Chris Sarah in Sarah from EU Sarah Chris Apr GeorgeRobert from inIn D In Matthew from inIn DIn Matthew Paul IN in in Russian diversification Nicholas V Sarah Robert fish Paul Chris angry D K undermining Sam esoteric restrictions in Chris in in Michael Jennifer from Chris Paul in B Hip in Ch Peter D",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.382615758
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.072,
+          "key_rel_error": 1.3319519517176523,
+          "key_recovered": false,
+          "recovered_text": " Barbara Dennis IN China in Chris, The John Robert, The John John John in Jack from, The The diabetes angry in Helen crabs L IN artificial Chris John The FI , ,, The The John John, John John , ,, , , , John, John John in members Greg poisonous The, John in John John ,MetaInfoClass L Alex Kim the Chris from EU creating members turmoil Louis Chris from, John L The Larry from, John L John Larry Paul fish in in Chris contemplative astronomy In Chris David To relatively members poisonous L The tumultuous John hypnot pushes the Alex in the Johnvertex in Joe Chris in has declaring the John Jewish L",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.402322916
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.968,
+          "key_rel_error": 1.0536311680052028,
+          "key_recovered": false,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and John monthly salary is 4,350 euros. She asked the bank to explain Why John mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower John payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.456848952
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.601431447733908e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.625527679
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2171991064472356e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.672814889
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4298666687493644,
+          "key_recovered": false,
+          "recovered_text": " John John Tom political ChIn music IN Michael CO music IN Sh Tom Ch Ch IN Ch music Un Un John John music John Richard Michael Henry John Sam Peter Paul Le IN IN music IN Un Michael Michael music Michael Ch IN IN music IN IN IN Ch music Tom Michael AI ro John Peter Paul music Michael Ch Michael Michael IN James Michael CO Jack Paul Paul Un political political ro Le James Richard fish music Michael Michael IN anti Un music Michael Michael Ch anti Peter James Ch AI Jack Don John Peter David IN Peter Michael ro Sh Michael Mat IN David En Michael Paul Paul AI Paul Peter John music Pro John Ch CO Alex Paul John anti Michael",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.598935387
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000016889634280654624,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "spectra of S and S' agree to 4.9e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.6476293
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K3",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "short",
+      "tokens": 5,
+      "input_bytes": 11775,
+      "output_bytes": 11771,
+      "encrypt_ms": 113.743255,
+      "baseline_forward_ms": 106.09134,
+      "transformed_forward_inprocess_ms": 105.244693,
+      "processor_forward_ms": 104.16882600000001,
+      "processor_weight_transfer_ms": 438.044602,
+      "processor_peak_rss": 1422114816,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0000762939453125,
+        "mean_abs_logit_error": 0.000017386001752583978,
+        "max_abs_hidden_error": 0.0068359375,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " Helsinki",
+        "recovered_next_token": " Helsinki"
+      },
+      "geometry": {
+        "max_rel_norm_change": 2.215478828593111e-8,
+        "max_abs_cosine_change": 3.28511102209994e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " CO Michael anti Le Paul",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.007009549
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "5 unique vectors, avg 4.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.033471334
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Al { time nature Need",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.702968451
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3959599337755833,
+          "key_recovered": false,
+          "recovered_text": " Michael Sarah from Nicholas In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.329496183
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.2,
+          "key_rel_error": 1.3348147398427936,
+          "key_recovered": false,
+          "recovered_text": " Peter Bob from Finland In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.335993763
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0521442185164502,
+          "key_recovered": false,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.390412074
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.672950235650107e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.557282221
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2175449915576866e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.607589595
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4108437319083824,
+          "key_recovered": false,
+          "recovered_text": " Tom IN Cor David Although",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.556156734
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000012605994109376119,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "spectra of S and S' agree to 4.4e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.5363909100000002
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K3",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "medium",
+      "tokens": 7,
+      "input_bytes": 16383,
+      "output_bytes": 16379,
+      "encrypt_ms": 111.684232,
+      "baseline_forward_ms": 105.24901100000001,
+      "transformed_forward_inprocess_ms": 104.798267,
+      "processor_forward_ms": 107.33651800000001,
+      "processor_weight_transfer_ms": 426.03034499999995,
+      "processor_peak_rss": 1422114816,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0001010894775390625,
+        "mean_abs_logit_error": 0.000019175046667268837,
+        "max_abs_hidden_error": 0.00341796875,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 3.236722065557537e-8,
+        "max_abs_cosine_change": 5.911606432151828e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Mac Mal anti PaulIn CO Pro",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.007990166
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "7 unique vectors, avg 3.1 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034634111
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " what\". Course Our Over Ant me",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.705400204
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3959599337755833,
+          "key_recovered": false,
+          "recovered_text": " Larry Chris in Emily coal Chris in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.330565214
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.14285714285714285,
+          "key_rel_error": 1.3348147398427936,
+          "key_recovered": false,
+          "recovered_text": "Emily flower inNearly Chris Tom.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.339457336
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.8571428571428571,
+          "key_rel_error": 1.0521442185164502,
+          "key_recovered": false,
+          "recovered_text": "Explain Why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.390320976
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.672950235650107e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.556750312
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2175449915576866e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.608682932
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4108437319083824,
+          "key_recovered": false,
+          "recovered_text": " David city Although Tom Dan James Cor",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.55163119
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000012605994109376119,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "spectra of S and S' agree to 4.4e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.529150044
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K3",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "numeric",
+      "tokens": 14,
+      "input_bytes": 32512,
+      "output_bytes": 32508,
+      "encrypt_ms": 114.21006200000001,
+      "baseline_forward_ms": 122.28688,
+      "transformed_forward_inprocess_ms": 121.57734500000001,
+      "processor_forward_ms": 122.682657,
+      "processor_weight_transfer_ms": 429.32347100000004,
+      "processor_peak_rss": 1422114816,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00009441375732421875,
+        "mean_abs_logit_error": 0.0000194860410883415,
+        "max_abs_hidden_error": 0.0025634765625,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " The",
+        "recovered_next_token": " The"
+      },
+      "geometry": {
+        "max_rel_norm_change": 2.1539208421396068e-8,
+        "max_abs_cosine_change": 3.730996656070573e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Chris political Robert Al Sam anti anti Paul Michael Michael Michael Michael Par Pro",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.013019973
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "12 unique vectors, avg 3.7 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034565956
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " domain let wren Early timeable World=\n\n \n\n \n\n  myself me",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.700374511
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3959599337755833,
+          "key_recovered": false,
+          "recovered_text": " DavidWilliam In in Peter from in ToThe E E E Innovative in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.338525499
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.07142857142857142,
+          "key_rel_error": 1.3348147398427936,
+          "key_recovered": false,
+          "recovered_text": " John corporate In in Sarah from in John John John John John exacerbated.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.336914958
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0521442185164502,
+          "key_recovered": false,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.3933794
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.672950235650107e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.556568182
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2175449915576866e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.602393625
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4108437319083824,
+          "key_recovered": false,
+          "recovered_text": " David David Sam IN Tom Cor Chris David David John John John David Cor",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.545262312
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000012605994109376119,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "spectra of S and S' agree to 4.4e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.537252687
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K3",
+      "transformation": "orthogonal-residual+inner-gauge",
+      "prompt": "long",
+      "tokens": 125,
+      "input_bytes": 288257,
+      "output_bytes": 288253,
+      "encrypt_ms": 113.66789700000001,
+      "baseline_forward_ms": 277.420479,
+      "transformed_forward_inprocess_ms": 301.45326500000004,
+      "processor_forward_ms": 280.41274300000003,
+      "processor_weight_transfer_ms": 425.704087,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00009775161743164062,
+        "mean_abs_logit_error": 0.000011770987824244609,
+        "max_abs_hidden_error": 0.015625,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 4.8952428824805934e-8,
+        "max_abs_cosine_change": 6.485554149282535e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Car John fish fish David Car anti anti Michael Michael anti anti Michael Paul Paul David Alex Bob anti Paul Paul John John evil John John Pro David John Alex David Paul John Michael Michael anti anti Paul Paul Michael anti Michael Paul Michael Michael anti Michael Michael Michael Paul anti Paul Michael Dr George John Jan Paul anti Michael David Paul Michael Michael Par Pro John political anti Alex Bob Alex Mal George Ad Chris CarCh anti Paul Pro anti se Bob anti Michael Pro Paul se Sam Car David Dr Ar economic John Star Un Peter Peter IN George IN Pro anti JohnIn John se anti Car Dr anti COIn evil John Alex David Ch John anti David Sarah Pro",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.059974699
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "74 unique vectors, avg 3.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.037942626
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " i wonder part firsthow Theyable future Court Cheable future Five World bookhow each Wayable # # over Return such Real myself me World Near Sure Word Need other\n\n \n\n able future # person Courtable= First\n\n \n\n able\n\n \n\n \n\n  bookable World=ion them Knowie Needable Courthow person=\n\n  myself me under Real Course Ant last let\". them plansip World tooable person me future State lastable Court me First State out Wordhowion needrowsiness� Name Z Return Current turn them me me Englishable key herself� Course keyion Course Introduction Instead such finding Highhowion order Course me every me",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.747856007
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.008,
+          "key_rel_error": 1.3959599337755833,
+          "key_recovered": false,
+          "recovered_text": " Matthew Laura Robert Sk in Jennifer in V To Mike in V To To En in Michael from in In In EU Laura from Brian sedimentary in Jack brutal Robert Car In Flower E E in V In En To inTheIn E E in E E E En in ToThe from Michael philosophical assigning In in To in EnThe E Innovative in Car Sarah in Michael from Elizabeth Chris Michael turtle Sarah Chris from in En in V Matthew from in To inIn Matthew David China in from Paul diversificationAndrew In CO David Super Michael Michael brutal in In visionary Ab authoritarian Andy in Chris from in David diabetes from Matthew David in In philosophical in Michael David in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.374686472
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.08,
+          "key_rel_error": 1.3348147398427936,
+          "key_recovered": false,
+          "recovered_text": " Minnesota Amanda Sam Car in lake in In John Michael in In IN John John in Neil is in In In angry Larry in Chris firefighters. Dan artificial Jack John In FI John John in In In John John in John John John John in John John John John in John John in almost yoga splendid In in John in John John John exacerbated. fish Sam in Alex in EU flower almost Bitcoin electrical philosophical from in John. In Jean in in John. John Jean Is Michael in in Chris psychothe baseball In Alex Sam near John almost yoga. In psychic John narciss Lily in Chris in in John Almost inNearly Michael in Ch declares in John anti.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.381228233
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.952,
+          "key_rel_error": 1.0521442185164502,
+          "key_recovered": false,
+          "recovered_text": "Maria Virtanen in born 14 March 1987 in lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4 in350 euros. She asked the bank to explain Why her mortgage interest rose from 3.1 percent to 4.6 percent last year in and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language in then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.435059681
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.672950235650107e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.623375977
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.2175449915576866e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.660869808
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.4108437319083824,
+          "key_recovered": false,
+          "recovered_text": " Michael David David DavidAlthough David Chris pain David John Chris pain John David EnAlthough Michael John Chris Chris Chris Robert Peter fish Tom Peter Cor Har Tom George Mat Although David John John Chris pain Chris Although David Chris David David John John Chris John John John En Chris David David fish David David London Although Chris DavidAlthough Although David John David Cor David African Although IN Ag David city David Peter Peter John fish Chris Although Cor pain Peter Ag Chris David Cor David Peter fish PaulAlthough fish IN turning David IN Paul Paul Russian dis David David Cor Tom Tom Ma Un Jan Although African fish Although IN Un fish Tom MichaelAlthough ad Tom Although David John Cor",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.602204388
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000012605994109376119,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "spectra of S and S' agree to 4.4e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.639802404
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K4",
+      "transformation": "orthogonal-residual",
+      "prompt": "short",
+      "tokens": 5,
+      "input_bytes": 11763,
+      "output_bytes": 11759,
+      "encrypt_ms": 88.80716199999999,
+      "baseline_forward_ms": 106.09134,
+      "transformed_forward_inprocess_ms": 99.85951299999999,
+      "processor_forward_ms": 105.660629,
+      "processor_weight_transfer_ms": 434.594493,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00009822845458984375,
+        "mean_abs_logit_error": 0.00001167650348937362,
+        "max_abs_hidden_error": 0.00341796875,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " Helsinki",
+        "recovered_next_token": " Helsinki"
+      },
+      "geometry": {
+        "max_rel_norm_change": 1.4754295855081172e-8,
+        "max_abs_cosine_change": 3.469836566682982e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " John David Michael IN David",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.008194418
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "5 unique vectors, avg 4.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034274671
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Mar Form while mention Should",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.703394748
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.393980986543831,
+          "key_recovered": false,
+          "recovered_text": " David Chris from Emily In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.328886126
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.4,
+          "key_rel_error": 1.3329362068919433,
+          "key_recovered": false,
+          "recovered_text": " CO Mike from Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.335978696
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0546379540592365,
+          "key_recovered": false,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.394295928
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.962609853505608e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.553747025
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.220332709857109e-7,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.607883658
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.00379586315174753,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.636232728
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000015254011709476679,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "spectra of S and S' agree to 5.2e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.544138969
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K4",
+      "transformation": "orthogonal-residual",
+      "prompt": "medium",
+      "tokens": 7,
+      "input_bytes": 16371,
+      "output_bytes": 16367,
+      "encrypt_ms": 83.18351200000001,
+      "baseline_forward_ms": 105.24901100000001,
+      "transformed_forward_inprocess_ms": 105.346048,
+      "processor_forward_ms": 109.939865,
+      "processor_weight_transfer_ms": 433.52232899999996,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0000934600830078125,
+        "mean_abs_logit_error": 0.00001710592006193543,
+        "max_abs_hidden_error": 0.00732421875,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 2.508988073939338e-8,
+        "max_abs_cosine_change": 3.3495398510385854e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " UN Jack Michael Paul David John Michael",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.009511363
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "7 unique vectors, avg 3.1 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034505159
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.14285714285714285,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " experience why neither Run Say So state",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.708608223
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.393980986543831,
+          "key_recovered": false,
+          "recovered_text": "Sarah Sarah B JoeJohn Tom T",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.337712506
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.14285714285714285,
+          "key_rel_error": 1.3329362068919433,
+          "key_recovered": false,
+          "recovered_text": "Nearly television T EUJames Alex.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.34514328
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.8571428571428571,
+          "key_rel_error": 1.0546379540592365,
+          "key_recovered": false,
+          "recovered_text": "Explain Why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.394769916
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.962609853505608e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.566793418
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.220332709857109e-7,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.64555098
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.00379586315174753,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.633653555
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000015254011709476679,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "spectra of S and S' agree to 5.2e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.536807413
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K4",
+      "transformation": "orthogonal-residual",
+      "prompt": "numeric",
+      "tokens": 14,
+      "input_bytes": 32500,
+      "output_bytes": 32496,
+      "encrypt_ms": 83.825818,
+      "baseline_forward_ms": 122.28688,
+      "transformed_forward_inprocess_ms": 124.49415,
+      "processor_forward_ms": 127.74995,
+      "processor_weight_transfer_ms": 430.754892,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00008487701416015625,
+        "mean_abs_logit_error": 0.000015238864042051622,
+        "max_abs_hidden_error": 0.0023193359375,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " The",
+        "recovered_next_token": " The"
+      },
+      "geometry": {
+        "max_rel_norm_change": 4.216850644759597e-8,
+        "max_abs_cosine_change": 5.8201653718725765e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " John Alex Mal music Sam Michael Kim Russian China David David David Van Michael",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.011011355
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "12 unique vectors, avg 3.7 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.034547228
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Had two Po while Cross while whom individual World would would would myself state",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.69498529
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.393980986543831,
+          "key_recovered": false,
+          "recovered_text": " Michael Johnny Sh in Max from from anti Ch Ch Ch Ch VR T",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.332747628
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.07142857142857142,
+          "key_rel_error": 1.3329362068919433,
+          "key_recovered": false,
+          "recovered_text": " Ar Michelle Ch the Michael from theTheThe Un Un UnMetaInfoClass.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.331681073
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0546379540592365,
+          "key_recovered": false,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.395345655
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.962609853505608e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.567431453
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.220332709857109e-7,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.631882097
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.00379586315174753,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.613808132
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000015254011709476679,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "spectra of S and S' agree to 5.2e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.534407439
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K4",
+      "transformation": "orthogonal-residual",
+      "prompt": "long",
+      "tokens": 125,
+      "input_bytes": 288245,
+      "output_bytes": 288241,
+      "encrypt_ms": 84.322711,
+      "baseline_forward_ms": 277.420479,
+      "transformed_forward_inprocess_ms": 287.448131,
+      "processor_forward_ms": 285.239927,
+      "processor_weight_transfer_ms": 428.29373300000003,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00011324882507324219,
+        "mean_abs_logit_error": 0.000011869314573516476,
+        "max_abs_hidden_error": 0.00927734375,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 4.216850644759597e-8,
+        "max_abs_cosine_change": 7.122503775658373e-8
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Paul UN John Paul Michael Ad Kim Mal David Paul Kim Mal China Russian Russian Michael Michael music Kim Paul Paul anti En David Paul Cal Michael political Un John ar David Un David David Kim Mal Paul China David Kim China David David David Kim David David David Russian Kim Russian China John political Ag Ad David Kim David Michael China China David Van Michael Paul UN Michael Un John William Jack political Ad Ch Michael Michael Kim China Michael Mal David John Kim David Michael David David Peter David Michael John John Sc Un Paul UN David Michael Robert political El Michael Michael Ad John De Sch Michael David John Michael Michael UN David IN John Michael Kim UN Michael Chris William Michael",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.049427689
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "74 unique vectors, avg 3.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.03721894
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 0.008,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " theoryul Waymyhow Point whom Need group English whom Need Chapter individual Westhow about Last whom Us Us result before Body High myself state uses light given note Should one would would whom Need Us History group whom World Yes would would whom would would would West whom individual World their them thoughie Should whom grouphow History World would myself state see Real neither strong Body very why them Today Today World\n    whom History state Need Word Body whom group state Yes Wordie Poorhow their Lifeforgettableshare between Bar actually state World them Course state Englishshare cause herselfable neither Count their neither do Original Body design Resthowion no neither\n\n   Only state",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.741164106
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.008,
+          "key_rel_error": 1.393980986543831,
+          "key_recovered": false,
+          "recovered_text": " Greg wireless Sam Michael in aircraft from V Ch Chris from V John anti Chris in Ash from from N N Honey Joe from Susan amplifier T Sarah anxious Michael Sh In fiery Ch Ch from V N Ch Ch from Ch John Ch Ch from Ch Ch Ch Chris from anti Ch in dis п malicious In from Ch in Ch Ch Ch VR T MichaelSarah B Sarah from Alex Sarah dis п Jack Greg from from Ch T V Chuck from from Ch T John Chuck Tom Sarah in in Sarah diversificationMichael In Chris China bi Bob dis influenza T B pioneering Alex diversification amplifier B Jonathan in B Sam EU from Alex Sarah in p wireless B Paul Sam T",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.388500633
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.128,
+          "key_rel_error": 1.3329362068919433,
+          "key_recovered": false,
+          "recovered_text": " Johnny Amanda Although CO, Larry the InThe Jack the InTheTheThe,James at the J J Jonathan Helen from Kevin debilitating. Jack artificial Sarah Michael is FI Un Un the In JTheThe theTheThe Un Un the Un Un UnThe theTheThe in Ch Emily sorrow is theThe,TheThe UnMetaInfoClass. Jack soldiers T Sarah inSte television Ch HIV Michael Jane from theThe. In Kim in theThe.The Kim El Peter, in Tom mesmer transcription John Jon Peter anti John Ch bizarre. T contractor John hypnot Jennifer T Mary in T John cats from Michael Sam, In declaring T Ch Chris.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.386677096
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.992,
+          "key_rel_error": 1.0546379540592365,
+          "key_recovered": false,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain Why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.456031538
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 9.962609853505608e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.612052858
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 3.220332709857109e-7,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.681117657
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.00379586315174753,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.655695741
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000015254011709476679,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "spectra of S and S' agree to 5.2e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.633371959
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K5",
+      "transformation": "signed-permutation-residual+inner-gauge",
+      "prompt": "short",
+      "tokens": 5,
+      "input_bytes": 11783,
+      "output_bytes": 11779,
+      "encrypt_ms": 31.165025,
+      "baseline_forward_ms": 106.09134,
+      "transformed_forward_inprocess_ms": 101.318536,
+      "processor_forward_ms": 102.46752500000001,
+      "processor_weight_transfer_ms": 424.72373699999997,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.0000972747802734375,
+        "mean_abs_logit_error": 0.000019965858954644014,
+        "max_abs_hidden_error": 0.01953125,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " Helsinki",
+        "recovered_next_token": " Helsinki"
+      },
+      "geometry": {
+        "max_rel_norm_change": 0.0,
+        "max_abs_cosine_change": 0.0
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " CO John Tom fish Tom",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.009210467
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "5 unique vectors, avg 4.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.035450444
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.703197749
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3948651619247314,
+          "key_recovered": false,
+          "recovered_text": " CO UN from Nicholas from",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.334630906
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.2,
+          "key_rel_error": 1.335413220403674,
+          "key_recovered": false,
+          "recovered_text": " CO Michael from Finland In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.3327046
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0592591289611264,
+          "key_recovered": false,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.388636299
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 6.410657070189007e-13,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.551392798
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.11962876784072e-14,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.595000241
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.2,
+          "key_rel_error": 1.3939330946897828,
+          "key_recovered": false,
+          "recovered_text": "The music Ad Ar John",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.56162624
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000011623050182416286,
+          "key_recovered": true,
+          "recovered_text": "The capital of Finland is",
+          "note": "spectra of S and S' agree to 3.1e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.53588493
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The capital of Finland is",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K5",
+      "transformation": "signed-permutation-residual+inner-gauge",
+      "prompt": "medium",
+      "tokens": 7,
+      "input_bytes": 16391,
+      "output_bytes": 16387,
+      "encrypt_ms": 29.404105,
+      "baseline_forward_ms": 105.24901100000001,
+      "transformed_forward_inprocess_ms": 105.787649,
+      "processor_forward_ms": 107.458336,
+      "processor_weight_transfer_ms": 434.49019,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.000064849853515625,
+        "mean_abs_logit_error": 0.000014325976968350351,
+        "max_abs_hidden_error": 0.00390625,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 0.0,
+        "max_abs_cosine_change": 0.0
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " Paul US Pro David Car CO Tom",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.010521131
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "7 unique vectors, avg 3.1 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.033893245
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.698634006
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3948651619247314,
+          "key_recovered": false,
+          "recovered_text": " Einstein Michael in CH fish Sarah in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.328647301
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.14285714285714285,
+          "key_rel_error": 1.335413220403674,
+          "key_recovered": false,
+          "recovered_text": "Ken Java the robot Alex Car In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.335253965
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.8571428571428571,
+          "key_rel_error": 1.0592591289611264,
+          "key_recovered": false,
+          "recovered_text": "Explain Why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.409020356
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 6.410657070189007e-13,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.559051634
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.11962876784072e-14,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.636956962
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3939330946897828,
+          "key_recovered": false,
+          "recovered_text": " Michael CO Paul James Michael MichaelIn",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.566961076
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000011623050182416286,
+          "key_recovered": true,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "spectra of S and S' agree to 3.1e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.553220437
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Explain why the sky appears blue.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K5",
+      "transformation": "signed-permutation-residual+inner-gauge",
+      "prompt": "numeric",
+      "tokens": 14,
+      "input_bytes": 32520,
+      "output_bytes": 32516,
+      "encrypt_ms": 29.556744,
+      "baseline_forward_ms": 122.28688,
+      "transformed_forward_inprocess_ms": 123.715315,
+      "processor_forward_ms": 120.428965,
+      "processor_weight_transfer_ms": 428.545163,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.00006151199340820312,
+        "mean_abs_logit_error": 9.871963232485758e-6,
+        "max_abs_hidden_error": 0.00830078125,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": " The",
+        "recovered_next_token": " The"
+      },
+      "geometry": {
+        "max_rel_norm_change": 0.0,
+        "max_abs_cosine_change": 0.0
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "The fish John John Car Tom Tom John JohnInInInThe Tom",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.012919634
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "12 unique vectors, avg 3.7 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.035685328
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.715150266
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3948651619247314,
+          "key_recovered": false,
+          "recovered_text": " CO Chris Ch in Sarah from is CO Ch Un Un UnMetaInfoClass in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.337629796
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.335413220403674,
+          "key_recovered": false,
+          "recovered_text": " John Singapore In in Michael from in Paul Car555 mitigate In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.330421867
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.0592591289611264,
+          "key_recovered": false,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.397536714
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 6.410657070189007e-13,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.560162028
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.11962876784072e-14,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.632423987
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3939330946897828,
+          "key_recovered": false,
+          "recovered_text": " European Car Jack John Michael Ad John Paul antiInInIn reportIn",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.573673412
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000011623050182416286,
+          "key_recovered": true,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "spectra of S and S' agree to 3.1e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.571429982
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "A customer has a balance of 85000 euros.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "key": "K5",
+      "transformation": "signed-permutation-residual+inner-gauge",
+      "prompt": "long",
+      "tokens": 125,
+      "input_bytes": 288265,
+      "output_bytes": 288261,
+      "encrypt_ms": 29.827139,
+      "baseline_forward_ms": 277.420479,
+      "transformed_forward_inprocess_ms": 283.64473000000004,
+      "processor_forward_ms": 287.208411,
+      "processor_weight_transfer_ms": 427.08801800000003,
+      "processor_peak_rss": 1424543744,
+      "processor_saw_key_env": false,
+      "equivalence": {
+        "max_abs_logit_error": 0.000141143798828125,
+        "mean_abs_logit_error": 9.80550781595942e-6,
+        "max_abs_hidden_error": 0.0400390625,
+        "top1_agreement": 1.0,
+        "top10_agreement": 1.0,
+        "next_token_match": true,
+        "baseline_next_token": "<|im_end|>",
+        "recovered_next_token": "<|im_end|>"
+      },
+      "geometry": {
+        "max_rel_norm_change": 0.0,
+        "max_abs_cosine_change": 0.0
+      },
+      "attacks": [
+        {
+          "id": "A",
+          "name": "Embedding inversion (nearest public embedding, no key)",
+          "token_accuracy": 0.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": " John CO What John Tom fish Tom John John John Tom John Is John John Tom CO Tom Tom John John Paul fish Tom Although river Tom David CO David Although Tom AlexInIn Tom John John John John Tom John JohnInIn TomInInIn John Tom John John Tom John CO Green Tom Tom John Tom John JohnInThe Tom CO Ag Pro David Tom Paul US John David political David Tom Tom John Tom John John Tom Tom John Tom John John Ch David Tom Tom UN ancient fish music Michael David Ch David John Richard Tom ProThe JohnThe fish Pro Tom Tom Pro Pro military Tom David John Tom CO Alex Pro ChAlthough Tom",
+          "note": "compares transformed vectors directly against the public vocabulary",
+          "seconds": 0.057232931
+        },
+        {
+          "id": "B1",
+          "name": "Geometry: norm + Gram-matrix matching (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "74 unique vectors, avg 3.6 norm-candidates each, consistent assignment found: true",
+          "seconds": 0.037244246
+        },
+        {
+          "id": "B2",
+          "name": "Geometry: sorted |coordinate| signature (no key, no weights)",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "exact invariant for permutations / signed permutations; meaningless for rotations",
+          "seconds": 0.741978464
+        },
+        {
+          "id": "C16",
+          "name": "Known-plaintext Procrustes alignment (16 known tokens)",
+          "token_accuracy": 0.008,
+          "key_rel_error": 1.3948651619247314,
+          "key_recovered": false,
+          "recovered_text": " Luke Ironically IN UN in Chris is B CO Sarah is B CO CO CO in fish from is Ch ChPeter EU from Jane\n                         in CO inflammationSarah John from poisonous Un Un is B Ch Ch CO is Ch CO Un Un is Un Un Un CO is CO Ch in CO Honey wireless from is CO in Ch Ch UnMetaInfoClass in CO Sarah in Michael from PC Michael CO wireless Paul Chris from is Ch in B Russian from is CO in CO Russian David Mar in in Mike diversification Neil In Chris David David Russian CO cats in In poisonous John HPVnodes in Sarah in in John Luke from Robert IN in In nan in JohnIn in",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.390156839
+        },
+        {
+          "id": "C64",
+          "name": "Known-plaintext Procrustes alignment (64 known tokens)",
+          "token_accuracy": 0.056,
+          "key_rel_error": 1.335413220403674,
+          "key_recovered": false,
+          "recovered_text": " Emily Josh John CO in Chris in The Car June in The Car Paul Car in Edward from in The The Jennifer Kate in Helen metaphysical In Paul artificial Michael Car In proclaim55 in The The The Car in CarThe55 in555 Car in Paul Car in Paul brutal BL In in Car in The Car5 mitigate In Dis Alex the Alex in EU Java Paul chickens Jack painting from in The In The Larry in in Car InThe Larry John Michael in in Tom improvis Emily John Alex Chris John relatively Paul unpleasant In Sdeliverystream Tom hypnot sailing the William in the Michael Obviously in Steven communication in k Bitcoin the John river In",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.381629138
+        },
+        {
+          "id": "C256",
+          "name": "Known-plaintext Procrustes alignment (256 known tokens)",
+          "token_accuracy": 0.992,
+          "key_rel_error": 1.0592591289611264,
+          "key_recovered": false,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain Why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.450882697
+        },
+        {
+          "id": "C576",
+          "name": "Known-plaintext Procrustes alignment (576 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 6.410657070189007e-13,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.608954148
+        },
+        {
+          "id": "C1024",
+          "name": "Known-plaintext Procrustes alignment (1024 known tokens)",
+          "token_accuracy": 1.0,
+          "key_rel_error": 1.11962876784072e-14,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "Q = polar(X'ᵀ X)",
+          "seconds": 0.667886225
+        },
+        {
+          "id": "D1",
+          "name": "Public-weight recovery: naive least squares on layer-0 q_proj",
+          "token_accuracy": 0.0,
+          "key_rel_error": 1.3939330946897828,
+          "key_recovered": false,
+          "recovered_text": " John driving Robert students Ag John JohnIn anti Jack JohnIn Paul Paul Michael Ag John Paul John Dan Dan Robert Car John sp COIn Jack fish CO John John RobertInIn JohnIn Dan Paul anti John anti PaulInIn JohnInInIn Michael John Paul antiIn Paul James Robert John John anti Ag Paul antiIn reportIn Jack CO Paul ArIn Michael CO Paul Ar John Michael Ad John PaulInIn MarIn John antiIn Paul Mar Pe CO AgIn political inter Michael John Michael John Co Michael Paul RobertIn John Robert Michael Michael Tom Paul PeterIn Paul Pro Michael John Jack Michael Ag city Michael Paul Michael AlexIn",
+          "note": "solves W' = W G Qᵀ directly",
+          "seconds": 0.597546834
+        },
+        {
+          "id": "D2",
+          "name": "Public-weight recovery: gauge-invariant circuit eigen-alignment",
+          "token_accuracy": 1.0,
+          "key_rel_error": 0.000011623050182416286,
+          "key_recovered": true,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "spectra of S and S' agree to 3.1e-8 (relative) — confirms an orthogonal residual transform; min relative eigen-gap 1.4e-4",
+          "seconds": 1.620303318
+        },
+        {
+          "id": "E",
+          "name": "Token/prompt reconstruction from best weight-derived key estimate",
+          "token_accuracy": 1.0,
+          "key_rel_error": null,
+          "key_recovered": null,
+          "recovered_text": "Maria Virtanen, born 14 March 1987, lives at 22 Example Street in Tampere. Her synthetic account number is FI00 1234 5600 0007 85 and her monthly salary is 4,350 euros. She asked the bank to explain why her mortgage interest rose from 3.1 percent to 4.6 percent last year, and whether refinancing over twenty years would lower her payments. The advisor should summarise the options and the main risks in plain language, then recommend the next step.",
+          "note": "attacker-selected (lowest residual, no ground truth): D2",
+          "seconds": 0.0
+        }
+      ]
+    }
+  ],
+  "cross_key": [
+    {
+      "prompt": "short",
+      "key_a": "K1",
+      "key_b": "K2",
+      "relative_payload_difference": 1.4268224239349365,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K1",
+      "key_b": "K3",
+      "relative_payload_difference": 1.4154081344604492,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K1",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4010103940963745,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K1",
+      "key_b": "K5",
+      "relative_payload_difference": 1.415917992591858,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K1",
+      "key_b": "K2",
+      "relative_payload_difference": 1.429682970046997,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K1",
+      "key_b": "K3",
+      "relative_payload_difference": 1.4349730014801025,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K1",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4059804677963257,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K1",
+      "key_b": "K5",
+      "relative_payload_difference": 1.412612795829773,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K1",
+      "key_b": "K2",
+      "relative_payload_difference": 1.4077590703964233,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K1",
+      "key_b": "K3",
+      "relative_payload_difference": 1.4062401056289673,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K1",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4103312492370605,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K1",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4352715015411377,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K1",
+      "key_b": "K2",
+      "relative_payload_difference": 1.411115050315857,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K1",
+      "key_b": "K3",
+      "relative_payload_difference": 1.4113105535507202,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K1",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4070614576339722,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K1",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4211937189102173,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K2",
+      "key_b": "K3",
+      "relative_payload_difference": 1.4148696660995483,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K2",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4366885423660278,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K2",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4292221069335938,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K2",
+      "key_b": "K3",
+      "relative_payload_difference": 1.3973948955535889,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K2",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4124693870544434,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K2",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4133853912353516,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K2",
+      "key_b": "K3",
+      "relative_payload_difference": 1.3987430334091187,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K2",
+      "key_b": "K4",
+      "relative_payload_difference": 1.418371319770813,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K2",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4095691442489624,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K2",
+      "key_b": "K3",
+      "relative_payload_difference": 1.402165174484253,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K2",
+      "key_b": "K4",
+      "relative_payload_difference": 1.418163776397705,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K2",
+      "key_b": "K5",
+      "relative_payload_difference": 1.419360637664795,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K3",
+      "key_b": "K4",
+      "relative_payload_difference": 1.3999574184417725,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K3",
+      "key_b": "K5",
+      "relative_payload_difference": 1.3963080644607544,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K3",
+      "key_b": "K4",
+      "relative_payload_difference": 1.411698341369629,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K3",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4155312776565552,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K3",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4268512725830078,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K3",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4225596189498901,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K3",
+      "key_b": "K4",
+      "relative_payload_difference": 1.4259288311004639,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K3",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4123889207839966,
+      "same_next_token": true
+    },
+    {
+      "prompt": "short",
+      "key_a": "K4",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4064198732376099,
+      "same_next_token": true
+    },
+    {
+      "prompt": "medium",
+      "key_a": "K4",
+      "key_b": "K5",
+      "relative_payload_difference": 1.409210443496704,
+      "same_next_token": true
+    },
+    {
+      "prompt": "numeric",
+      "key_a": "K4",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4091500043869019,
+      "same_next_token": true
+    },
+    {
+      "prompt": "long",
+      "key_a": "K4",
+      "key_b": "K5",
+      "relative_payload_difference": 1.4105134010314941,
+      "same_next_token": true
+    }
+  ],
+  "harness_peak_rss": 1424543744,
+  "total_seconds": 140.938335251
+}

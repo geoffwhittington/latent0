@@ -1,0 +1,9 @@
+Latent0 API listening on 127.0.0.1:18789
+verifier kernel metadata: from the client cache (no pass over the model)
+verifier set pool: 4 unused set(s) on disk
+local LM head: not possible (untied or bf16 table)
+latent0 verified client ready for Qwen/Qwen2.5-7B-Instruct in 1.2s on /tmp/latent0-api-client-392572-50f6a516a7594b9bb615100694f1ef4f/client.sock
+task d8e11e82-c225-4520-983c-38bea0a29a5c quorum at 1795158261391 ms: 3 shares + 0 spare x 3 pieces [(0, 10), (10, 20), (20, 29)] | worker-62ed28ae85a7(operator:op0) worker-f913b0afed18(operator:op0) worker-aa451f67adb5(operator:op0) worker-bdfa415297bc(operator:op1) worker-be5bdf75d528(operator:op1) worker-52a6d38d1e2b(operator:op1) worker-6e8144de1f52(operator:op2) worker-2087d0af706c(operator:op2) worker-2384154e6161(operator:op2)
+task d8e11e82-c225-4520-983c-38bea0a29a5c verified: setup 74.21s (worker load 73.88s, freivalds 0.028s) | prefill 34 tokens (0 cached) 72.46s | decode 1 tokens 0.00s | client wall 146.75s | receipts 339 rejected 0 | rounds 113 | up 220.37 MB down 956.04 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":0,"proposed":0,"stop_in_pass":false,"width":1}
+task 41b34b04-ba8e-4f9d-8c1b-426baf4225b2 quorum at 1795158408516 ms: 3 shares + 0 spare x 3 pieces [(0, 10), (10, 20), (20, 29)] | worker-62ed28ae85a7(operator:op0) worker-f913b0afed18(operator:op0) worker-aa451f67adb5(operator:op0) worker-bdfa415297bc(operator:op1) worker-be5bdf75d528(operator:op1) worker-52a6d38d1e2b(operator:op1) worker-6e8144de1f52(operator:op2) worker-2087d0af706c(operator:op2) worker-2384154e6161(operator:op2)
+task 41b34b04-ba8e-4f9d-8c1b-426baf4225b2 verified: setup 0.66s (worker load 0.30s, freivalds 0.120s) | prefill 40 tokens (24 cached) 31.82s | decode 32 tokens 88.12s | client wall 120.64s | receipts 10850 rejected 0 | rounds 3616 | up 304.46 MB down 1461.24 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":31,"proposed":0,"stop_in_pass":false,"width":1}

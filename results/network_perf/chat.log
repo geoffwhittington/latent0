@@ -1,0 +1,11 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+contributors online: 3/3 (RAM available 28431 MiB)
+chat turn1.json: prefill 7.042931602 s, reused 0 of 36 tokens
+chat turn2.json: prefill 4.135647737 s, reused 59 of 79 tokens
+chat turn3.json: prefill 3.443881203 s, reused 102 of 118 tokens
+chat-nocache turn1.json: prefill 6.914423316 s, reused 0 of 36 tokens
+chat-nocache turn2.json: prefill 15.663018434 s, reused 0 of 79 tokens
+chat-nocache turn3.json: prefill 23.739940714 s, reused 0 of 118 tokens
+{}
+wrote /home/jdt/projects/latent0/results/network_perf/chat.json

@@ -1,0 +1,9 @@
+[package]
+name = "latent0-client"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Typed configuration for private Latent0 inference clients"
+
+[dependencies]
+thiserror = "2"

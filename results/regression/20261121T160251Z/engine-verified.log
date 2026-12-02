@@ -1,0 +1,171 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 2.71s
+     Running tests/verified.rs (target/release/build/latent0-engine/0aedab71bb27797f/out/verified-0aedab71bb27797f)
+
+running 13 tests
+[party 0] w-d6dd2f68af1aa425 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 469.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-399a557b8c515d84 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 469.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-1c0af4f6ae472e9f job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-65f30e4149d1dce4 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-65f30e4149d1dce4 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-1c0af4f6ae472e9f job Some([0, 31]): 67 shards (462.0 MB), cache hits 66 misses 2, downloaded 16.6 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] job refused / cannot execute: shard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf could not be fetched and verified after 3 attempts: downloaded shard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf does not match the signed digest
+[party 0] job refused / cannot execute: shard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf could not be fetched and verified after 3 attempts: downloaded shard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf does not match the signed digest
+[party [party 01] job refused / cannot execute: ] job refused / cannot execute: shard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf could not be fetched and verified after 3 attemptsshard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf could not be fetched and verified after 3 attempts: : shard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf is not available on the CDNshard sha256:4e261946d506487b1ef46440e5d84b07b9126f25418b4fceaf5da757289e0cdf is not available on the CDN: : No such file or directoryNo such file or directory (os error  (os error 22))
+
+test cdn_and_cache_integrity ... ok
+test plan_plain_ops_and_pieces ... ok
+[party 0] w-538b9f1379e17cab job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 3] w-d4156a9690e9e198 job Some([0, 31]): 67 shards ([party 4622.] 0w-1e37057cd93bc71d MB), cache hits  job 0Some misses (67[, downloaded 0462, .310] MB, resident )462: .670 shards ( MB / budget 4622..01 MB), cache hits  GB
+0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-12308dbd0a73560c job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-fc97dbfec1570e11 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 3] w-fa84a4b21b0a6d0d job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-fc97dbfec1570e11 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-fc97dbfec1570e11 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-538b9f1379e17cab job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-fc97dbfec1570e11 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-fc97dbfec1570e11 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-538b9f1379e17cab job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-0fb4bb88282bd2c8 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+test conflicting_results_and_additive_retry ... ok
+[party 0] w-60efb16987586d84 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-acfa3897b171dfe8 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-7ffe12f5719f561d job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-60efb16987586d84 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-7ffe12f5719f561d job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-acfa3897b171dfe8 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2[party ] 0w-acfa3897b171dfe8]  job w-60efb16987586d84 job Some(Some[(0[, 031, ]31)]: )67:  shards (67462 shards (.4620. MB), cache hits 067 MB), cache hits  misses 670 misses , downloaded 00., downloaded 00. MB, resident 0462 MB, resident .4620. MB / budget 02 MB / budget .21. GB
+1 GB
+[party 1] w-7ffe12f5719f561d job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-f077d0768a0d58d3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+test definition_of_done_cold_warm_and_malicious_weights ... ok
+test freivalds_false_acceptance_trials ... ok
+test malicious_workers_are_rejected_and_replaced has been running for over 60 seconds
+test manifests_are_canonical_signed_and_tamper_evident has been running for over 60 seconds
+test memory_budget_lru_is_exact has been running for over 60 seconds
+test plain_prefill_in_fused_verified_session has been running for over 60 seconds
+[party 2] w-2924fca7f3bdac45 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-da6a4d05f8aa64f7 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-da6a4d05f8aa64f7 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-2924fca7f3bdac45 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party [party 02] ] w-da6a4d05f8aa64f7w-2924fca7f3bdac45 job  job SomeSome(([[00, , 3131]])): : 6767 shards ( shards (462462..00 MB), cache hits  MB), cache hits 6767 misses  misses 00, downloaded , downloaded 0.0.00 MB, resident  MB, resident 462462..00 MB / budget  MB / budget 22..11 GB
+ GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-da6a4d05f8aa64f7 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-2924fca7f3bdac45 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-2924fca7f3bdac45 job Some([[party 00, ] 31w-da6a4d05f8aa64f7] job )Some: (67[ shards (0462, .310] MB), cache hits )67:  misses 670 shards (, downloaded 4620..00 MB, resident  MB), cache hits 46267. misses 00 MB / budget , downloaded 20..01 MB, resident  GB
+462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-da6a4d05f8aa64f7 job Some([0, 31])[party : 167]  shards (w-623e59a168cd740c462 job .Some0( MB), cache hits [670 misses , 031, downloaded ][party 0.)20: ]  MB, resident 67w-2924fca7f3bdac45462 shards ( job .462Some0.( MB / budget 0[2 MB), cache hits 0.67, 1 misses 31 GB
+0], downloaded )0.: 067 MB, resident  shards (462462..00 MB / budget  MB), cache hits 267. misses 10 GB
+, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-2924fca7f3bdac45 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-da6a4d05f8aa64f7 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test repeated_same_piece_job_reuses_verified_resident_shards has been running for over 60 seconds
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party [party 20] ] w-2924fca7f3bdac45w-da6a4d05f8aa64f7 job  job SomeSome(([[00, , 3131]])): : 6767 shards ( shards (462462..00 MB), cache hits  MB), cache hits 6767 misses  misses 00, downloaded , downloaded 0.0.00 MB, resident  MB, resident 462462..00 MB / budget  MB / budget 22..11 GB
+ GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-2924fca7f3bdac45 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-da6a4d05f8aa64f7 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses [party 01, downloaded ] 0.w-623e59a168cd740c0 job  MB, resident Some462(.[00 MB / budget , 231.]1) GB
+: 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party [party 20] ] w-da6a4d05f8aa64f7w-2924fca7f3bdac45 job  job SomeSome(([[00, , 3131]])): : 6767 shards ( shards (462462..00 MB), cache hits  MB), cache hits 6767 misses  misses 00, downloaded , downloaded 0.0.00 MB, resident  MB, resident 462462..00 MB / budget  MB / budget 22..11 GB
+ GB
+[party 1] w-623e59a168cd740c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-b8d4c0d41140a68a job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test malicious_workers_are_rejected_and_replaced ... ok
+test manifests_are_canonical_signed_and_tamper_evident ... ok
+test share_exposure_policy has been running for over 60 seconds
+[party 0] w-6bf34ba83814eeb1[party  job 1Some] (w-57dd15bf25a7592d[ job 0Some, (31[]0), : 3167] shards ()462: .670 shards ( MB), cache hits 4620. misses 067 MB), cache hits , downloaded 0462 misses .670, downloaded  MB, resident 462462..00 MB, resident  MB / budget 4622..01 MB / budget  GB
+2.1 GB
+[party [party 10] ] w-57dd15bf25a7592dw-6bf34ba83814eeb1 job  job SomeSome(([[00, , 3131]])): : 6767 shards ( shards (462462..00 MB), cache hits  MB), cache hits 6767 misses  misses 00, downloaded , downloaded 0.0.00 MB, resident  MB, resident 5656..22 MB / budget  MB / budget 0.0.11 GB
+ GB
+test memory_budget_lru_is_exact ... ok
+[party 1] w-12a3eb60fddc0cee job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget [party 22.] 1w-beca21f98e668a71 GB
+ job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-3dfdc1ae79564131 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+test streamed_verifier_kernel_still_catches_cheaters has been running for over 60 seconds
+[party 2] w-beca21f98e668a71 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses [party 00, downloaded ] 0.w-3dfdc1ae795641310 job  MB, resident Some462(.[00 MB / budget , 231.]1) GB
+: 67 shards (462.0 MB), cache hits 67 misses 0[party , downloaded 10.] 0w-12a3eb60fddc0cee MB, resident  job 462Some.(0[ MB / budget 02, .311] GB
+): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test worker_death_and_late_results has been running for over 60 seconds
+[party 2] w-beca21f98e668a71 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-12a3eb60fddc0cee job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-3dfdc1ae79564131 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-ab826b64eb381dd6 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-beca21f98e668a71 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-3dfdc1ae79564131 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-12a3eb60fddc0cee job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-ab826b64eb381dd6 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-beca21f98e668a71 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-3dfdc1ae79564131 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-12a3eb60fddc0cee job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-ab826b64eb381dd6 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-3dfdc1ae79564131 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party [party 21] ] w-beca21f98e668a71w-12a3eb60fddc0cee job  job SomeSome(([[00, , 3131]])): : 6767 shards ( shards (462462..00 MB), cache hits  MB), cache hits 6767 misses  misses 00, downloaded , downloaded 0.0.00 MB, resident  MB, resident 462462..00 MB / budget  MB / budget 22..11 GB
+ GB
+[party 1] w-ab826b64eb381dd6 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-12a3eb60fddc0cee job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-3dfdc1ae79564131 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-beca21f98e668a71 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-ab826b64eb381dd6 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test plain_prefill_in_fused_verified_session ... ok
+test repeated_same_piece_job_reuses_verified_resident_shards ... ok
+[party 2] w-7cef5adb31655fcb job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-bd37fbc2e02336c3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-d8b10df5292a753a job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-85e2cd889fa35fd2 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-4f0b201726bb3801 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-4f0b201726bb3801 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-bd37fbc2e02336c3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-7cef5adb31655fcb job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test share_exposure_policy ... ok
+[party 2] w-25e3511b17ec3f0c job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-9de9bee9b77672aa job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-b6e49fe84ed556e3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-9de9bee9b77672aa job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-25e3511b17ec3f0c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-b6e49fe84ed556e3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-25e3511b17ec3f0c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-b6e49fe84ed556e3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-9de9bee9b77672aa job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-7bce27127bbf2197 job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-25e3511b17ec3f0c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-b6e49fe84ed556e3 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-9de9bee9b77672aa job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-7bce27127bbf2197 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test streamed_verifier_kernel_still_catches_cheaters ... ok
+[party 1] w-5ece4cf6d862622c job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party [party 20] ] w-1db796028d380560 job Somew-fa747f05954768c5( job [Some0(, [310], )31: ]67) shards (: 67462 shards (.4620. MB), cache hits 00 MB), cache hits  misses 067 misses , downloaded 67462, downloaded .4620. MB, resident 0462 MB, resident .4620. MB / budget 02 MB / budget .21. GB
+1 GB
+[party 1] w-5ece4cf6d862622c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-fa747f05954768c5 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-1db796028d380560 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+Error: injected departure (die-after-15)
+[party 2] w-a694c366f3ec497f job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+Error: injected departure (die-on-job)
+[party 0] w-fa747f05954768c5 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-1db796028d380560 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-ed4349c189d7916c job Some([0, 31]): 67 shards (462.0 MB), cache hits 0 misses 67, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 0] w-fa747f05954768c5 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 1] w-5ece4cf6d862622c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party 2] w-1db796028d380560 job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+[party [party 01] ] w-fa747f05954768c5w-5ece4cf6d862622c job  job SomeSome(([[00, , 3131]])): : 6767 shards ( shards (462462..00 MB), cache hits  MB), cache hits 6767 misses  misses 00, downloaded , downloaded 0.0.00 MB, resident  MB, resident 462462..00 MB / budget  MB / budget 22..11 GB
+ GB
+[party 1] w-ed4349c189d7916c job Some([0, 31]): 67 shards (462.0 MB), cache hits 67 misses 0, downloaded 0.0 MB, resident 462.0 MB / budget 2.1 GB
+test worker_death_and_late_results ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 194.68s
+

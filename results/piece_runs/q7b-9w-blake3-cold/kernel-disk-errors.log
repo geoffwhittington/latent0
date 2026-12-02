@@ -1,0 +1,64 @@
+Aug 15 10:33:06 jdt-agent kernel: EXT4-fs (sda2): orphan cleanup on readonly fs
+Aug 15 10:33:06 jdt-agent kernel: EXT4-fs (sda2): mounted filesystem 39f5f54d-701d-4595-8f40-ce8105d8d036 ro with ordered data mode. Quota mode: none.
+Aug 15 10:33:07 jdt-agent kernel: EXT4-fs (sda2): re-mounted 39f5f54d-701d-4595-8f40-ce8105d8d036 r/w.
+Nov 20 08:59:03 jdt-agent kernel: sd 3:0:0:0: [sda] tag#0 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:03 jdt-agent kernel: I/O error, dev sda, sector 39399312 op 0x0:(READ) flags 0x84700 phys_seg 168 prio class 2
+Nov 20 08:59:04 jdt-agent kernel: sd 3:0:0:0: [sda] tag#1 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:04 jdt-agent kernel: I/O error, dev sda, sector 39402000 op 0x0:(READ) flags 0x80700 phys_seg 94 prio class 2
+Nov 20 08:59:05 jdt-agent kernel: sd 3:0:0:0: [sda] tag#19 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:06 jdt-agent kernel: I/O error, dev sda, sector 849535176 op 0x1:(WRITE) flags 0x4000 phys_seg 64 prio class 2
+Nov 20 08:59:06 jdt-agent kernel: sd 3:0:0:0: [sda] tag#20 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:07 jdt-agent kernel: I/O error, dev sda, sector 849543368 op 0x1:(WRITE) flags 0x0 phys_seg 65 prio class 2
+Nov 20 08:59:07 jdt-agent kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 10 writing to inode 5797226 starting block 106192921)
+Nov 20 08:59:08 jdt-agent kernel: sd 3:0:0:0: [sda] tag#21 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:08 jdt-agent kernel: I/O error, dev sda, sector 849648512 op 0x1:(WRITE) flags 0x0 phys_seg 65 prio class 2
+Nov 20 08:59:08 jdt-agent kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 5797226, error -5)
+Nov 20 08:59:08 jdt-agent kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 10 writing to inode 5797222 starting block 106206064)
+Nov 20 08:59:08 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916441
+Nov 20 08:59:08 jdt-agent kernel: sd 3:0:0:0: [sda] tag#22 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916442
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916443
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916444
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916445
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916446
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916447
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916448
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916449
+Nov 20 08:59:09 jdt-agent kernel: I/O error, dev sda, sector 143525888 op 0x0:(READ) flags 0x80700 phys_seg 32 prio class 2
+Nov 20 08:59:09 jdt-agent kernel: Buffer I/O error on device sda2, logical block 105916450
+Nov 20 08:59:09 jdt-agent kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 5797222, error -5)
+Nov 20 08:59:09 jdt-agent kernel: sd 3:0:0:0: [sda] tag#23 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:19 jdt-agent kernel: I/O error, dev sda, sector 516737024 op 0x0:(READ) flags 0x80700 phys_seg 32 prio class 2
+Nov 20 08:59:19 jdt-agent kernel: sd 3:0:0:0: [sda] tag#25 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:19 jdt-agent kernel: I/O error, dev sda, sector 857841664 op 0x0:(READ) flags 0x803000 phys_seg 1 prio class 2
+Nov 20 08:59:19 jdt-agent kernel: sd 3:0:0:0: [sda] tag#26 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:19 jdt-agent kernel: I/O error, dev sda, sector 39395328 op 0x0:(READ) flags 0x84700 phys_seg 168 prio class 2
+Nov 20 08:59:19 jdt-agent kernel: EXT4-fs error (device sda2): ext4_wait_block_bitmap:582: comm kworker/u32:1: Cannot read block bitmap - block_group = 3264, block_bitmap = 106954752
+Nov 20 08:59:19 jdt-agent kernel: sd 3:0:0:0: [sda] tag#31 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=39s
+Nov 20 08:59:25 jdt-agent kernel: I/O error, dev sda, sector 39397904 op 0x0:(READ) flags 0x80700 phys_seg 88 prio class 2
+Nov 20 08:59:25 jdt-agent kernel: EXT4-fs (sda2): Delayed block allocation failed for inode 5797228 at logical offset 2048 with max blocks 2041 with error 5
+Nov 20 08:59:25 jdt-agent kernel: EXT4-fs (sda2): This should not happen!! Data will be lost
+Nov 20 09:03:02 jdt-agent kernel: sd 3:0:0:0: [sda] tag#15 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=35s
+Nov 20 09:03:14 jdt-agent kernel: I/O error, dev sda, sector 360693760 op 0x1:(WRITE) flags 0x0 phys_seg 64 prio class 2
+Nov 20 09:03:14 jdt-agent kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 10 writing to inode 5797675 starting block 45086720)
+Nov 20 09:03:14 jdt-agent kernel: sd 3:0:0:0: [sda] tag#22 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=35s
+Nov 20 09:03:15 jdt-agent kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 5797675, error -5)
+Nov 20 09:03:22 jdt-agent kernel: I/O error, dev sda, sector 360701952 op 0x1:(WRITE) flags 0x4000 phys_seg 64 prio class 2
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810240
+Nov 20 09:03:22 jdt-agent kernel: sd 3:0:0:0: [sda] tag#23 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=35s
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810241
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810242
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810243
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810244
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810245
+Nov 20 09:03:22 jdt-agent kernel: I/O error, dev sda, sector 360710144 op 0x1:(WRITE) flags 0x0 phys_seg 68 prio class 2
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810246
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810247
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810248
+Nov 20 09:03:22 jdt-agent kernel: EXT4-fs warning (device sda2): ext4_end_bio:369: I/O error 10 writing to inode 5797675 starting block 45088768)
+Nov 20 09:03:22 jdt-agent kernel: Buffer I/O error on device sda2, logical block 44810249
+Nov 20 09:03:22 jdt-agent kernel: sd 3:0:0:0: [sda] tag#16 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=35s
+Nov 20 09:03:22 jdt-agent kernel: EXT4-fs (sda2): failed to convert unwritten extents to written extents -- potential data loss!  (inode 5797675, error -5)
+Nov 20 09:03:30 jdt-agent kernel: I/O error, dev sda, sector 512559104 op 0x0:(READ) flags 0x80700 phys_seg 16 prio class 2
+Nov 20 09:03:30 jdt-agent kernel: sd 3:0:0:0: [sda] tag#17 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=35s
+Nov 20 09:03:30 jdt-agent kernel: I/O error, dev sda, sector 512561152 op 0x0:(READ) flags 0x80700 phys_seg 16 prio class 2

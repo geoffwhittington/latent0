@@ -1,0 +1,89 @@
+[package]
+name = "latent0-universal"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 Phases 6-8: Universal ExecutionGraph IR, Signed ModelArtifact v3 (L0ART003), Multimodal & Laya System One Compiled Runtime, Encrypted Media/Async Jobs, Virtual Models, and Heterogeneous Target Compilation"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+candle-core = "0.11.1"
+candle-nn = "0.11.1"
+candle-transformers = "0.11.1"
+chacha20poly1305 = "0.10"
+ed25519-dalek = "2.2"
+hmac = "0.12"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
+latent0 = { path = "../latent0-research" }
+latent0-gpu = { path = "../latent0-gpu" }
+latent0-pkshard = { path = "../latent0-pkshard" }
+latent0-proto = { path = "../latent0-proto" }
+rand = "0.8"
+rand_chacha = "0.3"
+rayon = "1"
+safetensors = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokenizers = { version = "0.23.2", default-features = false, features = ["onig"] }
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4"] }
+zeroize = { version = "1", features = ["derive"] }
+
+[[bin]]
+name = "phase9-track-qws"
+path = "src/bin/phase9_track_qws.rs"
+
+[[bin]]
+name = "phase9-track-v-network"
+path = "src/bin/phase9_track_v_network.rs"
+
+[[bin]]
+name = "phase11-bench"
+path = "src/bin/phase11_bench.rs"
+
+[[bin]]
+name = "phase12-bench"
+path = "src/bin/phase12_bench.rs"
+
+[[bin]]
+name = "phase13-bench"
+path = "src/bin/phase13_bench.rs"
+
+[[bin]]
+name = "phase14-bench"
+path = "src/bin/phase14_bench.rs"
+
+[[bin]]
+name = "phase15-bench"
+path = "src/bin/phase15_bench.rs"
+
+[[bin]]
+name = "phase15-baking-lab"
+path = "src/bin/phase15_baking_lab.rs"
+
+[[bin]]
+name = "phase16-bench"
+path = "src/bin/phase16_bench.rs"
+
+[[bin]]
+name = "phase17-bench"
+path = "src/bin/phase17_bench.rs"
+
+[[bin]]
+name = "phase18-bench"
+path = "src/bin/phase18_bench.rs"
+
+[[bin]]
+name = "phase19-bench"
+path = "src/bin/phase19_bench.rs"
+
+[[bin]]
+name = "phase20-bench"
+path = "src/bin/phase20_bench.rs"
+
+[[bin]]
+name = "phase21-bench"
+path = "src/bin/phase21_bench.rs"

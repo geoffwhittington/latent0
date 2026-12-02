@@ -1,0 +1,128 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.002300815611079088,
+      "mean_abs_logit_err": 0.0003700594541570651,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.0023453877688552893,
+      "mean_abs_logit_err": 0.0004584863161014678,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.0013312539954313252,
+      "mean_abs_logit_err": 0.0002809307334648385,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.001817214455059002,
+      "mean_abs_logit_err": 0.0002825756820956926,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "Fin",
+      "encrypted_top1": "Fin",
+      "max_abs_logit_err": 0.001722747291523774,
+      "mean_abs_logit_err": 0.00032085717779463396,
+      "position": 8,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "land",
+      "encrypted_top1": "land",
+      "max_abs_logit_err": 0.0016066346529441944,
+      "mean_abs_logit_err": 0.0002910350268776803,
+      "position": 9,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": " is",
+      "encrypted_top1": " is",
+      "max_abs_logit_err": 0.0014291052784756175,
+      "mean_abs_logit_err": 0.00025433734630349775,
+      "position": 10,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": " a",
+      "encrypted_top1": " a",
+      "max_abs_logit_err": 0.0011755971008824417,
+      "mean_abs_logit_err": 0.00020263251103269653,
+      "position": 11,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.\n\nFinland is a",
+  "generated": " Helsinki.\n\nFinland is a",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 118759680,
+    "bytes_up": 67100928,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.07688311199999995,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 0.025706271,
+    "generated_tokens": 8,
+    "per_generated_token_wall_s": [
+      0.322425697,
+      0.326119507,
+      0.328662326,
+      0.322317746,
+      0.326637166,
+      0.328550383,
+      0.323819933
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 1.320602495,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 528,
+    "secret_sharing": {
+      "bytes_down": 118759680,
+      "bytes_up": 67100928,
+      "client_share_s": 0.07688311199999995,
+      "mac": true,
+      "mac_failures": 0,
+      "parties": 2,
+      "party_compute_max_s": 3.3547886960000017,
+      "party_compute_sum_s": 6.459246893999997,
+      "rounds": 528,
+      "simulated_latency_s": 0.0
+    },
+    "server_compute_s": 3.571441416000003,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "wall_s": 51.969742256,
+    "worker_compute_critical_path_s": 3.3547886960000017,
+    "worker_compute_sum_s": 6.459246893999997,
+    "worker_stats": {},
+    "workers": 2
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "cases": [
+    {
+      "name": "short-next-token",
+      "requests": 1,
+      "max_tokens": 1,
+      "prompt": "The capital of Finland is"
+    },
+    {
+      "name": "long-prefill-next-token",
+      "requests": 1,
+      "max_tokens": 1,
+      "prompt": "Read the passage and answer with the next likely word: Water covers most of Earth's surface. Sunlight warms the ocean and gives some liquid water enough energy to evaporate into the air. The invisible vapor rises, cools at higher altitude, and condenses around tiny particles of dust or salt. Many small droplets gather inside clouds while winds move the clouds across land and sea. When droplets collide, they grow larger and heavier. Air currents can hold some droplets aloft, but eventually gravity pulls the largest drops downward. The falling water may pass through warmer air, colder air, or both before it reaches the ground. The whole process continually moves water between oceans, atmosphere, rivers, soil, plants, and ice."
+    },
+    {
+      "name": "short-prompt-four-token-decode",
+      "requests": 1,
+      "max_tokens": 4,
+      "prompt": "Explain how rain forms in one short sentence."
+    },
+    {
+      "name": "four-request-burst",
+      "requests": 4,
+      "max_tokens": 1,
+      "prompt": "Give one useful word about weather."
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "requests": 1,
+      "max_tokens": 32,
+      "prompt": "Explain in two sentences why the sky is blue."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+    Finished `release` profile [optimized] target(s) in 0.20s
+     Running unittests src/lib.rs (target/release/build/latent0/fef61c3293ebcc72/out/latent0-fef61c3293ebcc72)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-cli/334f38a920c6f6f7/out/latent0_cli-334f38a920c6f6f7)
+
+running 7 tests
+test tests::coordinator_url_requires_tls_off_loopback ... ok
+test tests::parses_weekday_ranges_and_schedule_windows ... ok
+test tests::local_openai_endpoint_accepts_only_one_of_the_account_api_tokens ... ok
+test tests::private_task_ciphertext_is_authenticated_and_bound_to_task_identity ... ok
+test tests::relay_session_endpoint_follows_http_scheme_and_worker_identity ... ok
+test tests::schedule_gate_respects_weekday_time_and_pause ... ok
+test tests::worker_defaults_to_one_thread_and_requires_cpu_and_memory_headroom ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-client/b077570cffb34492/out/latent0_client-b077570cffb34492)
+
+running 2 tests
+test tests::validates_party_and_threshold_bounds ... ok
+test tests::validates_remote_worker_assignments_and_identity_pins ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-engine/67bdf164e56eeb83/out/latent0_engine-67bdf164e56eeb83)
+
+running 29 tests
+test cli::relay_cli_tests::stream_boundary_holds_an_incomplete_word_until_a_delimiter ... ok
+test cli::relay_cli_tests::parses_coordinator_worker_url_and_pinned_identity ... ok
+test constrain::tests::enums_numbers_and_any ... ok
+test constrain::tests::picks_best_valid_token ... ok
+test constrain::tests::no_comma_after_the_last_key_and_closing_mode_finishes ... ok
+test daemon::tests::expired_entries_are_dropped ... ok
+test daemon::tests::prefill_protocol_follows_the_measured_round_cost ... ok
+test daemon::tests::prefix_reuse_is_scoped_to_account_and_verified_kernel ... ok
+test constrain::tests::prefixes_and_completions ... ok
+test daemon::tests::public_prefix_is_shared_across_accounts ... ok
+test daemon::tests::round_cost_is_tracked_per_worker_set ... ok
+test models::tests::hf_dirs_are_confined ... ok
+test models::tests::kernel_size_matches_the_registered_135m_model ... ok
+test models::tests::plan_falls_back_to_unfused_then_reports_hardware_need ... ok
+test fvpool::tests::memory_only_pool_never_writes_sets_to_disk ... ok
+test shard::tests::plans_cover_everything ... ok
+test spec::cascade_tests::cascade_keeps_confident_disagreements_only ... ok
+test shard::tests::explicit_plan_uses_typed_ranges_and_rejects_gaps ... ok
+test spec::cascade_tests::exact_mode_keeps_only_the_target_agreeing_prefix ... ok
+test spec::cascade_tests::margin_is_top1_minus_top2_probability ... ok
+test ss::departure_tests::departure_kinds_come_from_fixed_reason_prefixes ... ok
+test fvpool::tests::sets_are_consumed_exactly_once_and_bound_to_their_kernel ... ok
+test ss::remote_worker_link_tests::remote_websocket_rejects_an_unpinned_worker_identity ... ok
+test channel::tests::tamper_replay_reorder_and_wrong_key_fail ... ok
+test channel::tests::roundtrip_large_message ... ok
+test ss::remote_worker_link_tests::remote_websocket_worker_uses_pinned_legacy_noise_stream ... ok
+test ss::freivalds_vector_tests::row_major_rt_q_matches_reference_for_both_weight_layouts ... ok
+test constrain::tests::review_cases_are_closed ... ok
+test ss::freivalds_vector_tests::fresh_freivalds_sets_are_never_reused ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+     Running unittests src/lib.rs (target/release/build/latent0-field/7325628dc3decc72/out/latent0_field-7325628dc3decc72)
+
+running 2 tests
+test tests::field_arithmetic_and_packing_roundtrip ... ok
+test tests::seeded_shares_reconstruct ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-gpu/f5e7c6657d76d9ca/out/latent0_gpu-f5e7c6657d76d9ca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-kernel/4050e6cce15e3b0d/out/latent0_kernel-4050e6cce15e3b0d)
+
+running 4 tests
+test tests::limb_reductions_match_i128_reference ... ok
+test tests::quantized_matrix_application_matches_integer_reference ... ok
+test tests::shared_w16_weights_compute_exactly_like_owned_ones ... ok
+test tests::rows16_kernel_is_exact_at_the_extremes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/release/build/latent0-proto/fe5218b61e2c333d/out/latent0_proto-fe5218b61e2c333d)
+
+running 22 tests
+test cluster::tests::redirects_never_downgrade_or_leave_the_cluster ... ok
+test byte_stream::tests::byte_stream_rejects_control_frames ... ok
+test cluster::tests::same_host_redirects_keep_websocket_scheme ... ok
+test tests::in_process_preserves_opaque_frames_and_order ... ok
+test tests::control_envelope_is_versioned ... ok
+test byte_stream::tests::relay_connect_follows_a_trusted_redirect_with_token_and_hop_count ... ok
+test tests::pinned_noise_link_rejects_tampered_ciphertext ... ok
+test tests::pinned_noise_link_rejects_the_wrong_worker_key ... ok
+test tests::pinned_noise_link_encrypts_controls_and_reassembles_large_websocket_frames ... ok
+test tests::pinned_noise_websocket_supports_simultaneous_bidirectional_frames ... ok
+test tests::websocket_maps_controls_and_binary_frames_without_conversion ... ok
+test ticket::tests::hex_keys_must_be_long_enough ... ok
+test ticket::tests::rejects_wrong_worker_role_key_tamper_expiry_and_far_future ... ok
+test ticket::tests::ttl_is_clamped ... ok
+test ticket::tests::valid_ticket_verifies ... ok
+test tests::tcp_websocket_endpoint_carries_pinned_noise_frames ... ok
+test byte_stream::tests::blocking_halves_preserve_bytes_and_half_close ... ok
+test byte_stream::tests::byte_stream_reassembles_large_ordered_data ... ok
+test byte_stream::tests::noise_websocket_round_trips_are_not_delayed_by_nagle ... ok
+test byte_stream::tests::relay_connect_retries_transient_503_then_succeeds ... ok
+test tests::noise_websocket_byte_stream_roundtrips_legacy_worker_bytes ... ok
+test byte_stream::tests::relay_connect_refuses_untrusted_or_looping_redirects ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/release/build/latent0-registry/f14549a58e3aac17/out/latent0_registry-f14549a58e3aac17)
+
+running 4 tests
+test slices::tests::slices_tile_the_rows ... ok
+test tests::digests_roundtrip ... ok
+test tests::canonical_objects_sort_keys_and_reject_floats ... ok
+test payload_digest_tests::payload_digests_verify_under_the_algorithm_they_name ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running unittests src/lib.rs (target/release/build/latent0-sdk/e01da482baf7915b/out/latent0_sdk-e01da482baf7915b)
+
+running 5 tests
+test api::tests::insufficient_credits_is_a_typed_error ... ok
+test api::tests::tokens_never_go_to_remote_plain_http ... ok
+test openai::tests::requests_validate ... ok
+test openai::tests::tools_become_a_constrained_choice ... ok
+test profile::tests::explicit_token_beats_env_beats_profile ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-sysinfo/262f566557f26d42/out/latent0_sysinfo-262f566557f26d42)
+
+running 1 test
+test tests::inventory_is_plausible ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-verify/dd669645699a34af/out/latent0_verify-dd669645699a34af)
+
+running 3 tests
+test operator_tests::explicit_operator_label_overrides_and_persists ... ok
+test tests::ledgers_accept_explicit_storage_directory ... ok
+test tests::checkpoint_chain_binds_previous_record_and_result ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/latent0-worker/575b0d27ba5caf85/out/latent0_worker-575b0d27ba5caf85)
+
+running 7 tests
+test cache::tests::cache_limit_defaults_to_two_gib_and_accepts_explicit_overrides ... ok
+test worker::tests::default_memory_budget_is_a_quarter_of_available_ram_capped_at_two_gib ... ok
+test cache::tests::mapped_reads_verify_the_digest_and_share_the_same_file ... ok
+test cache::tests::unchanged_files_are_not_rehashed_and_any_change_is ... ok
+test cache::tests::http_range_resume_and_bearer_auth_work ... ok
+test cache::tests::batched_downloads_are_recorded_only_after_commit ... ok
+test cache::tests::concurrent_fetches_into_a_shared_store_copy_each_shard_once ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+

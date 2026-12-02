@@ -1,0 +1,112 @@
+{
+  "updated_at": "2026-11-27",
+  "hardware": "Intel Core i7-7820HQ (4C/8T, AVX2+FMA+F16C, 30 GiB DDR4 @ 33.36 GB/s, NVMe @ 3.12 GB/s)",
+  "runs_bucket_archives": {
+    "phase3_competitive": "https://runs.latent0.com/2026/11/27/mc-p3-competitive-135m-7b/",
+    "track_n_crypto_p2p": "https://runs.latent0.com/2026/11/27/mc-track-n-crypto-p2p/",
+    "track_m_structural": "https://runs.latent0.com/2026/11/27/mc-track-m-structural/",
+    "track_l_stream_v3": "https://runs.latent0.com/2026/11/27/mc-track-l-stream-v3-gt-ram/"
+  },
+  "frontier_qwen25_7b": [
+    {
+      "engine": "llama.cpp ed2153e",
+      "config": "Q4_0_MSE",
+      "size_mib": 4086.4,
+      "decode_1t_tps": 2.78,
+      "decode_4t_tps": 6.8,
+      "ppl": 7.139
+    },
+    {
+      "engine": "Latent0 P3",
+      "config": "q4_repack",
+      "size_mib": 4085.9,
+      "decode_1t_tps": 2.97,
+      "decode_4t_tps": 6.76,
+      "ppl": 7.139
+    },
+    {
+      "engine": "Latent0 P3",
+      "config": "bp3_g64_gptq_qr",
+      "size_mib": 3113.6,
+      "decode_1t_tps": 3.35,
+      "decode_4t_tps": 8.1,
+      "ppl": 7.651
+    },
+    {
+      "engine": "Latent0 P3",
+      "config": "sub3_mixed_285bpw_qr",
+      "size_mib": 2804.4,
+      "decode_1t_tps": 3.56,
+      "decode_4t_tps": 8.8,
+      "ppl": 10.981
+    }
+  ],
+  "frontier_qwen25_15b": [
+    {
+      "engine": "llama.cpp ed2153e",
+      "config": "Q4_K_M",
+      "size_mib": 940.4,
+      "decode_1t_tps": 12.35,
+      "decode_4t_tps": 26.89,
+      "ppl": 8.916
+    },
+    {
+      "engine": "llama.cpp ed2153e",
+      "config": "Q3_K_S",
+      "size_mib": 725.7,
+      "decode_1t_tps": 10.65,
+      "decode_4t_tps": 32.02,
+      "ppl": 11.535
+    },
+    {
+      "engine": "Latent0 P3",
+      "config": "bp4_g64_gptq_qr",
+      "size_mib": 789.3,
+      "decode_1t_tps": 11.82,
+      "decode_4t_tps": 27.19,
+      "ppl": 7.869
+    },
+    {
+      "engine": "Latent0 P3",
+      "config": "bp3_g64_gptq_qr",
+      "size_mib": 633.1,
+      "decode_1t_tps": 14.27,
+      "decode_4t_tps": 31.96,
+      "ppl": 9.959
+    },
+    {
+      "engine": "Latent0 P3",
+      "config": "sub3_mixed_285bpw_qr",
+      "size_mib": 571.8,
+      "decode_1t_tps": 14.72,
+      "decode_4t_tps": 34.32,
+      "ppl": 15.739
+    }
+  ],
+  "frontier_crypto_qwen7b_30ms_wan": [
+    {
+      "protocol": "Coord-Shamir F61 (baseline)",
+      "rounds": 57.0,
+      "coord_relay_bytes": 16016896,
+      "decode_tps": 0.33
+    },
+    {
+      "protocol": "N7 Hybrid Z32+Struct+Spec",
+      "rounds": 21.9,
+      "coord_relay_bytes": 3771470,
+      "decode_tps": 0.95
+    },
+    {
+      "protocol": "N10 P2P MPC 1-tok",
+      "rounds": 1.0,
+      "coord_relay_bytes": 0,
+      "decode_tps": 3.24
+    },
+    {
+      "protocol": "N10 P2P MPC + N7 Spec",
+      "rounds": 1.0,
+      "coord_relay_bytes": 0,
+      "decode_tps": 7.45
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+name: Benchmarks (PR Label & Manual)
+
+on:
+  pull_request_target:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Benchmark label(s) to run (e.g. bench:smollm2-135m-3w, bench:qwen2.5-7b-9w; comma-separated)"
+        required: true
+        default: "bench:smollm2-135m-3w"
+      workers:
+        description: "Override worker count to launch & test over (leave blank for label default, e.g. 3, 6, 9)"
+        required: false
+        default: ""
+
+permissions:
+  pull-requests: write
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: bench-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  authorize-and-plan:
+    name: Authorize Maintainer & Pre-flight Catalog Check
+    runs-on: ubuntu-24.04
+    outputs:
+      authorized: ${{ steps.auth.outputs.authorized }}
+      plan_json: ${{ steps.plan.outputs.plan_json }}
+      has_supported: ${{ steps.plan.outputs.has_supported }}
+      comment_id: ${{ steps.comment.outputs.comment_id }}
+      run_prefix: ${{ steps.plan.outputs.run_prefix }}
+    steps:
+      - name: Verify maintainer authorization
+        id: auth
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "authorized=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ASSOC="${{ github.event.pull_request.author_association }}"
+          SENDER_PERM=$(gh api "repos/${{ github.repository }}/collaborators/${{ github.actor }}/permission" --jq '.permission' 2>/dev/null || echo "none")
+          if [[ "$SENDER_PERM" == "admin" || "$SENDER_PERM" == "maintain" || "$SENDER_PERM" == "write" ]]; then
+            echo "authorized=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "authorized=false" >> "$GITHUB_OUTPUT"
+            echo "Actor ${{ github.actor }} ($ASSOC / $SENDER_PERM) is not authorized to trigger paid benchmarks." >&2
+          fi
+
+      # Always check out trusted main catalog/scripts—never untrusted PR code with cloud secrets
+      - uses: actions/checkout@v4
+        if: steps.auth.outputs.authorized == 'true'
+        with:
+          ref: main
+
+      - name: Pre-flight capability & budget plan
+        id: plan
+        if: steps.auth.outputs.authorized == 'true'
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          INPUT_LABEL: ${{ inputs.label }}
+          INPUT_WORKERS: ${{ inputs.workers }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$INPUT_LABEL" ]]; then
+            PLAN_JSON="$(python3 scripts/run-cloud-bench.py --plan-only --label "$INPUT_LABEL" --workers "$INPUT_WORKERS")"
+          else
+            PLAN_JSON="$(python3 scripts/run-cloud-bench.py --plan-only --strict-prefix --label "$PR_LABELS")"
+          fi
+          echo "$PLAN_JSON"
+          COMPACT="$(printf '%s' "$PLAN_JSON" | jq -c .)"
+          HAS_SUPPORTED="$(printf '%s' "$PLAN_JSON" | jq -r 'any(.[]; .status == "queued")')"
+          if [[ -n "$PR_NUMBER" ]]; then
+            RUN_PREFIX="pr-${PR_NUMBER}-run-${RUN_ID}"
+          else
+            RUN_PREFIX="manual-run-${RUN_ID}"
+          fi
+          {
+            echo "plan_json=${COMPACT}"
+            echo "has_supported=${HAS_SUPPORTED}"
+            echo "run_prefix=${RUN_PREFIX}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Post initial starting status to PR & Actions summary
+        id: comment
+        if: steps.auth.outputs.authorized == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PLAN_JSON: ${{ steps.plan.outputs.plan_json }}
+          RUN_PREFIX: ${{ steps.plan.outputs.run_prefix }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+
+          plan = json.loads(os.environ["PLAN_JSON"])
+          proj = os.environ["GCP_PROJECT_ID"]
+          prefix = os.environ["RUN_PREFIX"]
+          bucket_url = f"https://console.cloud.google.com/storage/browser/runs.latent0.com/{prefix}?project={proj}"
+          run_url = os.environ["RUN_URL"]
+
+          has_queued = any(x["status"] == "queued" for x in plan)
+          status_line = "🟡 **Starting benchmarks** (provisioning ephemeral Bench VM & workers...)" if has_queued else "⚪ **No supported benchmarks to run** (pre-flight gated)"
+
+          lines = [
+              "### Latent0 Benchmark Status",
+              "",
+              status_line,
+              "",
+              f"- **Workflow Run:** {run_url}",
+              f"- **Artifacts Bucket:** [{prefix}]({bucket_url})",
+              "",
+              "| Label | Model | Status | Details |",
+              "|---|---|---|---|",
+          ]
+          for item in plan:
+              if item["status"] == "unsupported":
+                  lines.append(f"| `{item['label']}` | `{item.get('model_key', '-')}` | `unsupported` | {item['reason']} ($0 spent) |")
+              else:
+                  lines.append(f"| `{item['label']}` | `{item['model_key']}` | `starting` | profile=`{item['worker_profile']}` x{item['worker_count']}, cap=${item['budget_usd']:.2f} |")
+
+          body = "\n".join(lines)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as sf:
+              sf.write(body + "\n")
+
+          pr = os.environ.get("PR_NUMBER", "").strip()
+          comment_id = ""
+          if pr:
+              res = subprocess.run(
+                  ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/issues/{pr}/comments", "-f", f"body={body}", "--jq", ".id"],
+                  capture_output=True, text=True, check=False,
+              )
+              comment_id = res.stdout.strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"comment_id={comment_id}\n")
+          PY
+
+  run-sequential-benchmarks:
+    name: Sequential Budget-Capped Benchmark Runner
+    runs-on: ubuntu-24.04
+    needs: authorize-and-plan
+    if: needs.authorize-and-plan.outputs.authorized == 'true'
+    environment: benchmark-fleet
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check GCP WIF configuration
+        id: wif
+        env:
+          HAS_WIF: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+        run: echo "has_wif=${HAS_WIF}" >> "$GITHUB_OUTPUT"
+
+      - name: Resolve latest main release artifact
+        id: release
+        if: needs.authorize-and-plan.outputs.has_supported == 'true' && steps.wif.outputs.has_wif == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RUN_ID="$(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')"
+          if [[ -z "$RUN_ID" ]]; then
+            echo "ERROR: No successful Build Release Bundle (main) run found." >&2
+            exit 1
+          fi
+          echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Download release artifact
+        if: needs.authorize-and-plan.outputs.has_supported == 'true' && steps.wif.outputs.has_wif == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: latent0-release-latest
+          run-id: ${{ steps.release.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release-artifact
+
+      - name: Authenticate to Google Cloud (project latent0)
+        if: needs.authorize-and-plan.outputs.has_supported == 'true' && steps.wif.outputs.has_wif == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_BENCH_SA_EMAIL }}
+
+      - name: Set up Cloud SDK
+        if: needs.authorize-and-plan.outputs.has_supported == 'true' && steps.wif.outputs.has_wif == 'true'
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+
+      - name: Execute queued benchmarks via scripts/run-cloud-bench.py
+        env:
+          PLAN_JSON: ${{ needs.authorize-and-plan.outputs.plan_json }}
+          COMMENT_ID: ${{ needs.authorize-and-plan.outputs.comment_id }}
+          RUN_PREFIX: ${{ needs.authorize-and-plan.outputs.run_prefix }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_ID: ${{ github.run_id }}
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          GCP_BENCH_VM_SA: ${{ vars.GCP_BENCH_VM_SA }}
+          HAS_WIF: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && '1' || '0' }}
+          LATENT0_REGISTRY_BUCKET: ${{ vars.LATENT0_REGISTRY_BUCKET || 'gs://registry.latent0.com' }}
+          LATENT0_CDN_URL: ${{ vars.LATENT0_CDN_URL || 'https://registry.latent0.com' }}
+          LATENT0_RUNS_BUCKET: ${{ vars.LATENT0_RUNS_BUCKET || 'gs://runs.latent0.com' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [[ "$HAS_WIF" != "1" ]]; then
+            EXTRA_ARGS+=(--dry-run)
+          else
+            EXTRA_ARGS+=(--tarball "release-artifact/latent0-*.tar.gz" --upload-runs)
+          fi
+
+          rc=0
+          python3 scripts/run-cloud-bench.py \
+            --plan-json "$PLAN_JSON" \
+            --project "$GCP_PROJECT_ID" \
+            --zone "$GCP_ZONE" \
+            --registry-bucket "$LATENT0_REGISTRY_BUCKET" \
+            --cdn-url "$LATENT0_CDN_URL" \
+            --runs-bucket "$LATENT0_RUNS_BUCKET" \
+            --run-id "$RUN_ID" \
+            --run-prefix "$RUN_PREFIX" \
+            --run-url "$RUN_URL" \
+            --artifacts-dir bench-artifacts \
+            --summary-out bench-summary.md \
+            "${EXTRA_ARGS[@]}" || rc=$?
+
+          if [[ -f bench-summary.md ]]; then
+            cat bench-summary.md >> "$GITHUB_STEP_SUMMARY"
+            if [[ -n "$COMMENT_ID" ]]; then
+              gh api --method PATCH "repos/${{ github.repository }}/issues/comments/${COMMENT_ID}" -F body=@bench-summary.md >/dev/null || true
+            elif [[ -n "$PR_NUMBER" ]]; then
+              gh pr comment "$PR_NUMBER" --body-file bench-summary.md || true
+            fi
+          fi
+          exit "$rc"
+
+      - name: Safety cleanup of any remaining ephemeral benchmark VMs (always runs)
+        if: always() && needs.authorize-and-plan.outputs.has_supported == 'true' && steps.wif.outputs.has_wif == 'true'
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          bash scripts/fleet.sh down --run-id "$RUN_ID" || true
+          bash scripts/fleet.sh bench-down "l0b-${RUN_ID}" --zone "$GCP_ZONE" || true
+
+      - name: Upload benchmark summary artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-results-${{ github.run_id }}
+          path: bench-artifacts/
+          if-no-files-found: ignore
+          retention-days: 14

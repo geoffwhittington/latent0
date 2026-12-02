@@ -1,0 +1,149 @@
+{
+ "task": "vision-smoke",
+ "goal": "Private image understanding: the vision tower runs on the client, the decoder on verified workers. Synthetic images only.",
+ "started": "2026-11-21T16:36:03.780Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "describe-checkerboard",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 15352,
+     "first_delta_ms": null,
+     "completion_tokens": 32,
+     "tok_per_s": 2.08,
+     "finish": "length",
+     "answer": "\" The image is a grid of squares, each square containing a different color. The squares are arranged in a grid pattern, with each square having a different color.\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-b2ae88cd51dd55cf",
+      "receipts_rejected": 0,
+      "receipts_verified": 6129,
+      "round_trips": 2043,
+      "verified": true,
+      "wall_s": 15.055252189,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 14300,
+     "first_delta_ms": null,
+     "completion_tokens": 32,
+     "tok_per_s": 2.24,
+     "finish": "length",
+     "answer": "\" The image is a grid of squares, each square containing a different color. The squares are arranged in a grid pattern, with each square having a different color.\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-34d965f5d4ce49f2",
+      "receipts_rejected": 0,
+      "receipts_verified": 6129,
+      "round_trips": 2043,
+      "verified": true,
+      "wall_s": 14.217936638,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 14300,
+    "p90": 15352
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 12258
+  },
+  {
+   "id": "color-object",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 13060,
+     "first_delta_ms": null,
+     "completion_tokens": 9,
+     "tok_per_s": 0.69,
+     "finish": "stop",
+     "answer": "\"{\\\"main_color\\\":\\\"red\\\"}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-0d9fd88312b57017",
+      "receipts_rejected": 0,
+      "receipts_verified": 2037,
+      "round_trips": 679,
+      "verified": true,
+      "wall_s": 12.933945398,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "contains": {
+     "ok": true,
+     "detail": "red"
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 13060,
+    "p90": 13060
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2037
+  },
+  {
+   "id": "shape-decision",
+   "kind": "decision",
+   "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 12055,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 0.5,
+     "answer": "{\"decision\":\"circle\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-2bc4add75a8ddc99",
+      "receipts_rejected": 0,
+      "receipts_verified": 1479,
+      "round_trips": 493,
+      "verified": true,
+      "wall_s": 11.971491119,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "decision": {
+     "ok": true,
+     "detail": "circle"
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 12055,
+    "p90": 12055
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1479
+  }
+ ],
+ "finished": "2026-11-21T16:36:58.564Z",
+ "failures": 0
+}

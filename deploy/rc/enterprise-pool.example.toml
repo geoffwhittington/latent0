@@ -1,0 +1,20 @@
+# Latent0 Enterprise Federated Compute Pool Configuration Example (`v1.0.0-rc1`)
+[pool]
+pool_id = "acme-eu-confidential"
+org_id = "org-acme"
+policy = "private_org_only"          # private_org_only | shared_federation | public_external_allowed
+allowed_regions = ["eu-west", "eu-central"]
+default_security_mode = "single_worker_fhe"
+allow_silent_downgrade = false       # Non-negotiable invariant!
+
+[quotas]
+max_concurrent_jobs = 64
+priority_tier = 1
+credit_budget_monthly = 1000000
+
+[security]
+min_quantum_core_svp_bits = 128
+require_signed_shard_v4 = true       # Enforces L0SHRD04 Ed25519 + SHA-256 verification
+enable_fhe_canary_checks = true
+enable_hash_chained_audit_log = true
+audit_log_path = "/var/log/latent0/enterprise-audit-chain.jsonl"

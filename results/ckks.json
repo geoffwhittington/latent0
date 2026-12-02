@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "ciphertext_bytes": 262243,
+      "client_decrypt_ms": 2.027533,
+      "client_encrypt_ms": 3.080353,
+      "client_keygen_ms": 872.5341920000001,
+      "errors": {
+        "max_abs_err_vs_f32_plaintext": 4.446603011132311e-6,
+        "max_abs_err_vs_f64": 1.013476099709365e-6,
+        "max_rel_err_vs_f64": 1.2226749874317982e-7,
+        "mean_abs_err_vs_f64": 2.4637720273093435e-7,
+        "output_max_abs": 8.289006564517601
+      },
+      "input_file_bytes": 65283186,
+      "output_file_bytes": 262620,
+      "plaintext_matvec_ms": 0.40705125000000003,
+      "prompt": "The capital of Finland is",
+      "rotation_key_bytes": 65019214,
+      "rotation_keys": 62,
+      "server_key_prepare_ms": 542.3819880000001,
+      "server_matrix_encode_ms": 171.285001,
+      "server_matvec_ms": 738.995395,
+      "server_total_ms": 1683.605094,
+      "tokens": 5
+    },
+    {
+      "ciphertext_bytes": 262243,
+      "client_decrypt_ms": 1.98759,
+      "client_encrypt_ms": 2.148666,
+      "client_keygen_ms": 848.8029369999999,
+      "errors": {
+        "max_abs_err_vs_f32_plaintext": 3.7990621466477137e-6,
+        "max_abs_err_vs_f64": 9.532830325120756e-7,
+        "max_rel_err_vs_f64": 1.4149755006458316e-7,
+        "mean_abs_err_vs_f64": 2.2908628453194097e-7,
+        "output_max_abs": 6.737099208268782
+      },
+      "input_file_bytes": 65283186,
+      "output_file_bytes": 262620,
+      "plaintext_matvec_ms": 0.39821180999999994,
+      "prompt": "Explain why the sky appears blue.",
+      "rotation_key_bytes": 65019214,
+      "rotation_keys": 62,
+      "server_key_prepare_ms": 522.705674,
+      "server_matrix_encode_ms": 191.232329,
+      "server_matvec_ms": 734.250882,
+      "server_total_ms": 1678.3566859999999,
+      "tokens": 7
+    },
+    {
+      "ciphertext_bytes": 262243,
+      "client_decrypt_ms": 2.056291,
+      "client_encrypt_ms": 2.129026,
+      "client_keygen_ms": 822.9865090000001,
+      "errors": {
+        "max_abs_err_vs_f32_plaintext": 3.79875234557403e-6,
+        "max_abs_err_vs_f64": 9.534839245581295e-7,
+        "max_rel_err_vs_f64": 1.4152736883967367e-7,
+        "mean_abs_err_vs_f64": 2.291514224960237e-7,
+        "output_max_abs": 6.737099208268782
+      },
+      "input_file_bytes": 65283186,
+      "output_file_bytes": 262620,
+      "plaintext_matvec_ms": 0.40001157,
+      "prompt": "A customer has a balance of 85000 euros.",
+      "rotation_key_bytes": 65019214,
+      "rotation_keys": 62,
+      "server_key_prepare_ms": 487.678744,
+      "server_matrix_encode_ms": 173.39821899999998,
+      "server_matvec_ms": 729.753198,
+      "server_total_ms": 1618.277288,
+      "tokens": 14
+    }
+  ],
+  "layer": "model.layers.0.self_attn.q_proj (input_layernorm gain folded in)",
+  "parameters": {
+    "backend": "poulpy NTT4x30Portable (single-threaded, no AVX)",
+    "base2k": 52,
+    "key_aux_bits": 65,
+    "log2_q": 104,
+    "log_delta": 40,
+    "matrix_log_p": 30,
+    "period": 1024,
+    "ring_degree": 8192,
+    "secret": "uniform ternary (p_nonzero = 2/3)",
+    "slots": 4096
+  }
+}

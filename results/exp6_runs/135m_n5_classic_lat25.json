@@ -1,0 +1,119 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.010382334439782426,
+      "mean_abs_logit_err": 0.0037089833093720457,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.0091623303196684,
+      "mean_abs_logit_err": 0.002721895239925646,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.008648751132568577,
+      "mean_abs_logit_err": 0.003074341126214445,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.007014386355876923,
+      "mean_abs_logit_err": 0.0011703304340072347,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.\n\n",
+  "generated": " Helsinki.\n\n",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 27961800,
+    "bytes_up": 18023896,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.19621357099999975,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 0.031201391999999988,
+    "generated_tokens": 4,
+    "per_generated_token_wall_s": [
+      4.270377713,
+      4.278013996,
+      4.278235434
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 5.647423299,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 248,
+    "secret_sharing": {
+      "bad_frames": 0,
+      "bytes_down": 27961800,
+      "bytes_down_wire": 27961800,
+      "bytes_up": 18023896,
+      "cheaters_identified": [],
+      "client_share_s": 0.19621357099999975,
+      "compact_bits_sum": 12877,
+      "compact_rounds": 248,
+      "escalations": 0,
+      "freivalds_check_s": 0.018361532999999985,
+      "freivalds_setup_s": 3.482873519,
+      "late_responses_ignored": 0,
+      "links_encrypted": true,
+      "load_wall_s": 7.204151239,
+      "loads": 1,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 5,
+      "party_compute_max_s": 5.021999390000003,
+      "party_compute_sum_s": 13.688056832,
+      "rounds": 248,
+      "rounds_recovered": 0,
+      "shard_ranges": [
+        [
+          0,
+          31
+        ]
+      ],
+      "shards": 1,
+      "simulated_latency_s": 12.400000000000041,
+      "threshold": 2,
+      "verified": null,
+      "worker_rss_bytes": [
+        562249728,
+        562012160,
+        561954816,
+        562147328,
+        562159616
+      ]
+    },
+    "server_compute_s": 18.440442090000005,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "shard_ranges": [],
+    "shard_rss_bytes": [],
+    "wall_s": 31.421073664,
+    "worker_compute_critical_path_s": 5.021999390000003,
+    "worker_compute_sum_s": 13.688056832,
+    "worker_stats": {},
+    "workers": 5
+  }
+}

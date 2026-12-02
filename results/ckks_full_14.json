@@ -1,0 +1,38 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " The",
+      "encrypted_top1": " The",
+      "max_abs_logit_err": 0.00009048700394487241,
+      "mean_abs_logit_err": 0.00005014132331112456,
+      "position": 13,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "A customer has a balance of 85000 euros. The",
+  "generated": " The",
+  "prompt": "A customer has a balance of 85000 euros.",
+  "stats": {
+    "bytes_down": 673345008,
+    "bytes_up": 615991757,
+    "client_crypto_s": 6.610579349000002,
+    "client_keygen_s": 1.55869309,
+    "client_plain_s": 0.017137601,
+    "generated_tokens": 1,
+    "per_generated_token_wall_s": [],
+    "prefill_wall_s": 401.288553664,
+    "prompt_tokens": 14,
+    "rotation_key_bytes": 65019214,
+    "rotation_keys": 62,
+    "round_trips": 121,
+    "server_compute_s": 393.89594038800027,
+    "server_ready": {
+      "encode_s": 17.065015306,
+      "key_prepare_s": 0.318836061,
+      "matrices": 121,
+      "rss_bytes": 10757844992
+    },
+    "wall_s": 423.38561777
+  }
+}

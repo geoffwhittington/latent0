@@ -1,0 +1,16 @@
+{
+  "name": "vision-smoke",
+  "goal": "Private image understanding: the vision tower runs on the client, the decoder on verified workers. Synthetic images only.",
+  "models": ["HuggingFaceTB/SmolVLM-256M-Instruct"],
+  "stack": {"workers": 3, "mem_mib": 2048, "threads": 1},
+  "defaults": {"repeat": 1, "compare_plaintext": false, "max_tokens": 32},
+  "cases": [
+    {"id": "describe-checkerboard", "kind": "chat", "image": "synthetic:checkerboard", "prompt": "Describe this image briefly.", "repeat": 2,
+     "expect": {"receipts_rejected": 0, "deterministic": true}},
+    {"id": "color-object", "kind": "chat", "image": "synthetic:red", "prompt": "What is the main color?", "max_tokens": 48,
+     "response_format": {"type": "json_schema", "json_schema": {"name": "c", "schema": {"type": "object", "properties": {"main_color": {"enum": ["red", "green", "blue", "black", "white", "other"]}}, "required": ["main_color"]}}},
+     "expect": {"contains": "red"}},
+    {"id": "shape-decision", "kind": "decision", "image": "synthetic:circle", "input": "Which shape is in the image?", "options": ["circle", "square", "triangle"],
+     "expect": {"decision": "circle"}}
+  ]
+}

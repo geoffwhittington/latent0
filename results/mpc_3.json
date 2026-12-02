@@ -1,0 +1,26 @@
+{
+  "parties": 3,
+  "field": "F_p, p = 2^61 - 1",
+  "fixed_point": "x: 2^16, W: 2^16, y = Wx: 2^32, z = y ⊙ x: 2^48",
+  "prompt": "The capital of Finland is",
+  "linear_max_abs_err": 0.00036412035416510946,
+  "linear_max_abs_err_vs_ckks_note": "fixed-point rounding of x and W at 2^-16",
+  "product_max_abs_err": 0.0006229447929231302,
+  "overflow_bound_bits_linear": 35.964484329783055,
+  "overflow_bound_bits_product": 51.41473001973479,
+  "party_linear_s": [
+    0.000838417,
+    0.000785362,
+    0.001044812
+  ],
+  "wall_s": 0.001945815,
+  "bytes_per_party_in": 67524,
+  "bytes_per_party_out": 45030,
+  "rounds": 2,
+  "share_uniformity_mean": [
+    0.5013648873886193,
+    0.5193737211359866,
+    0.5087752803642821
+  ],
+  "share_input_correlation": -0.06060967416672178
+}

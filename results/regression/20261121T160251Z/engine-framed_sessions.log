@@ -1,0 +1,9 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 0.47s
+     Running tests/framed_sessions.rs (target/release/build/latent0-engine/35626f1e22af7b0a/out/framed_sessions-35626f1e22af7b0a)
+
+running 1 test
+test empty_and_aborted_sessions_are_acknowledged_and_the_host_survives ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

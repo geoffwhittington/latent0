@@ -1,0 +1,85 @@
+warning: unused import: `bail`
+  --> crates/latent0-gpu/src/lib.rs:23:31
+   |
+23 | use anyhow::{Context, Result, bail, ensure};
+   |                               ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `bail` and `ensure`
+  --> crates/latent0-engine/src/cli.rs:18:31
+   |
+18 | use anyhow::{Context, Result, bail, ensure};
+   |                               ^^^^  ^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Deserialize` and `Serialize`
+  --> crates/latent0-engine/src/cli.rs:51:13
+   |
+51 | use serde::{Deserialize, Serialize};
+   |             ^^^^^^^^^^^  ^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+  --> crates/latent0-engine/src/cli.rs:52:5
+   |
+52 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Write`
+  --> crates/latent0-engine/src/cli.rs:53:21
+   |
+53 | use std::io::{Read, Write};
+   |                     ^^^^^
+
+warning: unused import: `Read`
+  --> crates/latent0-engine/src/cli.rs:53:15
+   |
+53 | use std::io::{Read, Write};
+   |               ^^^^
+
+[   51s] code: Write a Python function that returns the factorial of n.
+[   75s] code: Write a JavaScript function that reverses a string.
+[   87s] code: Fix the bug: def add(a, b): return a - b
+[  120s] code: Write a SQL query that counts users per country.
+[  284s] code: Explain what this does: [x * 2 for x in range(10) if x % 2 == 0]
+[  404s] code: Write a Rust function that checks whether a number is prime.
+[  556s] code: Write a bash command that counts lines in all .txt files.
+[  701s] code: What is the time complexity of binary search and why?
+[  803s] reasoning: If a train travels 60 km in 45 minutes, what is its speed in km/h? Think step by step.
+[  837s] reasoning: Alice is older than Bob. Bob is older than Carol. Who is the youngest? Explain.
+[  919s] reasoning: A shirt costs $20 after a 20% discount. What was the original price?
+[  983s] reasoning: What is 17 times 23? Show your work.
+[ 1040s] reasoning: If all cats are animals and some animals are black, are all cats black? Explain.
+[ 1053s] reasoning: I have 3 apples, eat one, then buy 5 more. How many apples do I have?
+[ 1124s] reasoning: Which is larger: 2 to the power 10 or 10 to the power 3? Explain.
+[ 1163s] reasoning: Sort these numbers from smallest to largest: 42, 7, 19, 3, 25.
+[ 1215s] general: What is the capital of Australia?
+[ 1261s] general: Explain photosynthesis in two sentences.
+[ 1305s] general: Give three tips for better sleep.
+[ 1352s] general: What causes the seasons on Earth?
+[ 1395s] general: Translate 'good morning' into French and German.
+[ 1422s] general: Summarize the plot of Romeo and Juliet in one sentence.
+[ 1428s] general: What is the difference between weather and climate?
+[ 1461s] general: Name the planets of the solar system in order.
+margin exact       all: exact 100.0%  agreement 100.0%  tokens/pass 3.00  overrides 0.0
+margin exact      code: exact 100.0%  agreement 100.0%  tokens/pass 3.10  overrides 0.0
+margin exact reasoning: exact 100.0%  agreement 100.0%  tokens/pass 2.99  overrides 0.0
+margin exact   general: exact 100.0%  agreement 100.0%  tokens/pass 2.93  overrides 0.0
+margin   0.9       all: exact  95.8%  agreement  96.2%  tokens/pass 3.01  overrides 1.0
+margin   0.9      code: exact 100.0%  agreement 100.0%  tokens/pass 3.10  overrides 0.0
+margin   0.9 reasoning: exact 100.0%  agreement 100.0%  tokens/pass 2.99  overrides 0.0
+margin   0.9   general: exact  87.5%  agreement  88.5%  tokens/pass 2.95  overrides 1.0
+margin   0.7       all: exact  75.0%  agreement  84.4%  tokens/pass 3.10  overrides 10.0
+margin   0.7      code: exact  75.0%  agreement  87.8%  tokens/pass 3.20  overrides 2.0
+margin   0.7 reasoning: exact  87.5%  agreement  91.1%  tokens/pass 3.05  overrides 2.0
+margin   0.7   general: exact  62.5%  agreement  74.2%  tokens/pass 3.07  overrides 6.0
+margin   0.5       all: exact  50.0%  agreement  69.5%  tokens/pass 3.19  overrides 19.0
+margin   0.5      code: exact  50.0%  agreement  77.9%  tokens/pass 3.33  overrides 5.0
+margin   0.5 reasoning: exact  50.0%  agreement  67.4%  tokens/pass 3.11  overrides 7.0
+margin   0.5   general: exact  50.0%  agreement  63.2%  tokens/pass 3.13  overrides 7.0
+margin   0.3       all: exact  25.0%  agreement  49.2%  tokens/pass 3.29  overrides 41.0
+margin   0.3      code: exact  25.0%  agreement  54.8%  tokens/pass 3.48  overrides 13.0
+margin   0.3 reasoning: exact  25.0%  agreement  53.1%  tokens/pass 3.19  overrides 14.0
+margin   0.3   general: exact  25.0%  agreement  39.8%  tokens/pass 3.19  overrides 14.0
+wrote results/cascade_runs/smollm2-360m-k3.json

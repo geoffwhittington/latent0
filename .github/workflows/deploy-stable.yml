@@ -1,0 +1,363 @@
+name: Deploy to Stable Production
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Release workflow run ID (leave blank to deploy latest successful main release)"
+        required: false
+        default: ""
+      machine_type:
+        description: "GCE machine type (defaults to vars.STABLE_VM_MACHINE_TYPE or e2-small; resizes existing VM if changed)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: deploy-stable
+  cancel-in-progress: false
+
+jobs:
+  deploy-stable:
+    name: Create or Update Stable VM, Static IP & GCS Registry CDN
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        env:
+          HAS_WIF: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER != '' }}
+          HAS_SA: ${{ secrets.GCP_DEPLOY_SA_EMAIL != '' }}
+        run: |
+          missing=()
+          [[ "$HAS_WIF" == "true" ]] || missing+=(GCP_WORKLOAD_IDENTITY_PROVIDER)
+          [[ "$HAS_SA" == "true" ]] || missing+=(GCP_DEPLOY_SA_EMAIL)
+          if (( ${#missing[@]} > 0 )); then
+            echo "ERROR: Missing required GitHub secret(s): ${missing[*]}" >&2
+            exit 1
+          fi
+
+      - name: Resolve release workflow run ID
+        id: resolve
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          if [[ -n "$INPUT_RUN_ID" ]]; then
+            RUN_ID="$INPUT_RUN_ID"
+          else
+            RUN_ID="$(gh api "repos/${{ github.repository }}/actions/workflows/release.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')"
+          fi
+          if [[ -z "$RUN_ID" ]]; then
+            echo "ERROR: Could not find a successful Build Release Bundle (main) run. Push to main or run release.yml first." >&2
+            exit 1
+          fi
+          echo "Using release run ID: $RUN_ID"
+          echo "run_id=${RUN_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Download approved release artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: latent0-release-latest
+          run-id: ${{ steps.resolve.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: release-artifact
+
+      - name: Verify release tarball integrity
+        id: artifact
+        run: |
+          TARBALL="$(find release-artifact -maxdepth 1 -name 'latent0-*.tar.gz' | head -n1)"
+          if [[ -z "$TARBALL" || ! -f "$TARBALL" ]]; then
+            echo "ERROR: No latent0-*.tar.gz found in release-artifact/" >&2
+            ls -la release-artifact >&2 || true
+            exit 1
+          fi
+          TARBALL_NAME="$(basename "$TARBALL")"
+          DIST_NAME="${TARBALL_NAME%.tar.gz}"
+          SIG_FILE="${TARBALL}.signature.txt"
+          if [[ -f "$SIG_FILE" ]]; then
+            expected_sha="$(sed -n 's/^sha256=//p' "$SIG_FILE" | head -n1)"
+            actual_sha="$(sha256sum "$TARBALL" | awk '{print $1}')"
+            if [[ -n "$expected_sha" && "$expected_sha" != "$actual_sha" ]]; then
+              echo "ERROR: Tarball SHA-256 mismatch (expected $expected_sha, got $actual_sha)" >&2
+              exit 1
+            fi
+          fi
+          echo "tarball_path=${TARBALL}" >> "$GITHUB_OUTPUT"
+          echo "tarball_name=${TARBALL_NAME}" >> "$GITHUB_OUTPUT"
+          echo "dist_name=${DIST_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Verified ${TARBALL_NAME} (dist=${DIST_NAME})"
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOY_SA_EMAIL }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+
+      - name: Ensure static IP, firewall rules, registry bucket, and stable VM exist
+        id: infra
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          STABLE_VM: ${{ vars.STABLE_VM_NAME || 'latent0-stable' }}
+          MACHINE_TYPE: ${{ inputs.machine_type || vars.STABLE_VM_MACHINE_TYPE || 'e2-small' }}
+          DISK_SIZE_GB: ${{ vars.STABLE_DISK_SIZE_GB || '50' }}
+          STATIC_IP_NAME: ${{ vars.STABLE_STATIC_IP_NAME || 'latent0-stable-ip' }}
+          GCP_STABLE_VM_SA: ${{ vars.GCP_STABLE_VM_SA || '' }}
+          REGISTRY_BUCKET: ${{ vars.LATENT0_REGISTRY_BUCKET || 'gs://latent0-registry' }}
+        run: |
+          set -euo pipefail
+          GCP_REGION="${GCP_ZONE%-*}"
+          BUCKET_URI="gs://${REGISTRY_BUCKET#gs://}"
+          BUCKET_URI="${BUCKET_URI%/}"
+
+          echo "==> Ensuring regional static IP ${STATIC_IP_NAME} in ${GCP_REGION}"
+          if ! gcloud compute addresses describe "$STATIC_IP_NAME" \
+                --project="$GCP_PROJECT_ID" --region="$GCP_REGION" >/dev/null 2>&1; then
+            gcloud compute addresses create "$STATIC_IP_NAME" \
+              --project="$GCP_PROJECT_ID" --region="$GCP_REGION" --quiet
+          fi
+          STATIC_IP="$(gcloud compute addresses describe "$STATIC_IP_NAME" \
+            --project="$GCP_PROJECT_ID" --region="$GCP_REGION" --format='value(address)')"
+          echo "Reserved static IP: ${STATIC_IP}"
+
+          echo "==> Ensuring firewall rules for tag latent0-stable"
+          if ! gcloud compute firewall-rules describe latent0-allow-web \
+                --project="$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud compute firewall-rules create latent0-allow-web \
+              --project="$GCP_PROJECT_ID" \
+              --direction=INGRESS --action=ALLOW \
+              --rules=tcp:80,tcp:443 \
+              --source-ranges=0.0.0.0/0 \
+              --target-tags=latent0-stable \
+              --description="Allow HTTP/HTTPS to Latent0 stable Caddy" \
+              --quiet
+          fi
+          if ! gcloud compute firewall-rules describe latent0-allow-iap-ssh \
+                --project="$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud compute firewall-rules create latent0-allow-iap-ssh \
+              --project="$GCP_PROJECT_ID" \
+              --direction=INGRESS --action=ALLOW \
+              --rules=tcp:22 \
+              --source-ranges=35.235.240.0/20 \
+              --target-tags=latent0-stable \
+              --description="Allow IAP tunnel SSH to Latent0 stable VM" \
+              --quiet
+          fi
+
+          echo "==> Checking GCS registry bucket ${BUCKET_URI}"
+          if gcloud storage buckets describe "$BUCKET_URI" --project="$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            echo "Registry bucket ${BUCKET_URI} exists."
+          else
+            if gcloud storage buckets create "$BUCKET_URI" \
+                 --project="$GCP_PROJECT_ID" \
+                 --location="$GCP_REGION" \
+                 --uniform-bucket-level-access \
+                 --quiet 2>/dev/null; then
+              gcloud storage buckets add-iam-policy-binding "$BUCKET_URI" \
+                --member=allUsers --role=roles/storage.objectViewer --quiet || true
+              echo "Created public-read registry bucket ${BUCKET_URI} in ${GCP_REGION}."
+            else
+              echo "::warning::Could not verify/create ${BUCKET_URI} (ensure it exists with public objectViewer or grant storage.admin to deploy SA)."
+            fi
+          fi
+
+          echo "==> Ensuring VM ${STABLE_VM} exists in ${GCP_ZONE}"
+          if ! gcloud compute instances describe "$STABLE_VM" \
+                --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" >/dev/null 2>&1; then
+            sa_flags=()
+            if [[ -n "$GCP_STABLE_VM_SA" ]]; then
+              sa_flags+=(--service-account="$GCP_STABLE_VM_SA")
+            fi
+            echo "Creating new VM ${STABLE_VM} (${MACHINE_TYPE}, ${DISK_SIZE_GB}GB pd-balanced, IP ${STATIC_IP})..."
+            gcloud compute instances create "$STABLE_VM" \
+              --project="$GCP_PROJECT_ID" \
+              --zone="$GCP_ZONE" \
+              --machine-type="$MACHINE_TYPE" \
+              --boot-disk-size="${DISK_SIZE_GB}GB" \
+              --boot-disk-type=pd-balanced \
+              --image-family=ubuntu-2404-lts-amd64 \
+              --image-project=ubuntu-os-cloud \
+              --address="$STATIC_IP" \
+              --scopes=storage-ro \
+              --tags=latent0-stable \
+              --labels=latent0-role=stable \
+              "${sa_flags[@]}" \
+              --quiet
+            VM_ACTION="created"
+          else
+            status="$(gcloud compute instances describe "$STABLE_VM" \
+              --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" --format='value(status)')"
+            current_type="$(gcloud compute instances describe "$STABLE_VM" \
+              --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" --format='value(machineType.basename())')"
+            echo "VM ${STABLE_VM} already exists (status=${status}, machine_type=${current_type})."
+            if [[ "$current_type" != "$MACHINE_TYPE" ]]; then
+              echo "Resizing VM ${STABLE_VM}: ${current_type} -> ${MACHINE_TYPE}..."
+              if [[ "$status" == "RUNNING" ]]; then
+                gcloud compute instances stop "$STABLE_VM" \
+                  --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" --quiet
+              fi
+              gcloud compute instances set-machine-type "$STABLE_VM" \
+                --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" \
+                --machine-type="$MACHINE_TYPE" --quiet
+              gcloud compute instances start "$STABLE_VM" \
+                --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" --quiet
+              VM_ACTION="resized (${current_type}->${MACHINE_TYPE}) & updated"
+            else
+              if [[ "$status" != "RUNNING" ]]; then
+                echo "Starting stopped VM ${STABLE_VM}..."
+                gcloud compute instances start "$STABLE_VM" \
+                  --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" --quiet
+              fi
+              VM_ACTION="updated"
+            fi
+            # Ensure network tag is attached so HTTP/HTTPS and IAP SSH rules apply
+            gcloud compute instances add-tags "$STABLE_VM" \
+              --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" \
+              --tags=latent0-stable --quiet >/dev/null 2>&1 || true
+          fi
+
+          VM_IP="$(gcloud compute instances describe "$STABLE_VM" \
+            --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" \
+            --format='value(networkInterfaces[0].accessConfigs[0].natIP)')"
+          if [[ -z "$VM_IP" ]]; then
+            echo "ERROR: VM ${STABLE_VM} has no external IPv4 address." >&2
+            exit 1
+          fi
+          if [[ "$VM_IP" != "$STATIC_IP" ]]; then
+            echo "::warning::VM ${STABLE_VM} external IP (${VM_IP}) differs from reserved static IP (${STATIC_IP})."
+          fi
+
+          ACTUAL_TYPE="$(gcloud compute instances describe "$STABLE_VM" \
+            --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" \
+            --format='value(machineType.basename())')"
+
+          echo "vm_ip=${VM_IP}" >> "$GITHUB_OUTPUT"
+          echo "vm_action=${VM_ACTION}" >> "$GITHUB_OUTPUT"
+          echo "machine_type=${ACTUAL_TYPE}" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for VM SSH readiness over IAP
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          STABLE_VM: ${{ vars.STABLE_VM_NAME || 'latent0-stable' }}
+        run: |
+          for attempt in $(seq 1 36); do
+            if gcloud compute ssh "$STABLE_VM" --tunnel-through-iap \
+                 --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" \
+                 --quiet --command="true" >/dev/null 2>&1; then
+              echo "SSH ready on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Waiting for SSH on ${STABLE_VM} (attempt ${attempt}/36)..."
+            sleep 5
+          done
+          echo "ERROR: Timed out waiting for IAP SSH on ${STABLE_VM}." >&2
+          exit 1
+
+      - name: Upload release and run idempotent bootstrap/update on VM
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID || 'latent0' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          STABLE_VM: ${{ vars.STABLE_VM_NAME || 'latent0-stable' }}
+          TARBALL_PATH: ${{ steps.artifact.outputs.tarball_path }}
+          TARBALL_NAME: ${{ steps.artifact.outputs.tarball_name }}
+          DIST_NAME: ${{ steps.artifact.outputs.dist_name }}
+          LATENT0_WEB_HOST: ${{ vars.LATENT0_WEB_HOST || 'latent0.com' }}
+          LATENT0_API_HOST: ${{ vars.LATENT0_API_HOST || 'api.latent0.com' }}
+          LATENT0_COORD_HOST: ${{ vars.LATENT0_COORD_HOST || 'coord.latent0.com' }}
+          LATENT0_CDN_HOST: ${{ vars.LATENT0_CDN_HOST || 'registry.latent0.com' }}
+          LATENT0_REGISTRY_BUCKET: ${{ vars.LATENT0_REGISTRY_BUCKET || 'gs://latent0-registry' }}
+          LATENT0_API_PREWARM: ${{ vars.LATENT0_API_PREWARM || '0' }}
+          LATENT0_SIGNUP_GRANT_CREDITS: ${{ vars.LATENT0_SIGNUP_GRANT_CREDITS || '10000' }}
+          LATENT0_ADMIN_USER_IDS: ${{ vars.LATENT0_ADMIN_USER_IDS || '' }}
+          LATENT0_TURNSTILE_SITE_KEY: ${{ vars.LATENT0_TURNSTILE_SITE_KEY || secrets.LATENT0_TURNSTILE_SITE_KEY || '' }}
+          LATENT0_TURNSTILE_SECRET_KEY: ${{ secrets.LATENT0_TURNSTILE_SECRET_KEY || '' }}
+          LATENT0_TURNSTILE_ALLOWED_HOSTNAMES: ${{ vars.LATENT0_TURNSTILE_ALLOWED_HOSTNAMES || '' }}
+        run: |
+          set -euo pipefail
+          REMOTE_SCRIPT="/tmp/deploy-on-vm-${GITHUB_RUN_ID}.sh"
+          LOCAL_TS_ENV="$(mktemp)"
+          REMOTE_TS_ENV="/tmp/turnstile-${GITHUB_RUN_ID}.env"
+          trap 'rm -f "$LOCAL_TS_ENV"' EXIT
+          chmod 0600 "$LOCAL_TS_ENV"
+          : > "$LOCAL_TS_ENV"
+          if [[ -n "$LATENT0_TURNSTILE_SITE_KEY" ]]; then
+            printf 'LATENT0_TURNSTILE_SITE_KEY=%s\n' "$LATENT0_TURNSTILE_SITE_KEY" >> "$LOCAL_TS_ENV"
+          fi
+          if [[ -n "$LATENT0_TURNSTILE_SECRET_KEY" ]]; then
+            printf 'LATENT0_TURNSTILE_SECRET_KEY=%s\n' "$LATENT0_TURNSTILE_SECRET_KEY" >> "$LOCAL_TS_ENV"
+          fi
+          if [[ -n "$LATENT0_TURNSTILE_ALLOWED_HOSTNAMES" ]]; then
+            printf 'LATENT0_TURNSTILE_ALLOWED_HOSTNAMES=%s\n' "$LATENT0_TURNSTILE_ALLOWED_HOSTNAMES" >> "$LOCAL_TS_ENV"
+          fi
+
+          gcloud compute scp --tunnel-through-iap --quiet \
+            "$TARBALL_PATH" "${STABLE_VM}:/tmp/${TARBALL_NAME}" \
+            --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE"
+          gcloud compute scp --tunnel-through-iap --quiet \
+            deploy/deploy-on-vm.sh "${STABLE_VM}:${REMOTE_SCRIPT}" \
+            --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE"
+          if [[ -s "$LOCAL_TS_ENV" ]]; then
+            gcloud compute scp --tunnel-through-iap --quiet \
+              "$LOCAL_TS_ENV" "${STABLE_VM}:${REMOTE_TS_ENV}" \
+              --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE"
+          fi
+
+          gcloud compute ssh "$STABLE_VM" --tunnel-through-iap --quiet \
+            --project="$GCP_PROJECT_ID" --zone="$GCP_ZONE" \
+            --command="trap 'rm -f ${REMOTE_SCRIPT} ${REMOTE_TS_ENV}' EXIT; chmod 0600 '${REMOTE_TS_ENV}' 2>/dev/null || true; sudo env \
+              TARBALL_PATH='/tmp/${TARBALL_NAME}' \
+              DIST_NAME='${DIST_NAME}' \
+              LATENT0_WEB_HOST='${LATENT0_WEB_HOST}' \
+              LATENT0_API_HOST='${LATENT0_API_HOST}' \
+              LATENT0_COORD_HOST='${LATENT0_COORD_HOST}' \
+              LATENT0_CDN_HOST='${LATENT0_CDN_HOST}' \
+              LATENT0_REGISTRY_BUCKET='${LATENT0_REGISTRY_BUCKET}' \
+              LATENT0_API_PREWARM='${LATENT0_API_PREWARM}' \
+              LATENT0_SIGNUP_GRANT_CREDITS='${LATENT0_SIGNUP_GRANT_CREDITS}' \
+              LATENT0_ADMIN_USER_IDS='${LATENT0_ADMIN_USER_IDS}' \
+              TURNSTILE_ENV_FILE='${REMOTE_TS_ENV}' \
+              bash '${REMOTE_SCRIPT}'"
+
+      - name: Write deployment summary
+        env:
+          DIST_NAME: ${{ steps.artifact.outputs.dist_name }}
+          RUN_ID: ${{ steps.resolve.outputs.run_id }}
+          STABLE_VM: ${{ vars.STABLE_VM_NAME || 'latent0-stable' }}
+          GCP_ZONE: ${{ vars.GCP_ZONE || 'europe-west1-b' }}
+          VM_ACTION: ${{ steps.infra.outputs.vm_action }}
+          VM_IP: ${{ steps.infra.outputs.vm_ip }}
+          MACHINE_TYPE: ${{ steps.infra.outputs.machine_type }}
+          WEB_HOST: ${{ vars.LATENT0_WEB_HOST || 'latent0.com' }}
+          API_HOST: ${{ vars.LATENT0_API_HOST || 'api.latent0.com' }}
+          COORD_HOST: ${{ vars.LATENT0_COORD_HOST || 'coord.latent0.com' }}
+          CDN_HOST: ${{ vars.LATENT0_CDN_HOST || 'registry.latent0.com' }}
+          REGISTRY_BUCKET: ${{ vars.LATENT0_REGISTRY_BUCKET || 'gs://latent0-registry' }}
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<EOF
+          ### Latent0 Stable Deployment
+
+          - **Release:** \`${DIST_NAME}\` (from release run \`${RUN_ID}\`)
+          - **VM:** \`${STABLE_VM}\` (\`${VM_ACTION}\`, \`${MACHINE_TYPE}\` in \`${GCP_ZONE}\`)
+          - **Static IP:** \`${VM_IP}\`
+          - **Registry Bucket:** \`${REGISTRY_BUCKET}\` (served via \`https://${CDN_HOST}\`)
+
+          #### Cloudflare DNS \`A\` records
+          | Type | Name | Target | Proxy |
+          |---|---|---|---|
+          | \`A\` | \`${WEB_HOST}\` | \`${VM_IP}\` | DNS only *(recommended for Caddy ACME)* |
+          | \`A\` | \`${API_HOST}\` | \`${VM_IP}\` | DNS only |
+          | \`A\` | \`${COORD_HOST}\` | \`${VM_IP}\` | **DNS only** *(direct WS relays)* |
+          | \`A\` | \`${CDN_HOST}\` | \`${VM_IP}\` | DNS only *(or Proxied after ACME cert issued to cache immutable \`/shards/*\`)* |
+          EOF

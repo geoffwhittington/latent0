@@ -1,0 +1,75 @@
+[package]
+name = "latent0-engine"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 private-inference engine: secret-sharing tier (client, party host, verification) and the optional CKKS experiments"
+
+
+[features]
+# CKKS (experiments 2 and 4) needs nightly Rust (poulpy uses f128). The secret-sharing
+# product tier builds on stable without it: `--no-default-features`.
+default = []
+ckks = ["dep:poulpy-ckks", "dep:poulpy-blas", "dep:poulpy-core", "dep:poulpy-hal", "dep:poulpy-cpu-portable", "dep:poulpy-cpu-avx"]
+
+[dependencies]
+anyhow = "1"
+latent0 = { path = "../latent0-research" }
+latent0-field = { path = "../latent0-field" }
+latent0-client = { path = "../latent0-client" }
+latent0-proto = { path = "../latent0-proto" }
+latent0-kernel = { path = "../latent0-kernel" }
+latent0-gpu = { path = "../latent0-gpu" }
+latent0-registry = { path = "../latent0-registry" }
+latent0-verify = { path = "../latent0-verify" }
+latent0-worker = { path = "../latent0-worker" }
+latent0-sysinfo = { path = "../latent0-sysinfo" }
+hf-hub = { version = "0.4", default-features = false, features = ["ureq", "rustls-tls"] }
+candle-core = "0.11.1"
+poulpy-ckks = { version = "0.10", features = ["test-utils"] , optional = true }
+poulpy-blas = { version = "0.10", optional = true }
+poulpy-core = { version = "0.10", optional = true }
+poulpy-hal = { version = "0.10", optional = true }
+poulpy-cpu-portable = { version = "0.10", features = ["enable-blas"] , optional = true }
+poulpy-cpu-avx = { version = "0.10", features = ["enable-avx", "enable-blas", "enable-rayon"] , optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+libc = "0.2"
+rayon = "1"
+clap = { version = "4", features = ["derive"] }
+rand = "0.10"
+rand_chacha = "0.10"
+zeroize = "1"
+snow = { version = "0.9", features = ["ring-accelerated"] }
+blake3 = "1"
+ed25519-dalek = "2.2"
+memmap2 = "0.9"
+ureq = "2"
+ring = "0.17"
+base64 = "0.22"
+
+
+[[bin]]
+name = "latent0-ckks"
+path = "src/main.rs"
+
+[[bin]]
+name = "fhe_mlp"
+required-features = ["ckks"]
+
+[[bin]]
+name = "bootbench"
+required-features = ["ckks"]
+
+[[bin]]
+name = "probe"
+required-features = ["ckks"]
+
+[[test]]
+name = "distributed"
+required-features = ["ckks"]
+
+[[test]]
+name = "ckks_verify"
+required-features = ["ckks"]

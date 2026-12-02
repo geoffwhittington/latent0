@@ -1,0 +1,217 @@
+{
+  "embeddings": {
+    "artifact_v3_bytes": 151998,
+    "coordinator_data_plane_bytes": 0,
+    "license": "mit",
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "mpc2p_cosine_vs_native": 0.9949140548706055,
+    "mpc2p_ms": 1162.826696,
+    "mpc2p_rounds": 6408,
+    "mpc2p_wire_bytes": 68011008,
+    "native_metrics": {
+      "coordinator_data_plane_bytes": 0,
+      "cosine_vs_native": null,
+      "dim": 384,
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "mpc_rounds": 0,
+      "mpc_wire_bytes": 0,
+      "num_inputs": 4,
+      "security_mode": "native_local",
+      "total_ms": 141.390671
+    },
+    "native_rerank": [
+      {
+        "document": "Paris is the capital and largest city of France.",
+        "index": 0,
+        "score": 0.8104376792907715
+      },
+      {
+        "document": "Rust is a systems programming language focused on memory safety.",
+        "index": 1,
+        "score": 0.41065701842308044
+      },
+      {
+        "document": "Bananas are yellow tropical fruits rich in potassium.",
+        "index": 2,
+        "score": 0.34176018834114075
+      }
+    ]
+  },
+  "image_generation": {
+    "output_file": "results/phase6_media/sd_turbo_sample.png",
+    "refused_mpc2p_silent_downgrade": true,
+    "result": {
+      "coordinator_data_plane_bytes": 0,
+      "height": 256,
+      "model_id": "stabilityai/sd-turbo",
+      "persistent_latent_transfers_to_api": 0,
+      "pixel_mean": 106.82794698079427,
+      "pixel_stddev": 51.020639317925436,
+      "png_bytes_len": 138288,
+      "prompt": "a bright red lighthouse on a rocky coastal cliff at golden sunset, crisp photography",
+      "security_mode": "native_local",
+      "seed": 42,
+      "stage0_clip_ms": 477.033706,
+      "stage1_unet_ms": 7136.487053,
+      "stage2_vae_ms": 6816.488713,
+      "steps": 2,
+      "total_ms": 14430.015526,
+      "width": 256
+    }
+  },
+  "music_generation": {
+    "output_file": "results/phase6_media/music_sample.wav",
+    "result": {
+      "audio_duration_s": 0.823125,
+      "audio_tokens": 40,
+      "coordinator_data_plane_bytes": 0,
+      "model_id": "facebook/musicgen-small",
+      "num_samples": 26340,
+      "prompt": "upbeat electronic synth melody with steady drum beat",
+      "real_time_factor": 6.844834632649962,
+      "rms_amplitude": 0.015602452810300644,
+      "sample_rate": 32000,
+      "security_mode": "native_local",
+      "stage0_t5_ms": 66.158789,
+      "stage1_decoder_ms": 5211.097777,
+      "stage2_encodec_ms": 314.630199,
+      "total_ms": 5634.154507,
+      "wav_bytes_len": 52724
+    }
+  },
+  "platform_controls": {
+    "async_job_lifecycle_verified": true,
+    "coordinator_data_plane_bytes": 0,
+    "cross_tenant_access_blocked": true,
+    "encrypted_media_roundtrip_ok": true,
+    "generalized_permit_verified_and_metered": true
+  },
+  "speech_recognition": {
+    "audio_duration_s": 2.32,
+    "coordinator_data_plane_bytes": 0,
+    "decode_ms": 241.312741,
+    "encode_ms": 348.760651,
+    "model_id": "openai/whisper-tiny.en",
+    "real_time_factor": 0.2998434155172414,
+    "security_mode": "native_local",
+    "text": "The capital of Francis Paris.",
+    "tokens_generated": 6,
+    "total_ms": 695.636724
+  },
+  "text_to_speech": {
+    "output_file": "results/phase6_media/tts_sample.wav",
+    "result": {
+      "audio_duration_s": 2.32,
+      "coordinator_data_plane_bytes": 0,
+      "model_id": "facebook/mms-tts-eng",
+      "num_samples": 37120,
+      "real_time_factor": 1.083152859051724,
+      "rms_amplitude": 0.08953002836507243,
+      "sample_rate": 16000,
+      "security_mode": "native_local",
+      "text": "the capital of france is paris",
+      "total_ms": 2512.914633,
+      "wav_bytes_len": 74284
+    }
+  },
+  "video_generation": {
+    "output_file": "results/phase6_media/video_sample.gif",
+    "result": {
+      "coordinator_data_plane_bytes": 0,
+      "fps": 4,
+      "frame_delta_l1_mean": 53.54746331108941,
+      "gif_bytes_len": 152622,
+      "hardware_note": "Generated real multi-frame animated GIF via compiled SD-Turbo diffusion on local 8-core AVX2 CPU. Full 3D spatiotemporal video diffusion (e.g. ali-vilab/text-to-video-ms-1.7b, 16 frames x 25-50 steps) has its ExecutionGraph, L0ART003 artifact, and async /v1/videos job path verified, while full 3D-UNet inference is GPU-bound and blocked from interactive CPU execution on this host.",
+      "height": 256,
+      "model_id": "stabilityai/sd-turbo",
+      "ms_per_frame": 10750.89091375,
+      "num_frames": 4,
+      "prompt": "ocean waves crashing gently on a sandy beach at sunset",
+      "security_mode": "native_local",
+      "synthesis_method": "sd_turbo_multiframe_sequence_cpu",
+      "total_ms": 43003.563655,
+      "width": 256
+    },
+    "video_artifact_v3_bytes": 2742
+  },
+  "vision_language": {
+    "compound_sd_to_vlm": {
+      "coordinator_data_plane_bytes": 0,
+      "decode_ms": 1135.835157,
+      "first_token_cosine_vs_native": 1.0,
+      "generated_text": "In this image we can see a mountain and the sky.",
+      "generated_token_ids": [
+        533,
+        451,
+        2443,
+        392,
+        416,
+        963,
+        253,
+        6740,
+        284,
+        260,
+        6376,
+        30
+      ],
+      "image_height": 256,
+      "image_width": 256,
+      "model_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "mpc_rounds": 0,
+      "mpc_wire_bytes": 0,
+      "prompt": "Describe what you see in this image in one sentence.",
+      "security_mode": "native_local",
+      "total_ms": 2888.379621,
+      "total_prompt_tokens": 86,
+      "vision_encode_ms": 1751.466845,
+      "visual_tokens": 64
+    },
+    "mpc2p_circle": {
+      "coordinator_data_plane_bytes": 0,
+      "decode_ms": 33846.054199,
+      "first_token_cosine_vs_native": 0.9987886548042297,
+      "generated_text": "The image",
+      "generated_token_ids": [
+        378,
+        2443
+      ],
+      "image_height": 256,
+      "image_width": 256,
+      "model_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "mpc_rounds": 411498,
+      "mpc_wire_bytes": 8262477696,
+      "prompt": "What shape and color is in this image?",
+      "security_mode": "pk_sealed_mpc2_p",
+      "total_ms": 37507.523338,
+      "total_prompt_tokens": 84,
+      "vision_encode_ms": 1703.4703740000002,
+      "visual_tokens": 64
+    },
+    "mpc2p_top1_matches_native": true,
+    "native_circle": {
+      "coordinator_data_plane_bytes": 0,
+      "decode_ms": 612.3759560000001,
+      "first_token_cosine_vs_native": 1.0,
+      "generated_text": "The image depicts a simple,",
+      "generated_token_ids": [
+        378,
+        2443,
+        21559,
+        253,
+        2232,
+        28
+      ],
+      "image_height": 256,
+      "image_width": 256,
+      "model_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "mpc_rounds": 0,
+      "mpc_wire_bytes": 0,
+      "prompt": "What shape and color is in this image?",
+      "security_mode": "native_local",
+      "total_ms": 2366.8955490000003,
+      "total_prompt_tokens": 84,
+      "vision_encode_ms": 1754.1418210000002,
+      "visual_tokens": 64
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-20T02:07:13.836Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 210.23,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.005,
+      "measurements": [
+        {
+          "elapsed_s": 210.23,
+          "first_delta_s": 209.92,
+          "completion_tokens": 1,
+          "prompt_tokens": 34,
+          "completion_tokens_per_end_to_end_second": 0.005,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "2c9ba1ce-0f92-48fc-b7c6-32567b7f21a4"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 787.46,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.041,
+      "measurements": [
+        {
+          "elapsed_s": 787.46,
+          "first_delta_s": 519.15,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.041,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, and blue light is scattered more than other colors because it travels a",
+          "output_chars": 178,
+          "output_sha256": "ab8f51bace191c5a95b39c0a21e5fc6ed75fe51d5eb1047a59dc7179138fc3f1",
+          "task_id": "70a0f225-3974-4909-98be-52b704761177"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "2c9ba1ce-0f92-48fc-b7c6-32567b7f21a4",
+    "70a0f225-3974-4909-98be-52b704761177"
+  ]
+}

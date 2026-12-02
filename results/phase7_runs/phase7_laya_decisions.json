@@ -1,0 +1,550 @@
+{
+  "accuracy": 0.9166666666666666,
+  "artifact_v3_bytes": 1057095,
+  "brier_score": 0.04963318313952041,
+  "cases": [
+    {
+      "answer": {
+        "noul": 0.9415923877050879,
+        "type": "noul"
+      },
+      "brier": 0.0034114491739927664,
+      "correct": true,
+      "expected": "true",
+      "id": "noul_billing_pos",
+      "latency_ms": 447.12516899999997,
+      "predicted": "true",
+      "top_prob": 0.9415923877050879
+    },
+    {
+      "answer": {
+        "noul": 0.006700449163156822,
+        "type": "noul"
+      },
+      "brier": 0.00004489601898804896,
+      "correct": true,
+      "expected": "false",
+      "id": "noul_billing_neg",
+      "latency_ms": 444.06834899999996,
+      "predicted": "false",
+      "top_prob": 0.9932995508368432
+    },
+    {
+      "answer": {
+        "noul": 0.9999854415243478,
+        "type": "noul"
+      },
+      "brier": 2.11949213316797e-10,
+      "correct": true,
+      "expected": "true",
+      "id": "noul_spam_pos",
+      "latency_ms": 493.197198,
+      "predicted": "true",
+      "top_prob": 0.9999854415243478
+    },
+    {
+      "answer": {
+        "noul": 7.938383103042234e-6,
+        "type": "noul"
+      },
+      "brier": 6.301792629066646e-11,
+      "correct": true,
+      "expected": "false",
+      "id": "noul_spam_neg",
+      "latency_ms": 472.81775500000003,
+      "predicted": "false",
+      "top_prob": 0.9999920616168969
+    },
+    {
+      "answer": {
+        "noul": 0.8200695191421817,
+        "type": "noul"
+      },
+      "brier": 0.032374977941725704,
+      "correct": true,
+      "expected": "true",
+      "id": "noul_security_pos",
+      "latency_ms": 503.32521399999996,
+      "predicted": "true",
+      "top_prob": 0.8200695191421817
+    },
+    {
+      "answer": {
+        "noul": 0.003715008907611463,
+        "type": "noul"
+      },
+      "brier": 0.000013801291183632516,
+      "correct": true,
+      "expected": "false",
+      "id": "noul_security_neg",
+      "latency_ms": 477.28866,
+      "predicted": "false",
+      "top_prob": 0.9962849910923885
+    },
+    {
+      "answer": {
+        "noul": 0.8118620196683961,
+        "type": "noul"
+      },
+      "brier": 0.03539589964325497,
+      "correct": true,
+      "expected": "true",
+      "id": "noul_code_pos",
+      "latency_ms": 490.033654,
+      "predicted": "true",
+      "top_prob": 0.8118620196683961
+    },
+    {
+      "answer": {
+        "noul": 0.00002235885107939395,
+        "type": "noul"
+      },
+      "brier": 4.99918221590516e-10,
+      "correct": true,
+      "expected": "false",
+      "id": "noul_code_neg",
+      "latency_ms": 425.86368000000004,
+      "predicted": "false",
+      "top_prob": 0.9999776411489206
+    },
+    {
+      "answer": {
+        "choice": "calm",
+        "confidence": 0.5922367692054349,
+        "probabilities": {
+          "angry": 0.057347968210668454,
+          "calm": 0.8807594627080788,
+          "excited": 0.0618925690812528
+        },
+        "type": "choice"
+      },
+      "brier": 0.007112595099678512,
+      "correct": true,
+      "expected": "calm",
+      "id": "choice_tone_calm",
+      "latency_ms": 590.057845,
+      "predicted": "calm",
+      "top_prob": 0.8807594627080788
+    },
+    {
+      "answer": {
+        "choice": "angry",
+        "confidence": 0.8731054290930828,
+        "probabilities": {
+          "angry": 0.9736937477813852,
+          "calm": 0.01566881520338977,
+          "excited": 0.010637437015224852
+        },
+        "type": "choice"
+      },
+      "brier": 0.00035022858064007715,
+      "correct": true,
+      "expected": "angry",
+      "id": "choice_tone_angry",
+      "latency_ms": 560.856355,
+      "predicted": "angry",
+      "top_prob": 0.9736937477813852
+    },
+    {
+      "answer": {
+        "choice": "excited",
+        "confidence": 0.6055536328603319,
+        "probabilities": {
+          "angry": 0.03079037012389947,
+          "calm": 0.08837440550086754,
+          "excited": 0.880835224375233
+        },
+        "type": "choice"
+      },
+      "brier": 0.007652775396566519,
+      "correct": true,
+      "expected": "excited",
+      "id": "choice_tone_excited",
+      "latency_ms": 591.2846830000001,
+      "predicted": "excited",
+      "top_prob": 0.880835224375233
+    },
+    {
+      "answer": {
+        "choice": "billing",
+        "confidence": 0.7777236164680754,
+        "probabilities": {
+          "billing": 0.9245908439526273,
+          "sales": 0.014634104697079169,
+          "security": 0.009967123521555224,
+          "shipping": 0.010661668307300635,
+          "technical": 0.0401462595214377
+        },
+        "type": "choice"
+      },
+      "brier": 0.0015450869424027108,
+      "correct": true,
+      "expected": "billing",
+      "id": "choice_dept_billing",
+      "latency_ms": 724.869327,
+      "predicted": "billing",
+      "top_prob": 0.9245908439526273
+    },
+    {
+      "answer": {
+        "choice": "security",
+        "confidence": 0.27519233354708894,
+        "probabilities": {
+          "billing": 0.08338640330793402,
+          "sales": 0.046399097305673376,
+          "security": 0.5025291329123887,
+          "shipping": 0.029719077132719464,
+          "technical": 0.3379662893412845
+        },
+        "type": "choice"
+      },
+      "brier": 0.07433757367301039,
+      "correct": true,
+      "expected": "security",
+      "id": "choice_dept_security",
+      "latency_ms": 675.995662,
+      "predicted": "security",
+      "top_prob": 0.5025291329123887
+    },
+    {
+      "answer": {
+        "choice": "technical",
+        "confidence": 0.3559433810806182,
+        "probabilities": {
+          "billing": 0.07172567765612083,
+          "sales": 0.05777786228875777,
+          "security": 0.15233038403650623,
+          "shipping": 0.04144939907406185,
+          "technical": 0.6767166769445534
+        },
+        "type": "choice"
+      },
+      "brier": 0.027583511951194194,
+      "correct": true,
+      "expected": "technical",
+      "id": "choice_dept_technical",
+      "latency_ms": 709.699852,
+      "predicted": "technical",
+      "top_prob": 0.6767166769445534
+    },
+    {
+      "answer": {
+        "choice": "sales",
+        "confidence": 0.12213099384586923,
+        "probabilities": {
+          "billing": 0.18459258202662437,
+          "sales": 0.4416748899327612,
+          "security": 0.08266674221125886,
+          "shipping": 0.08382581093147225,
+          "technical": 0.20723997489788326
+        },
+        "type": "choice"
+      },
+      "brier": 0.08052206278253346,
+      "correct": true,
+      "expected": "sales",
+      "id": "choice_dept_sales",
+      "latency_ms": 676.155964,
+      "predicted": "sales",
+      "top_prob": 0.4416748899327612
+    },
+    {
+      "answer": {
+        "choice": "shipping",
+        "confidence": 0.3062482880610531,
+        "probabilities": {
+          "billing": 0.0734635391200311,
+          "sales": 0.03818979600648595,
+          "security": 0.05960144339327986,
+          "shipping": 0.6119561598515236,
+          "technical": 0.2167890616286795
+        },
+        "type": "choice"
+      },
+      "brier": 0.04159664065452788,
+      "correct": true,
+      "expected": "shipping",
+      "id": "choice_dept_shipping",
+      "latency_ms": 717.498596,
+      "predicted": "shipping",
+      "top_prob": 0.6119561598515236
+    },
+    {
+      "answer": {
+        "choice": "fast",
+        "confidence": 0.2855129673146214,
+        "probabilities": {
+          "fast": 0.8036896995669777,
+          "reasoning": 0.19631030043302228
+        },
+        "type": "choice"
+      },
+      "brier": 0.03853773405610347,
+      "correct": true,
+      "expected": "fast",
+      "id": "choice_route_fast",
+      "latency_ms": 465.967842,
+      "predicted": "fast",
+      "top_prob": 0.8036896995669777
+    },
+    {
+      "answer": {
+        "choice": "reasoning",
+        "confidence": 0.2545026966500329,
+        "probabilities": {
+          "fast": 0.21211036265856012,
+          "reasoning": 0.7878896373414399
+        },
+        "type": "choice"
+      },
+      "brier": 0.04499080594714589,
+      "correct": true,
+      "expected": "reasoning",
+      "id": "choice_route_reasoning",
+      "latency_ms": 607.839194,
+      "predicted": "reasoning",
+      "top_prob": 0.7878896373414399
+    },
+    {
+      "answer": {
+        "confidence": 0.2783210617041443,
+        "legend": {
+          "0": "Can wait (low priority)",
+          "1": "Needs attention this week",
+          "2": "Needs attention today (urgent)"
+        },
+        "probabilities": {
+          "0": 0.4084814843430695,
+          "1": 0.5622413192629726,
+          "2": 0.029277196393957906
+        },
+        "score": 0.6207957120508885,
+        "type": "score"
+      },
+      "brier": 0.22228886989341215,
+      "correct": false,
+      "expected": "0",
+      "id": "score_urg_low_1",
+      "latency_ms": 522.21535,
+      "predicted": "1",
+      "top_prob": 0.5622413192629726
+    },
+    {
+      "answer": {
+        "confidence": 0.19152490285509716,
+        "legend": {
+          "0": "Can wait (low priority)",
+          "1": "Needs attention this week",
+          "2": "Needs attention today (urgent)"
+        },
+        "probabilities": {
+          "0": 0.11234747568224115,
+          "1": 0.6276397107730824,
+          "2": 0.2600128135446764
+        },
+        "score": 1.1476653378624353,
+        "type": "score"
+      },
+      "brier": 0.4164884245581422,
+      "correct": false,
+      "expected": "0",
+      "id": "score_urg_low_2",
+      "latency_ms": 498.619888,
+      "predicted": "1",
+      "top_prob": 0.6276397107730824
+    },
+    {
+      "answer": {
+        "confidence": 0.313950639487488,
+        "legend": {
+          "0": "Can wait (low priority)",
+          "1": "Needs attention this week",
+          "2": "Needs attention today (urgent)"
+        },
+        "probabilities": {
+          "0": 0.013503139725715292,
+          "1": 0.5215569898443254,
+          "2": 0.4649398704299593
+        },
+        "score": 1.451436730704244,
+        "type": "score"
+      },
+      "brier": 0.1484197106215675,
+      "correct": true,
+      "expected": "1",
+      "id": "score_urg_med_1",
+      "latency_ms": 490.044176,
+      "predicted": "1",
+      "top_prob": 0.5215569898443254
+    },
+    {
+      "answer": {
+        "confidence": 0.8982613307216025,
+        "legend": {
+          "0": "Can wait (low priority)",
+          "1": "Needs attention this week",
+          "2": "Needs attention today (urgent)"
+        },
+        "probabilities": {
+          "0": 0.010659918639912327,
+          "1": 0.9800187191631748,
+          "2": 0.009321362196912847
+        },
+        "score": 0.9986614435570005,
+        "type": "score"
+      },
+      "brier": 0.0001999244141652208,
+      "correct": true,
+      "expected": "1",
+      "id": "score_urg_med_2",
+      "latency_ms": 495.598609,
+      "predicted": "1",
+      "top_prob": 0.9800187191631748
+    },
+    {
+      "answer": {
+        "confidence": 0.8189085445439318,
+        "legend": {
+          "0": "Can wait (low priority)",
+          "1": "Needs attention this week",
+          "2": "Needs attention today (urgent)"
+        },
+        "probabilities": {
+          "0": 0.006153323282630889,
+          "1": 0.03806012916783283,
+          "2": 0.9557865475495362
+        },
+        "score": 1.9496332242669052,
+        "type": "score"
+      },
+      "brier": 0.0011470887324273706,
+      "correct": true,
+      "expected": "2",
+      "id": "score_urg_high_1",
+      "latency_ms": 518.265354,
+      "predicted": "2",
+      "top_prob": 0.9557865475495362
+    },
+    {
+      "answer": {
+        "confidence": 0.6529480968412285,
+        "legend": {
+          "0": "Can wait (low priority)",
+          "1": "Needs attention this week",
+          "2": "Needs attention today (urgent)"
+        },
+        "probabilities": {
+          "0": 0.011491626737840906,
+          "1": 0.09757147796027263,
+          "2": 0.8909368953018866
+        },
+        "score": 1.8794452685640457,
+        "type": "score"
+      },
+      "brier": 0.007182337200941826,
+      "correct": true,
+      "expected": "2",
+      "id": "score_urg_high_2",
+      "latency_ms": 543.73316,
+      "predicted": "2",
+      "top_prob": 0.8909368953018866
+    }
+  ],
+  "coordinator_data_plane_bytes": 0,
+  "ece_10bin": 0.10060086375012454,
+  "license": "apache-2.0",
+  "load_ms": 1696.026378,
+  "model_id": "convaiinnovations/laya",
+  "multi_question_3q": {
+    "batch_speedup": 1.3277752874705349,
+    "batched_decisions_per_sec": 2.5970859507898165,
+    "batched_native_ms": 1155.1408219999998,
+    "mpc2p_diagnostics": {
+      "batched_forward_ms": 1373.9643990000002,
+      "coordinator_data_plane_bytes": 0,
+      "escalate_probs": {
+        "billing": 0.0,
+        "security": 0.0,
+        "urgency": 0.0
+      },
+      "mpc_rounds": 374,
+      "mpc_wire_bytes": 1067712,
+      "num_questions": 3,
+      "security_mode": "pk_sealed_mpc2_p",
+      "total_ms": 1374.2506290000001
+    },
+    "mpc2p_max_prob_diff_vs_native": 0.00044892012859321095,
+    "mpc2p_response": {
+      "answers": {
+        "billing": {
+          "noul": 0.9512626840619516,
+          "type": "noul"
+        },
+        "security": {
+          "noul": 0.8932478828107119,
+          "type": "noul"
+        },
+        "urgency": {
+          "confidence": 0.7951606702321118,
+          "legend": {
+            "0": "Can wait",
+            "1": "Needs attention this week",
+            "2": "Needs attention today"
+          },
+          "probabilities": {
+            "0": 0.005691615167467765,
+            "1": 0.04721141374837873,
+            "2": 0.9470969710841535
+          },
+          "score": 1.9414053559166857,
+          "type": "score"
+        }
+      },
+      "model": "convaiinnovations/laya",
+      "usage": {
+        "input_tokens": 182,
+        "output_tokens": 7
+      }
+    },
+    "native_response": {
+      "answers": {
+        "billing": {
+          "noul": 0.9508137639333584,
+          "type": "noul"
+        },
+        "security": {
+          "noul": 0.8928963550932032,
+          "type": "noul"
+        },
+        "urgency": {
+          "confidence": 0.7950424837151515,
+          "legend": {
+            "0": "Can wait",
+            "1": "Needs attention this week",
+            "2": "Needs attention today"
+          },
+          "probabilities": {
+            "0": 0.005728342941297312,
+            "1": 0.047192113379681856,
+            "2": 0.9470795436790208
+          },
+          "score": 1.9413512007377234,
+          "type": "score"
+        }
+      },
+      "model": "convaiinnovations/laya",
+      "usage": {
+        "input_tokens": 182,
+        "output_tokens": 7
+      }
+    },
+    "sequential_ms": 1533.7674369999997
+  },
+  "single_q_latency_ms": {
+    "decisions_per_sec": 1.8261474823538943,
+    "p50": 518.265354,
+    "p95": 717.498596,
+    "p99": 724.869327
+  },
+  "suite_size": 24
+}

@@ -1,0 +1,104 @@
+{
+ "task": "elastic-swap-many-15b",
+ "goal": "S8 CP7b: Qwen2.5-1.5B (5.6 GB kernel) on 12 nodes with 1 GiB RAM each (3 operators x 4 nodes): no operator has enough RAM even pooled, so the planner spreads each party over its nodes AND swaps from disk caches. Outputs identical to plaintext, 0 rejected receipts; measure the cost.",
+ "started": "2026-11-21T18:36:27.905Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "mem_mib": 1024,
+  "cache_mib": 4096,
+  "threads": 1,
+  "sessions": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 36610,
+     "first_delta_ms": null,
+     "completion_tokens": 3,
+     "tok_per_s": 0.08,
+     "finish": "stop",
+     "answer": "\"Hello there!\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-8209f281739e52d3",
+      "receipts_rejected": 0,
+      "receipts_verified": 861,
+      "round_trips": 287,
+      "verified": true,
+      "wall_s": 36.429433053,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Hello there!\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 36610,
+    "p90": 36610
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 861,
+   "plaintext": "\"Hello there!\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decision",
+   "kind": "decision",
+   "model": "Qwen/Qwen2.5-1.5B-Instruct",
+   "runs": [
+    {
+     "wall_ms": 88328,
+     "first_delta_ms": null,
+     "completion_tokens": 5,
+     "tok_per_s": 0.06,
+     "answer": "{\"decision\":\"east\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-54eacef7bcce9e22",
+      "receipts_rejected": 0,
+      "receipts_verified": 1026,
+      "round_trips": 342,
+      "verified": true,
+      "wall_s": 88.137221819,
+      "workers_paid": 12
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "{\"decision\":\"east\"}"
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 88328,
+    "p90": 88328
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1026,
+   "plaintext": "{\"decision\":\"east\"}",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T18:38:49.904Z",
+ "failures": 0
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" style="background:#0f172a;font-family:system-ui,-apple-system,sans-serif">
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Fig 3. Speedup vs Bits/Weight & Accuracy Across All Experimental Backends (L15 gate_proj 1536x576, 1T)</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">Bubble position = (Bits/Weight, Speedup vs Q4_0 AVX2). Exact / near-exact methods have RelL2 ~0.10; 2-3 bit uncalibrated methods trade accuracy for speed/size.</text>
+  <rect x="85" y="85" width="560" height="290" fill="#1e293b" rx="6"/>
+  <line x1="137.5" y1="85" x2="137.5" y2="375" stroke="#334155" stroke-width="1"/>
+  <text x="137.5" y="393" fill="#94a3b8" font-size="11" text-anchor="middle">2.0 bpw</text>
+  <line x1="225.0" y1="85" x2="225.0" y2="375" stroke="#334155" stroke-width="1"/>
+  <text x="225.0" y="393" fill="#94a3b8" font-size="11" text-anchor="middle">2.5 bpw</text>
+  <line x1="312.5" y1="85" x2="312.5" y2="375" stroke="#334155" stroke-width="1"/>
+  <text x="312.5" y="393" fill="#94a3b8" font-size="11" text-anchor="middle">3.0 bpw</text>
+  <line x1="400.0" y1="85" x2="400.0" y2="375" stroke="#334155" stroke-width="1"/>
+  <text x="400.0" y="393" fill="#94a3b8" font-size="11" text-anchor="middle">3.5 bpw</text>
+  <line x1="487.5" y1="85" x2="487.5" y2="375" stroke="#334155" stroke-width="1"/>
+  <text x="487.5" y="393" fill="#94a3b8" font-size="11" text-anchor="middle">4.0 bpw</text>
+  <line x1="575.0" y1="85" x2="575.0" y2="375" stroke="#334155" stroke-width="1"/>
+  <text x="575.0" y="393" fill="#94a3b8" font-size="11" text-anchor="middle">4.5 bpw</text>
+  <line x1="85" y1="319.2" x2="645" y2="319.2" stroke="#334155"/>
+  <text x="77" y="323.2" fill="#94a3b8" font-size="11" text-anchor="end">0.5x</text>
+  <line x1="85" y1="263.5" x2="645" y2="263.5" stroke="#94a3b8" stroke-dasharray="5,4"/>
+  <text x="77" y="267.5" fill="#94a3b8" font-size="11" text-anchor="end">1.0x</text>
+  <line x1="85" y1="207.7" x2="645" y2="207.7" stroke="#334155"/>
+  <text x="77" y="211.7" fill="#94a3b8" font-size="11" text-anchor="end">1.5x</text>
+  <line x1="85" y1="151.9" x2="645" y2="151.9" stroke="#334155"/>
+  <text x="77" y="155.9" fill="#94a3b8" font-size="11" text-anchor="end">2.0x</text>
+  <line x1="85" y1="96.2" x2="645" y2="96.2" stroke="#334155"/>
+  <text x="77" y="100.2" fill="#94a3b8" font-size="11" text-anchor="end">2.5x</text>
+  <circle cx="575.0" cy="263.5" r="8" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="96" r="6" fill="#94a3b8"/>
+  <text x="680" y="100" fill="#e2e8f0" font-size="11">Q4_0xQ8_0 AVX2 (Base)</text>
+  <text x="680" y="112" fill="#94a3b8" font-size="10">1.00x | 4.50b | L2=0.101</text>
+  <circle cx="575.0" cy="238.0" r="8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="124" r="6" fill="#38bdf8"/>
+  <text x="680" y="128" fill="#e2e8f0" font-size="11">BP4 Exact i16 AVX2</text>
+  <text x="680" y="140" fill="#94a3b8" font-size="10">1.23x | 4.50b | L2=0.107</text>
+  <circle cx="575.0" cy="229.8" r="8" fill="#22d3ee" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="152" r="6" fill="#22d3ee"/>
+  <text x="680" y="156" fill="#e2e8f0" font-size="11">BP4 T-MAC i8 AVX2</text>
+  <text x="680" y="168" fill="#94a3b8" font-size="10">1.30x | 4.50b | L2=0.107</text>
+  <circle cx="400.0" cy="188.3" r="8" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="180" r="6" fill="#34d399"/>
+  <text x="680" y="184" fill="#e2e8f0" font-size="11">BP3 T-MAC i8 AVX2</text>
+  <text x="680" y="196" fill="#94a3b8" font-size="10">1.67x | 3.50b | L2=0.244</text>
+  <circle cx="225.0" cy="130.3" r="8" fill="#a3e635" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="208" r="6" fill="#a3e635"/>
+  <text x="680" y="212" fill="#e2e8f0" font-size="11">BP2 T-MAC i8 AVX2</text>
+  <text x="680" y="224" fill="#94a3b8" font-size="10">2.19x | 2.50b | L2=0.669</text>
+  <circle cx="142.7" cy="226.9" r="8" fill="#c084fc" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="236" r="6" fill="#c084fc"/>
+  <text x="680" y="240" fill="#e2e8f0" font-size="11">VQ 2x4 SIMD AVX2</text>
+  <text x="680" y="252" fill="#94a3b8" font-size="10">1.33x | 2.03b | L2=0.360</text>
+  <circle cx="146.2" cy="309.5" r="8" fill="#f472b6" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="264" r="6" fill="#f472b6"/>
+  <text x="680" y="268" fill="#e2e8f0" font-size="11">VQ 1x8 (Ditto/PQ)</text>
+  <text x="680" y="280" fill="#94a3b8" font-size="10">0.59x | 2.05b | L2=0.315</text>
+  <circle cx="155.0" cy="349.9" r="8" fill="#fb7185" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="292" r="6" fill="#fb7185"/>
+  <text x="680" y="296" fill="#e2e8f0" font-size="11">AQLM 2x8 (d=8)</text>
+  <text x="680" y="308" fill="#94a3b8" font-size="10">0.23x | 2.10b | L2=0.335</text>
+  <circle cx="575.0" cy="336.9" r="8" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="320" r="6" fill="#f59e0b"/>
+  <text x="680" y="324" fill="#e2e8f0" font-size="11">Exact Dict d=2</text>
+  <text x="680" y="336" fill="#94a3b8" font-size="10">0.34x | 4.50b | L2=0.101</text>
+  <circle cx="268.8" cy="206.3" r="8" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="668" cy="348" r="6" fill="#eab308"/>
+  <text x="680" y="352" fill="#e2e8f0" font-size="11">LowRank Q4 r=256</text>
+  <text x="680" y="364" fill="#94a3b8" font-size="10">1.51x | 2.75b | L2=0.504</text>
+  <text x="365.0" y="413" fill="#cbd5e1" font-size="12" text-anchor="middle">Effective Storage (Bits per Weight, lower = smaller)</text>
+</svg>

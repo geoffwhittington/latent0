@@ -1,0 +1,4 @@
+session 5f8509a6-0b77-4b67-accc-323691c9292e reserved 17 credits; quorum 3 shares x 4 pieces [(0, 7), (7, 15), (15, 23), (23, 29)] | worker-4c33e51c3a0f(own:operator:op0) worker-79f6a3dcb048(own:operator:op0) worker-991cfe7d441c(own:operator:op0) worker-5d62c7
+session 5c92b84b-80bb-459d-8399-c742e7c77209 reserved 88 credits; quorum 3 shares x 4 pieces [(0, 7), (7, 15), (15, 23), (23, 29)] | worker-4c33e51c3a0f(own:operator:op0) worker-79f6a3dcb048(own:operator:op0) worker-991cfe7d441c(own:operator:op0) worker-5d62c7
+[party 0] w-216792ceb3fe6382 job Some([0, 7]): 92 shards (1309.6 MB), cache hits 29 misses 92, downloaded 1309.6 MB, resident 1071.5 MB / budget 1.1 GB
+[party 0] w-216792ceb3fe6382 job Some([0, 7]): 92 shards (1309.6 MB), cache hits 46 misses 92, downloaded 1309.6 MB, resident 1062.7 MB / budget 1.1 GB

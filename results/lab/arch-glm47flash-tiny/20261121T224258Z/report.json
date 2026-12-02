@@ -1,0 +1,125 @@
+{
+ "task": "arch-glm47flash-tiny",
+ "goal": "glm4_moe_lite (GLM-4.7-Flash: MLA with q/kv low rank, interleaved RoPE, sigmoid noaux_tc MoE with shared expert, dense first layer, MTP layer ignored) on the verified tier; the GLM-5 architecture without the DSA indexer. Tiny random-weight model; expect identical to plaintext.",
+ "started": "2026-11-21T22:43:02.422Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "tiny-random/glm-4.7-flash",
+   "runs": [
+    {
+     "wall_ms": 1312,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 9.15,
+     "finish": "length",
+     "answer": "\"_cnt окажissoranaly окажissoranaly окаж>B groß浓厚\\\\Bundle\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-703e0e35ae53a050",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 1.164028027,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 1016,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 11.81,
+     "finish": "length",
+     "answer": "\"_cnt окажissoranaly окажissoranaly окаж>B groß浓厚\\\\Bundle\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-7ef5770b757d6002",
+      "receipts_rejected": 0,
+      "receipts_verified": 216,
+      "round_trips": 72,
+      "verified": true,
+      "wall_s": 0.823371328,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"_cnt окажissoranaly окажissoranaly окаж>B groß浓厚\\\\Bundle\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 1016,
+    "p90": 1312
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 441,
+   "plaintext": "\"_cnt окажissoranaly окажissoranaly окаж>B groß浓厚\\\\Bundle\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "tiny-random/glm-4.7-flash",
+   "runs": [
+    {
+     "wall_ms": 1034,
+     "first_delta_ms": null,
+     "completion_tokens": 6,
+     "tok_per_s": 5.8,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":true}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-2ab95ce2787f4e5a",
+      "receipts_rejected": 0,
+      "receipts_verified": 135,
+      "round_trips": 45,
+      "verified": true,
+      "wall_s": 0.954463623,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":true}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 1034,
+    "p90": 1034
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 135,
+   "plaintext": "\"{\\\"ok\\\":true}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T22:43:07.691Z",
+ "failures": 0
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500" style="background:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="28" y="34" fill="#f8fafc" font-size="18" font-weight="700">Phase 3 Competitive Decode Speed: Latent0 Compiled vs Native llama.cpp (ed2153e, -march=native)</text>
+  <text x="28" y="54" fill="#94a3b8" font-size="12">4-thread decode throughput (tok/s) & size delta on Intel Core i7-7820HQ (33.36 GB/s DDR4 ceiling)</text>
+  <rect x="28" y="82" width="295" height="340" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="42" y="108" fill="#f8fafc" font-size="14" font-weight="700">Qwen2.5-7B (7.6B)</text>
+  <text x="42" y="148" fill="#cbd5e1" font-size="11.5">llama.cpp Q4_0 (4.09G)</text>
+  <rect x="42" y="156" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="42" y="156" width="176" height="24" rx="4" fill="#64748b"/>
+  <text x="224" y="173" fill="#f8fafc" font-size="12" font-weight="700">6.80 t/s</text>
+  <text x="42" y="216" fill="#cbd5e1" font-size="11.5">Latent0 Q4Repack (4.09G)</text>
+  <rect x="42" y="224" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="42" y="224" width="175" height="24" rx="4" fill="#38bdf8"/>
+  <text x="223" y="241" fill="#f8fafc" font-size="12" font-weight="700">6.76 t/s</text>
+  <text x="42" y="284" fill="#cbd5e1" font-size="11.5">Latent0 BP3_g64 Calib (3.11G)</text>
+  <rect x="42" y="292" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="42" y="292" width="209" height="24" rx="4" fill="#22c55e"/>
+  <text x="257" y="309" fill="#f8fafc" font-size="12" font-weight="700">8.10 t/s</text>
+  <text x="42" y="352" fill="#cbd5e1" font-size="11.5">Latent0 2.85bpw Calib (2.80G)</text>
+  <rect x="42" y="360" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="42" y="360" width="227" height="24" rx="4" fill="#a855f7"/>
+  <text x="275" y="377" fill="#f8fafc" font-size="12" font-weight="700">8.80 t/s</text>
+  <rect x="343" y="82" width="295" height="340" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="357" y="108" fill="#f8fafc" font-size="14" font-weight="700">Qwen2.5-1.5B (1.5B)</text>
+  <text x="357" y="148" fill="#cbd5e1" font-size="11.5">llama.cpp Q4_K_M (940M)</text>
+  <rect x="357" y="156" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="357" y="156" width="174" height="24" rx="4" fill="#64748b"/>
+  <text x="537" y="173" fill="#f8fafc" font-size="12" font-weight="700">26.89 t/s</text>
+  <text x="357" y="216" fill="#cbd5e1" font-size="11.5">llama.cpp Q4_0 (892M)</text>
+  <rect x="357" y="224" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="357" y="224" width="186" height="24" rx="4" fill="#94a3b8"/>
+  <text x="549" y="241" fill="#f8fafc" font-size="12" font-weight="700">28.80 t/s</text>
+  <text x="357" y="284" fill="#cbd5e1" font-size="11.5">Latent0 BP3_g64 Calib (633M)</text>
+  <rect x="357" y="292" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="357" y="292" width="206" height="24" rx="4" fill="#22c55e"/>
+  <text x="569" y="309" fill="#f8fafc" font-size="12" font-weight="700">31.96 t/s</text>
+  <text x="357" y="352" fill="#cbd5e1" font-size="11.5">Latent0 2.85bpw Calib (572M)</text>
+  <rect x="357" y="360" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="357" y="360" width="222" height="24" rx="4" fill="#a855f7"/>
+  <text x="585" y="377" fill="#f8fafc" font-size="12" font-weight="700">34.32 t/s</text>
+  <rect x="658" y="82" width="295" height="340" rx="10" fill="#1e293b" stroke="#334155"/>
+  <text x="672" y="108" fill="#f8fafc" font-size="14" font-weight="700">SmolLM2-360M (360M)</text>
+  <text x="672" y="148" fill="#cbd5e1" font-size="11.5">llama.cpp Q4_K_M (258M)</text>
+  <rect x="672" y="156" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="672" y="156" width="172" height="24" rx="4" fill="#64748b"/>
+  <text x="850" y="173" fill="#f8fafc" font-size="12" font-weight="700">86.51 t/s</text>
+  <text x="672" y="216" fill="#cbd5e1" font-size="11.5">llama.cpp Q4_0 (219M)</text>
+  <rect x="672" y="224" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="672" y="224" width="214" height="24" rx="4" fill="#94a3b8"/>
+  <text x="892" y="241" fill="#f8fafc" font-size="12" font-weight="700">107.52 t/s</text>
+  <text x="672" y="284" fill="#cbd5e1" font-size="11.5">Latent0 BP3_g64 Calib (147M)</text>
+  <rect x="672" y="292" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="672" y="292" width="217" height="24" rx="4" fill="#22c55e"/>
+  <text x="895" y="309" fill="#f8fafc" font-size="12" font-weight="700">108.92 t/s</text>
+  <text x="672" y="352" fill="#cbd5e1" font-size="11.5">Latent0 2.85bpw Calib (135M)</text>
+  <rect x="672" y="360" width="267" height="24" rx="4" fill="#0f172a"/>
+  <rect x="672" y="360" width="226" height="24" rx="4" fill="#a855f7"/>
+  <text x="904" y="377" fill="#f8fafc" font-size="12" font-weight="700">113.76 t/s</text>
+  <text x="28" y="460" fill="#22c55e" font-size="12.5" font-weight="600">Headline: Calibrated Latent0 BP3_g64 beats llama.cpp Q4_0 on Qwen2.5-7B by +19.1% (8.10 vs 6.80 t/s) while -23.8% smaller (PPL 7.65 vs 7.14).</text>
+  <text x="28" y="480" fill="#a855f7" font-size="12">Mixed 2.85 bpw hits 8.80 t/s (+29.4% faster, -31.4% smaller) on 7B and 34.32 t/s (+27.6% vs Q4_K_M) on 1.5B.</text>
+</svg>

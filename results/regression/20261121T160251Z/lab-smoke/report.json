@@ -1,0 +1,70 @@
+{
+ "task": "smoke",
+ "goal": "The whole product surface on one small model: text, streaming, typed structured output, tool calls, decisions and catalog tests through the private verified client, each compared with plaintext.",
+ "started": "2026-11-21T16:23:42.972Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "hello",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "stream",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"error\":{\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}}"
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "tool",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "decide",
+   "kind": "decision",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "catalog-decode-4",
+   "kind": "tests.json",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  },
+  {
+   "id": "catalog-long-prefill",
+   "kind": "tests.json",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [],
+   "checks": {},
+   "error": "HTTP 502: {\"message\":\"no worker quorum for HuggingFaceTB/SmolLM2-135M-Instruct within 60s: API error 503: not enough independent workers are online for this model; try again or contribute\",\"type\":\"api_error\"}"
+  }
+ ],
+ "finished": "2026-11-21T16:30:45.919Z",
+ "failures": 7
+}

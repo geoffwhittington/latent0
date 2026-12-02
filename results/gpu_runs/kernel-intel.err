@@ -1,0 +1,3 @@
+adapter: Intel(R) HD Graphics 630 (KBL GT2) (Vulkan, IntegratedGpu)
+adapter: Quadro M2200 (NVK GM206) (Vulkan, DiscreteGpu)
+adapter: llvmpipe (LLVM 21.1.8, 256 bits) (Vulkan, Cpu)

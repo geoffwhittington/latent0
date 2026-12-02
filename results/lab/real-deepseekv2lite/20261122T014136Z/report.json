@@ -1,0 +1,26 @@
+{
+ "task": "real-deepseekv2lite",
+ "goal": "Real DeepSeek-V2-Lite-Chat (deepseek_v2: MLA without q low rank, YaRN RoPE factor 40 with mscale, softmax greedy routing over 64 experts without renormalisation, 2 shared experts, dense first layer) on the verified tier: unfused dense view 92,928 wide (segmented kernel), 12 nodes x 1.5 GiB swapping from the shared store, compared token for token with the streamed plaintext reference.",
+ "started": "2026-11-22T01:46:34.645Z",
+ "stack": {
+  "workers": 12,
+  "operators": 3,
+  "mem_mib": 1536,
+  "cache_mib": 196608,
+  "shared_cache": true,
+  "threads": 1,
+  "sessions": 1
+ },
+ "cases": [
+  {
+   "id": "capital",
+   "kind": "chat",
+   "model": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+   "runs": [],
+   "checks": {},
+   "error": "socket hang up"
+  }
+ ],
+ "finished": "2026-11-22T01:46:55.779Z",
+ "failures": 1
+}

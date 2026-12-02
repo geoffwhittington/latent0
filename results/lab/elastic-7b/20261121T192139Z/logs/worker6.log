@@ -1,0 +1,43 @@
+Registered worker-92171923366a with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795288900333,
+  "registered_at_unix_ms": 1795288900333,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:1",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:42949672960",
+      "operator:op0",
+      "mem:1610612736",
+      "threads:1",
+      "verified-id:w-1205631d6dc7f10b"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-92171923366a/session",
+    "max_cache_bytes": 42949672960,
+    "max_memory_bytes": 1610612736,
+    "max_threads": 1,
+    "platform": "linux-x86_64",
+    "public_key": "92171923366aa0dd96996a410420b6ff89180e95b9fd12c7febbe693753f2a12",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-92171923366a"
+  },
+  "relay_connected": false
+}
+Linked worker worker-92171923366a to account 2ca1529b-f664-4db3-b907-94815e1690fc: "online"
+Worker worker-92171923366a starting; Ctrl-C stops it
+worker active at ws://127.0.0.1:18788/v1/workers/worker-92171923366a/session (in-process party host)
+connected to account API worker event stream
+shared shard store over its limit (887234228 + 2900106616 > 2147483648 bytes): shards in use are kept
+[party 0] w-1205631d6dc7f10b job Some([0, 7]): 210 shards (3264.0 MB), cache hits 23 misses 187, downloaded 293.4 MB, resident 1608.6 MB / budget 1.6 GB
+shared shard store over its limit (14146742272 + 0 > 2147483648 bytes): shards in use are kept
+[party 0] w-1205631d6dc7f10b job Some([0, 7]): 210 shards (3264.0 MB), cache hits 129 misses 187, downloaded 293.4 MB, resident 1605.1 MB / budget 1.6 GB

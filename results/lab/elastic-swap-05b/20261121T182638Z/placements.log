@@ -1,0 +1,6 @@
+session c65fee43-cbab-4bed-92b0-a8567b375934 reserved 9 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session bb0ae8ad-68a8-4fec-8f91-5164babd7239 reserved 9 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+session f670b07e-b92b-4759-8161-097950e21666 reserved 35 credits; quorum 3 shares | worker-977fa3b29e27(own:worker:worker-977fa3b29e27) worker-d6b0e8f0fbbd(own:worker:worker-d6b0e8f0fbbd) worker-e98e8e590931(own:worker:worker-e98e8e590931)
+[party 0] w-bc4cfe67b3a3a76c job Some([0, 25]): 114 shards (1666.9 MB), cache hits 18 misses 114, downloaded 1666.9 MB, resident 1057.6 MB / budget 1.1 GB
+[party 0] w-bc4cfe67b3a3a76c job Some([0, 25]): 114 shards (1666.9 MB), cache hits 60 misses 114, downloaded 1666.9 MB, resident 1064.6 MB / budget 1.1 GB
+[party 0] w-bc4cfe67b3a3a76c job Some([0, 25]): 114 shards (1666.9 MB), cache hits 102 misses 114, downloaded 1666.9 MB, resident 1064.6 MB / budget 1.1 GB

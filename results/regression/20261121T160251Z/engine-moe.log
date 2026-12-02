@@ -1,0 +1,14 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 0.97s
+     Running tests/moe.rs (target/release/build/latent0-engine/ad43212e70902cc9/out/moe-ad43212e70902cc9)
+
+running 2 tests
+test router_gates_are_a_top_k_softmax ... ok
+[party 1] loaded ibm-granite/granite-3.1-1b-a400m-instruct layers 0..24 + LM head in 20.2s, RSS 2.70 GB
+[party 0] loaded ibm-granite/granite-3.1-1b-a400m-instruct layers 0..24 + LM head in 20.3s, RSS 2.70 GB
+[party 2] loaded ibm-granite/granite-3.1-1b-a400m-instruct layers 0..24 + LM head in 20.3s, RSS 2.70 GB
+test option_b_private_inference_matches_plaintext_greedy has been running for over 60 seconds
+test option_b_private_inference_matches_plaintext_greedy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 65.64s
+

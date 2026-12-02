@@ -1,0 +1,92 @@
+# Two ways to run several coordinator instances (see docs/COORDINATOR_SCALING.md).
+# Example only: nothing here is deployed anywhere. Put TLS in front for anything but a
+# local test (the instances speak plain HTTP/WS).
+#
+#   export LATENT0_COORDINATOR_TOKEN=$(openssl rand -hex 32)
+#   # option A: peer-aware instances (HRW ownership, leases, draining, 307 redirects)
+#   docker compose -f deploy/coordinator-cluster/docker-compose.yml --profile peers up --build
+#   # option B: single-mode instances behind NGINX `hash $worker_id consistent`
+#   docker compose -f deploy/coordinator-cluster/docker-compose.yml --profile lb up --build
+#
+# Workers and clients that may be redirected between option-A instances must trust the
+# instance URLs: set the same LATENT0_COORDINATOR_PEERS on them (the bearer token or relay
+# ticket is only re-sent to the configured host or to those origins).
+
+x-coordinator: &coordinator
+  build:
+    context: ../..
+    dockerfile: deploy/coordinator-cluster/Dockerfile
+  image: latent0-coordinator:local
+  stop_grace_period: 40s # > LATENT0_COORDINATOR_DRAIN_MS
+  environment: &env
+    LATENT0_COORDINATOR_TOKEN: ${LATENT0_COORDINATOR_TOKEN:?set LATENT0_COORDINATOR_TOKEN}
+    # LATENT0_RELAY_TICKET_KEY: ${LATENT0_RELAY_TICKET_KEY}
+
+x-peer-env: &peer-env
+  <<: *env
+  # The URL each instance is reachable at *by workers and clients* (redirect targets) and
+  # by its peers (probes): one URL per instance serves both. Here these are compose
+  # service names, so workers/clients must run on the compose network (or resolve c1..c3
+  # to the published ports 8791..8793 themselves). In production use the per-instance
+  # public https:// names behind TLS.
+  LATENT0_COORDINATOR_PEERS: http://c1:8790,http://c2:8790,http://c3:8790
+  LATENT0_COORDINATOR_EPOCH: "1"
+  LATENT0_COORDINATOR_LEASE_MS: "10000"
+  LATENT0_COORDINATOR_PROBE_MS: "1000"
+  LATENT0_COORDINATOR_HANDOFF_GRACE_MS: "2000"
+  LATENT0_COORDINATOR_DRAIN_MS: "30000"
+
+services:
+  # ---- option A: peer-aware cluster -------------------------------------------------
+  c1:
+    <<: *coordinator
+    profiles: ["peers"]
+    environment:
+      <<: *peer-env
+      LATENT0_COORDINATOR_SELF: http://c1:8790
+    ports: ["8791:8790"]
+    volumes: ["c1-state:/var/lib/latent0"]
+  c2:
+    <<: *coordinator
+    profiles: ["peers"]
+    environment:
+      <<: *peer-env
+      LATENT0_COORDINATOR_SELF: http://c2:8790
+    ports: ["8792:8790"]
+    volumes: ["c2-state:/var/lib/latent0"]
+  c3:
+    <<: *coordinator
+    profiles: ["peers"]
+    environment:
+      <<: *peer-env
+      LATENT0_COORDINATOR_SELF: http://c3:8790
+    ports: ["8793:8790"]
+    volumes: ["c3-state:/var/lib/latent0"]
+
+  # ---- option B: NGINX consistent hashing in front of single-mode instances ---------
+  lb1:
+    <<: *coordinator
+    profiles: ["lb"]
+    volumes: ["lb1-state:/var/lib/latent0"]
+  lb2:
+    <<: *coordinator
+    profiles: ["lb"]
+    volumes: ["lb2-state:/var/lib/latent0"]
+  lb3:
+    <<: *coordinator
+    profiles: ["lb"]
+    volumes: ["lb3-state:/var/lib/latent0"]
+  nginx:
+    image: nginx:1.27-alpine
+    profiles: ["lb"]
+    depends_on: [lb1, lb2, lb3]
+    ports: ["8790:8790"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+
+volumes:
+  c1-state: {}
+  c2-state: {}
+  c3-state: {}
+  lb1-state: {}
+  lb2-state: {}
+  lb3-state: {}

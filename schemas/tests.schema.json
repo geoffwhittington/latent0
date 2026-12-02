@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latent0.com/schemas/tests.schema.json",
+  "title": "Latent0 Synthetic Benchmark & Verification Test Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tests"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "modality", "description", "inputs", "generation", "assertions"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+          },
+          "modality": {
+            "type": "string",
+            "enum": ["text", "image", "audio", "video", "file", "omni"]
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["prompt", "messages", "image_ref", "audio_ref", "video_ref", "file_ref"],
+            "properties": {
+              "prompt": { "type": ["string", "null"] },
+              "messages": {
+                "type": ["array", "null"],
+                "items": {
+                  "type": "object",
+                  "required": ["role", "content"],
+                  "properties": {
+                    "role": { "type": "string", "enum": ["system", "user", "assistant"] },
+                    "content": { "type": "string" }
+                  }
+                }
+              },
+              "image_ref": { "type": ["string", "null"] },
+              "audio_ref": { "type": ["string", "null"] },
+              "video_ref": { "type": ["string", "null"] },
+              "file_ref": { "type": ["string", "null"] }
+            }
+          },
+          "generation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["max_tokens", "requests", "temperature"],
+            "properties": {
+              "max_tokens": { "type": "integer", "minimum": 1, "maximum": 4096 },
+              "requests": { "type": "integer", "minimum": 1, "maximum": 128 },
+              "temperature": { "type": "number", "minimum": 0, "maximum": 2 }
+            }
+          },
+          "assertions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["rejected_receipts", "match_plaintext", "max_logit_err", "min_tok_per_s"],
+            "properties": {
+              "rejected_receipts": { "type": "integer", "const": 0 },
+              "match_plaintext": { "type": "boolean" },
+              "max_logit_err": { "type": ["number", "null"], "minimum": 0 },
+              "min_tok_per_s": { "type": ["number", "null"], "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+prefill 35 tokens (0 cached) 2.94s | decode 64 tokens 15.51s	rejected 0	rounds 3904
+prefill 39 tokens (24 cached) 2.70s | decode 64 tokens 14.16s	rejected 0	rounds 3904
+prefill 39 tokens (24 cached) 1.41s | decode 64 tokens 13.56s	rejected 0	rounds 3904
+prefill 35 tokens (0 cached) 3.04s | decode 64 tokens 14.57s	rejected 0	rounds 3904
+prefill 39 tokens (24 cached) 1.44s | decode 64 tokens 13.61s	rejected 0	rounds 3904
+prefill 39 tokens (24 cached) 1.42s | decode 64 tokens 13.75s	rejected 0	rounds 3904

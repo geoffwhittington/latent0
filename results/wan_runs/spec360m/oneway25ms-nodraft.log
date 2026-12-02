@@ -1,0 +1,68 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"short-next-token","batch_wall_s":23.81,"requests":[{"elapsed_s":23.81,"first_delta_s":23.32,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-32-token-decode","batch_wall_s":273.55,"requests":[{"elapsed_s":273.55,"first_delta_s":26.28,"completion_tokens":32,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T16:11:19.134Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 23.81,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.042,
+      "measurements": [
+        {
+          "elapsed_s": 23.81,
+          "first_delta_s": 23.32,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.042,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "I",
+          "task_id": "4bf674fb-d5f6-4a9c-891e-d2dfc07fee37"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 273.55,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.117,
+      "measurements": [
+        {
+          "elapsed_s": 273.55,
+          "first_delta_s": 26.28,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.117,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky is blue because of a phenomenon known as Rayleigh scattering, which occurs when sunlight enters Earth's atmosphere and encounters tiny molecules of gase",
+          "task_id": "d8dd5490-fd8b-4485-abd5-1524ab057866"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "4bf674fb-d5f6-4a9c-891e-d2dfc07fee37",
+    "d8dd5490-fd8b-4485-abd5-1524ab057866"
+  ]
+}
+Benchmark cleanup removed 2 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

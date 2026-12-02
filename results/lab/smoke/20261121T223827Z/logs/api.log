@@ -1,0 +1,11 @@
+worker version policy: minimum 0.0.0, protocols latent0-ss/3, latest 0.2.0 (0 known workers marked outdated)
+Latent0 API listening on 127.0.0.1:18789
+session 3751eaaa-45dc-4f3b-9c9b-879dd9c90fbf reserved 5 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session 4090ac76-5ce9-4b2a-811e-6f2eb6cd00c5 reserved 5 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session 39136ac5-945b-470b-8da3-d6ca0340d413 reserved 5 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session b9e1092f-899c-49fa-9f41-3675f5dcbc83 reserved 7 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session a8ec0f31-344a-412d-8beb-55bd6e445453 reserved 24 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session d5b747b2-2516-4dc0-b848-7cd611a0368a reserved 18 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session 8b1d0814-884a-4fc9-a8fc-5dc321b99dc3 reserved 39 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session eba9540b-6df3-407f-bbae-d7a18ae012c8 reserved 3 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)
+session 828830a4-8607-47b0-8162-f5b5f0736156 reserved 9 credits; quorum 3 shares | worker-7ffe5876dec8(own:worker:worker-7ffe5876dec8) worker-c32ddddce729(own:worker:worker-c32ddddce729) worker-cf37ca8c6e4e(own:worker:worker-cf37ca8c6e4e)

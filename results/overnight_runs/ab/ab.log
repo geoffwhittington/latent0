@@ -1,0 +1,16 @@
+== old rep 1 20:49:36
+exit 1
+== new rep 1 20:51:59
+exit 0
+== old rep 2 20:53:14
+exit 1
+== new rep 2 20:55:32
+exit 0
+== old rep 1 20:56:53
+exit 1
+== old rep 2 20:57:03
+exit 1
+== old rep 1 20:57:24
+exit 0
+== old rep 2 20:58:36
+exit 0

@@ -1,0 +1,19 @@
+{
+  "id": "stair_l350_bp4h",
+  "group": "Convex Staircase (Tied-QuaRot)",
+  "total_mib": 59.72,
+  "total_bpw": 3.72,
+  "heldout_ppl": 23.789,
+  "kl_div": 0.5975,
+  "top1_pct": 61.8,
+  "top5_pct": 94.9,
+  "decode_1t_tps": 117.0,
+  "decode_4t_tps": 218.6,
+  "compile_s": 122.0,
+  "counts": {
+    "b2_bal_gptq": 0,
+    "b3_bal_gptq": 202,
+    "b4_gptq": 8,
+    "svdllm_q4": 0
+  }
+}

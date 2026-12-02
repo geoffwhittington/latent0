@@ -1,0 +1,56 @@
+{
+  "entries": {
+    "4c6ef74006c53d0594eeba5c42f63d364138150c4e167a7fb1622e157cbdcf0c": {
+      "cache_key": "4c6ef74006c53d0594eeba5c42f63d364138150c4e167a7fb1622e157cbdcf0c",
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "model_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "hw_isa": "x86_64_avx2_fma_f16c",
+      "calib_hash": "calib12_v1",
+      "profile": "p2_exact_fused",
+      "output_path": "artifacts/smollm2-p2-exact-fused.latent",
+      "package_sha256": "e94b7a2c5359a3ba8b94f26dc159ed3151be009eed214822ab9e041e305a9565",
+      "package_bytes": 77947869,
+      "compile_time_s": 9.006564161,
+      "backend_counts": {
+        "bp4_avx2_i16_exact": 121,
+        "f32_vec": 61,
+        "q4_0_q8_0_avx2": 90
+      }
+    },
+    "e0203855ad3a54efb81a917ebe2b832c2ddd741d93e248ad4242823de47d75f0": {
+      "cache_key": "e0203855ad3a54efb81a917ebe2b832c2ddd741d93e248ad4242823de47d75f0",
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "model_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "hw_isa": "x86_64_avx2_fma_f16c",
+      "calib_hash": "calib12_v1",
+      "profile": "p2_staircase_compact",
+      "output_path": "artifacts/smollm2-p2-staircase.latent",
+      "package_sha256": "fdae2a401d92ea1a8a5bbb438bcb542f2e602f0eb29603d5dcaf594c7e8eff94",
+      "package_bytes": 68309007,
+      "compile_time_s": 119.749357592,
+      "backend_counts": {
+        "bp4_avx2_i16_exact": 1,
+        "calib_bp3_bal_gptq": 99,
+        "calib_bp4_gptq_exact": 111,
+        "f32_vec": 91
+      }
+    },
+    "eb31964d494f7c1f29e846cd0e125787d5f69f24bab8e9b721c3ab9e93bce4fc": {
+      "cache_key": "eb31964d494f7c1f29e846cd0e125787d5f69f24bab8e9b721c3ab9e93bce4fc",
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "model_sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+      "hw_isa": "x86_64_avx2_fma_f16c",
+      "calib_hash": "calib12_v1",
+      "profile": "p2_quarot_b4",
+      "output_path": "artifacts/smollm2-p2-quarot-b4.latent",
+      "package_sha256": "674a540587a976056fb8a9855c267fbcb03c29f6fe6fdfe2e767d07ac8a64840",
+      "package_bytes": 78151663,
+      "compile_time_s": 119.797556835,
+      "backend_counts": {
+        "bp4_avx2_i16_exact": 1,
+        "calib_bp4_gptq_exact": 210,
+        "f32_vec": 91
+      }
+    }
+  }
+}

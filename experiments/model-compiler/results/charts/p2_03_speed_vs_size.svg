@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520">
+<style>
+  text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #1f2937; }
+  .title { font-size: 16px; font-weight: 700; }
+  .sub { font-size: 11px; fill: #4b5563; }
+  .axis { font-size: 11px; fill: #374151; }
+  .tick { font-size: 10px; fill: #6b7280; }
+  .lbl { font-size: 9.5px; font-weight: 600; }
+  .grid { stroke: #e5e7eb; stroke-width: 1; stroke-dasharray: 3,3; }
+</style>
+<rect width="880" height="520" fill="#ffffff" rx="6"/>
+<text x="24" y="28" class="title">Chart 3: 4T Decode Speed (tok/s) vs Package Size (MiB) — SmolLM2-135M</text>
+<text x="24" y="45" class="sub">Smaller bitplane packages stream faster through L3/DDR4: 253 tok/s at 47.1 MiB vs 192 tok/s at 72.3 MiB Q4.</text>
+<line x1="72.0" y1="64" x2="72.0" y2="462" class="grid"/>
+<text x="72.0" y="480" text-anchor="middle" class="tick">45</text>
+<line x1="194.6" y1="64" x2="194.6" y2="462" class="grid"/>
+<text x="194.6" y="480" text-anchor="middle" class="tick">54</text>
+<line x1="317.2" y1="64" x2="317.2" y2="462" class="grid"/>
+<text x="317.2" y="480" text-anchor="middle" class="tick">64</text>
+<line x1="439.8" y1="64" x2="439.8" y2="462" class="grid"/>
+<text x="439.8" y="480" text-anchor="middle" class="tick">73</text>
+<line x1="562.4" y1="64" x2="562.4" y2="462" class="grid"/>
+<text x="562.4" y="480" text-anchor="middle" class="tick">83</text>
+<line x1="685.0" y1="64" x2="685.0" y2="462" class="grid"/>
+<text x="685.0" y="480" text-anchor="middle" class="tick">92</text>
+<line x1="72" y1="462.0" x2="685" y2="462.0" class="grid"/>
+<text x="64" y="466.0" text-anchor="end" class="tick">100</text>
+<line x1="72" y1="382.4" x2="685" y2="382.4" class="grid"/>
+<text x="64" y="386.4" text-anchor="end" class="tick">133</text>
+<line x1="72" y1="302.8" x2="685" y2="302.8" class="grid"/>
+<text x="64" y="306.8" text-anchor="end" class="tick">166</text>
+<line x1="72" y1="223.2" x2="685" y2="223.2" class="grid"/>
+<text x="64" y="227.2" text-anchor="end" class="tick">199</text>
+<line x1="72" y1="143.6" x2="685" y2="143.6" class="grid"/>
+<text x="64" y="147.6" text-anchor="end" class="tick">232</text>
+<line x1="72" y1="64.0" x2="685" y2="64.0" class="grid"/>
+<text x="64" y="68.0" text-anchor="end" class="tick">265</text>
+<rect x="72" y="64" width="613" height="398" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="378.5" y="504" text-anchor="middle" class="axis">Total Model Weight Size (MiB)</text>
+<text x="18" y="263.0" text-anchor="middle" class="axis" transform="rotate(-90 18 263.0)">4-Thread Decode Throughput (tok/s)</text>
+<circle cx="427.7" cy="443.9" r="4.0" fill="#6b7280" stroke="#ffffff" stroke-width="1.2"/>
+<text x="434.7" y="438.9" class="lbl" fill="#6b7280">p1_uniform_q4_8t</text>
+<circle cx="427.7" cy="241.0" r="4.0" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="434.7" y="236.0" class="lbl" fill="#d97706">q4_mse_fused</text>
+<circle cx="427.7" cy="190.2" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text x="434.7" y="185.2" class="lbl" fill="#2563eb">bp4_exact_fused</text>
+<circle cx="427.7" cy="222.7" r="4.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="603.7" cy="232.1" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="274.3" cy="345.0" r="4.0" fill="#0891b2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="274.3" cy="366.5" r="4.0" fill="#0891b2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="603.7" cy="274.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="427.7" cy="224.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<text x="434.7" y="219.4" class="lbl" fill="#059669">b4_gptq_tiedqr_bp4h</text>
+<circle cx="438.8" cy="227.1" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="262.7" cy="187.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="562.5" cy="280.4" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="521.7" cy="266.9" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="479.7" cy="299.7" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="437.5" cy="262.8" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="373.5" cy="259.6" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="315.5" cy="268.1" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="386.5" cy="223.0" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="303.6" cy="220.8" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="261.4" cy="217.9" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="230.5" cy="209.7" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="197.5" cy="221.8" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="163.8" cy="220.8" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="139.4" cy="212.8" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="112.7" cy="210.7" r="4.0" fill="#9ca3af" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="564.0" cy="271.7" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="522.0" cy="265.7" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="481.4" cy="240.8" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="440.1" cy="229.2" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="398.8" cy="217.7" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="357.6" cy="200.5" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="315.5" cy="184.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="275.1" cy="163.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="387.9" cy="252.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="345.9" cy="241.8" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="305.3" cy="185.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="312.3" y="180.6" class="lbl" fill="#dc2626">stair_l375_bp4h</text>
+<circle cx="264.0" cy="175.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="271.0" y="170.9" class="lbl" fill="#dc2626">stair_l350_bp4h</text>
+<circle cx="222.8" cy="200.5" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="181.6" cy="143.8" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="188.6" y="138.8" class="lbl" fill="#dc2626">stair_l300_bp4h</text>
+<circle cx="139.4" cy="118.0" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="99.0" cy="92.9" r="5.5" fill="#dc2626" stroke="#111827" stroke-width="1.2"/>
+<text x="106.0" y="87.9" class="lbl" fill="#dc2626">stair_l250_bp4h</text>
+<circle cx="705" cy="74" r="4.5" fill="#6b7280"/>
+<text x="715" y="78" class="tick">Phase 1 Baseline</text>
+<circle cx="705" cy="94" r="4.5" fill="#d97706"/>
+<text x="715" y="98" class="tick">Phase 2 Fused Baseline</text>
+<circle cx="705" cy="114" r="4.5" fill="#2563eb"/>
+<text x="715" y="118" class="tick">Phase 2 Exact Bitplane</text>
+<circle cx="705" cy="134" r="4.5" fill="#7c3aed"/>
+<text x="715" y="138" class="tick">Phase 2 Approx Bitplane</text>
+<circle cx="705" cy="154" r="4.5" fill="#0891b2"/>
+<text x="715" y="158" class="tick">Vector-GPTQ (2.5b)</text>
+<circle cx="705" cy="174" r="4.5" fill="#059669"/>
+<text x="715" y="178" class="tick">Tied-QuaRot GPTQ</text>
+<circle cx="705" cy="194" r="4.5" fill="#9ca3af"/>
+<text x="715" y="198" class="tick">Naive Fisher-KL Knapsack</text>
+<circle cx="705" cy="214" r="4.5" fill="#dc2626"/>
+<text x="715" y="218" class="tick">Convex Staircase (Tied-QuaRot)</text>
+<line x1="699" y1="244" x2="717" y2="244" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2"/>
+<text x="723" y="248" class="tick">Pareto Frontier</text>
+</svg>

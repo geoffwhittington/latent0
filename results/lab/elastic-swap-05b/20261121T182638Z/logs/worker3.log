@@ -1,0 +1,42 @@
+Registered worker-e98e8e590931 with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795285598680,
+  "registered_at_unix_ms": 1795285598680,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:1",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:3221225472",
+      "mem:1073741824",
+      "threads:2",
+      "verified-id:w-4cc39fbf9ae381c7"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-e98e8e590931/session",
+    "max_cache_bytes": 3221225472,
+    "max_memory_bytes": 1073741824,
+    "max_threads": 2,
+    "platform": "linux-x86_64",
+    "public_key": "e98e8e590931e40bbcb2020e3d054b97001f59585a0d2362d9325782bdc0f76c",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-e98e8e590931"
+  },
+  "relay_connected": false
+}
+Linked worker worker-e98e8e590931 to account 4db6d4d4-5093-477f-a330-b284052c4bdb: "online"
+Worker worker-e98e8e590931 starting; Ctrl-C stops it
+connected to account API worker event stream
+[party 0] preloaded the last signed piece in 0.0s
+worker active at ws://127.0.0.1:18788/v1/workers/worker-e98e8e590931/session (in-process party host)
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 25]): 114 shards (1666.9 MB), cache hits 17 misses 114, downloaded 1666.9 MB, resident 1057.6 MB / budget 1.1 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 25]): 114 shards (1666.9 MB), cache hits 59 misses 114, downloaded 1666.9 MB, resident 1064.6 MB / budget 1.1 GB
+[party 0] w-4cc39fbf9ae381c7 job Some([0, 25]): 114 shards (1666.9 MB), cache hits 101 misses 114, downloaded 1666.9 MB, resident 1064.6 MB / budget 1.1 GB

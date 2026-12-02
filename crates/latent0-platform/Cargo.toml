@@ -1,0 +1,15 @@
+[package]
+name = "latent0-platform"
+version = "0.3.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Shared domain logic for the unified Latent0 distributed inference platform: pools, cross-pool authorization, policy-aware scheduling, tokenless worker enrollment, pool credits, model management, and authorization-scoped statistics."
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["clock", "serde"] }
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4", "serde"] }

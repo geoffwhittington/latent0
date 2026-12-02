@@ -1,0 +1,24 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+warning: unused import: `std::path::PathBuf`
+ --> crates/latent0-engine/tests/remote_workers.rs:8:5
+  |
+8 | use std::path::PathBuf;
+  |     ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `latent0-engine` (test "remote_workers") generated 1 warning (run `cargo fix --test "remote_workers" -p latent0-engine` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1.35s
+     Running tests/remote_workers.rs (target/release/build/latent0-engine/2ab98cab315a504d/out/remote_workers-2ab98cab315a504d)
+
+running 4 tests
+test failed_remote_worker_is_replaced_by_a_fresh_pinned_endpoint ... ok
+test failed_remote_worker_is_replaced_by_a_spare_requested_at_failure_time has been running for over 60 seconds
+test verified_full_model_inference_runs_across_two_pinned_websocket_workers has been running for over 60 seconds
+test worker_unreachable_at_session_start_is_substituted_by_a_requested_spare has been running for over 60 seconds
+test failed_remote_worker_is_replaced_by_a_spare_requested_at_failure_time ... ok
+test verified_full_model_inference_runs_across_two_pinned_websocket_workers ... ok
+test worker_unreachable_at_session_start_is_substituted_by_a_requested_spare ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 105.19s
+

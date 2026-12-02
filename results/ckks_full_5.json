@@ -1,0 +1,89 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.00008591896948217936,
+      "mean_abs_logit_err": 0.000039877115192188556,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.00006062252608707297,
+      "mean_abs_logit_err": 0.00002584556260341585,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.000036032873412139566,
+      "mean_abs_logit_err": 6.007417611730254e-6,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "\n",
+      "encrypted_top1": "\n",
+      "max_abs_logit_err": 0.000030372896578256814,
+      "mean_abs_logit_err": 5.2587090684318034e-6,
+      "position": 7,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "The",
+      "encrypted_top1": "The",
+      "max_abs_logit_err": 0.00005924543918212066,
+      "mean_abs_logit_err": 7.3464299863772674e-6,
+      "position": 8,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": " capital",
+      "encrypted_top1": " capital",
+      "max_abs_logit_err": 0.000028607905392163957,
+      "mean_abs_logit_err": 4.341953720636901e-6,
+      "position": 9,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.\n\nThe capital",
+  "generated": " Helsinki.\n\nThe capital",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 547486128,
+    "bytes_up": 459957172,
+    "client_crypto_s": 6.89062847000001,
+    "client_keygen_s": 1.549731566,
+    "client_plain_s": 0.013771630000000002,
+    "generated_tokens": 6,
+    "per_generated_token_wall_s": [
+      51.223624483,
+      52.197000358,
+      52.077754072,
+      52.36557279,
+      52.129564026
+    ],
+    "prefill_wall_s": 201.621488006,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 65019214,
+    "rotation_keys": 62,
+    "round_trips": 726,
+    "server_compute_s": 453.9156181240007,
+    "server_ready": {
+      "encode_s": 17.275074129,
+      "key_prepare_s": 0.322310982,
+      "matrices": 121,
+      "rss_bytes": 10757873664
+    },
+    "wall_s": 484.49315575
+  }
+}

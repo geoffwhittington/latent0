@@ -1,0 +1,17 @@
+[Unit]
+Description=Latent0 Verified Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=latent0
+WorkingDirectory=/opt/latent0/worker
+EnvironmentFile=/etc/latent0/worker.env
+ExecStart=/opt/latent0/worker/bin/latent0 worker run
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

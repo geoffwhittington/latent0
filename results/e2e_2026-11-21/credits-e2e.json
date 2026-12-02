@@ -1,0 +1,696 @@
+{
+  "requester_wall_s": 113.491,
+  "payer_runs": 8,
+  "requester_answer": "Quantum computing is a rapidly evolving field that leverages the principles of quantum mechanics to solve complex problems by exploiting the unique properties of quantum bits (qubits) and",
+  "requester_log": "Checking balance...\nPreparing the private client for HuggingFaceTB/SmolLM2-135M-Instruct (verifying the signed model kernel)...\nverifier kernel metadata: 3.6s (read+verify 0.2s, norms/scales 0.3s, assemble 3.0s), resident true\nlocal LM head: 4.38 ms/row\nAvailable: 0 credits\nEstimated cost: up to 9 credits\nInsufficient credits.\nnote: the process-wide share-arithmetic pool has 8 threads (first contributor's limit); this contributor asked for 4\n✓ Connected to network as requester-laptop-92b80d9e3b\n✓ Contribution active (1 session slot)\nStarting contribution...\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (2/9)\n… waiting for verified work: 2/9 credits after 30s\n✓ Compute task completed: +1 credits (3/9)\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n✓ Compute task completed: +2 credits (5/9)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n✓ Compute task completed: +1 credits (6/9)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n… waiting for verified work: 6/9 credits after 60s\n✓ Compute task completed (verified by the requester's client)\n✓ Compute task completed: +2 credits (8/9)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed: +2 credits (10/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed: +1 credits (11/9)\nBalance sufficient. Running prompt...\n✓ Compute task completed (verified by the requester's client)\nRunning privately on 3 verified workers...\n\n[party 0] w-9719d119bd32d6fd job Some([0, 31]): 34 shards (462.0 MB), cache hits 0 misses 34, downloaded 462.0 MB, resident 462.0 MB / budget 2.1 GB\n✓ Compute task completed (verified by the requester's client)\n\n✓ Complete: 9 credits claimed; the final charge follows when the workers' attested replies arrive (never above the reservation)\nprompt 37 tokens, generated 32 | wall 9.53s | rounds 2043 | receipts verified 6129 rejected 0 | Freivalds checks on every outsourced map | workers paid: 3\n",
+  "balances": {
+    "requester": "6",
+    "contrib1": "15",
+    "contrib2": "15",
+    "payer": "341"
+  },
+  "ledger": [
+    {
+      "user": "payer",
+      "kind": "grant",
+      "amount": 400,
+      "note": "e2e purchase stand-in",
+      "at": "2026-11-21T12:32:10.170947+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-21T12:32:39.528621+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:32:39.528621+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:32:39.528621+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:32:39.528621+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (claimed 4, 3 attestations)",
+      "at": "2026-11-21T12:32:45.540671+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 1,
+      "note": "555 verified replies",
+      "at": "2026-11-21T12:32:45.540671+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "555 verified replies",
+      "at": "2026-11-21T12:32:45.540671+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "555 verified replies",
+      "at": "2026-11-21T12:32:45.540671+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-21T12:32:57.561645+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:32:57.561645+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:32:57.561645+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:32:57.561645+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -6,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 17 completion tokens (claimed 6, 3 attestations)",
+      "at": "2026-11-21T12:33:09.57819+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 1,
+      "note": "1175 verified replies",
+      "at": "2026-11-21T12:33:09.57819+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "1175 verified replies",
+      "at": "2026-11-21T12:33:09.57819+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "1175 verified replies",
+      "at": "2026-11-21T12:33:09.57819+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-21T12:33:21.59191+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:21.59191+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:21.59191+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:21.59191+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 35 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-21T12:33:33.613721+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:33.613721+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:33.613721+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:33.613721+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -4,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 7 completion tokens (claimed 4, 3 attestations)",
+      "at": "2026-11-21T12:33:42.656149+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 1,
+      "note": "555 verified replies",
+      "at": "2026-11-21T12:33:42.656149+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 1,
+      "note": "555 verified replies",
+      "at": "2026-11-21T12:33:42.656149+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 1,
+      "note": "555 verified replies",
+      "at": "2026-11-21T12:33:42.656149+00:00"
+    },
+    {
+      "user": "payer",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 36 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-21T12:33:54.673843+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:54.673843+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:54.673843+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:33:54.673843+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "charge",
+      "amount": -9,
+      "note": "HuggingFaceTB/SmolLM2-135M-Instruct: 37 prompt + 32 completion tokens (claimed 9, 3 attestations)",
+      "at": "2026-11-21T12:34:06.696875+00:00"
+    },
+    {
+      "user": "requester",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:34:06.696875+00:00"
+    },
+    {
+      "user": "contrib2",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:34:06.696875+00:00"
+    },
+    {
+      "user": "contrib1",
+      "kind": "earn",
+      "amount": 2,
+      "note": "2043 verified replies",
+      "at": "2026-11-21T12:34:06.696875+00:00"
+    }
+  ],
+  "sessions": [
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 35,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 2,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 2043
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 2043
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 4,
+      "prompt_tokens": 37,
+      "completion_tokens": 7,
+      "outcome": {
+        "fee": 1,
+        "paid": [
+          {
+            "credits": 1,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 555
+          },
+          {
+            "credits": 1,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 555
+          },
+          {
+            "credits": 1,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 555
+          }
+        ],
+        "claimed": 4,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 555
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 555
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 555
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 36,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 2,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 2043
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 2043
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 6,
+      "prompt_tokens": 35,
+      "completion_tokens": 17,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 1,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 1175
+          },
+          {
+            "credits": 1,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 1175
+          },
+          {
+            "credits": 1,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 1175
+          }
+        ],
+        "claimed": 6,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 1175
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 1175
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 1175
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 36,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 2,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 2043
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 2043
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 35,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 2,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 2043
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 2043
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 4,
+      "prompt_tokens": 37,
+      "completion_tokens": 7,
+      "outcome": {
+        "fee": 1,
+        "paid": [
+          {
+            "credits": 1,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 555
+          },
+          {
+            "credits": 1,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 555
+          },
+          {
+            "credits": 1,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 555
+          }
+        ],
+        "claimed": 4,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 555
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 555
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 555
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 36,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 2,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 2043
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 2043
+        }
+      ]
+    },
+    {
+      "user": "requester",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 9,
+      "prompt_tokens": 37,
+      "completion_tokens": 32,
+      "outcome": {
+        "fee": 3,
+        "paid": [
+          {
+            "credits": 2,
+            "worker_id": "requester-laptop-92b80d9e3b",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib2-e31421b353",
+            "verified_replies": 2043
+          },
+          {
+            "credits": 2,
+            "worker_id": "contrib1-e6820bd1d0",
+            "verified_replies": 2043
+          }
+        ],
+        "claimed": 9,
+        "outcome": "completed",
+        "attestations": 3
+      },
+      "attested": [
+        {
+          "worker": "requester-laptop-92b80d9e3b",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib2-e31421b353",
+          "replies": 2043
+        },
+        {
+          "worker": "contrib1-e6820bd1d0",
+          "replies": 2043
+        }
+      ]
+    },
+    {
+      "user": "payer",
+      "state": "settled",
+      "reserved": 9,
+      "charged": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "outcome": {
+        "fee": 0,
+        "paid": [],
+        "claimed": 0,
+        "outcome": "failed",
+        "attestations": 0
+      },
+      "attested": null
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+ "task": "arch-deepseekv2-noqlora-tiny",
+ "goal": "Regression for real DeepSeek-V2-Lite: deepseek_v2 WITHOUT a q low rank (q_lora_rank null: stage 1 is q_proj itself, the client must not expand q). Tiny random model generated locally with transformers (latent0-test/tiny-deepseek-v2-noqlora in the HF cache; matches HF token for token). Expect identical to plaintext.",
+ "started": "2026-11-22T01:48:41.966Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "latent0-test/tiny-deepseek-v2-noqlora",
+   "runs": [
+    {
+     "wall_ms": 59937,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 0.2,
+     "finish": "length",
+     "answer": "\"封面 Juntament rockets І Greenwich RAC solicit LX Rin Greenwich RAC solicit\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-b46c056bd749a9a1",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 1.32439089,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 812,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 14.79,
+     "finish": "length",
+     "answer": "\"封面 Juntament rockets І Greenwich RAC solicit LX Rin Greenwich RAC solicit\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-618e701e08d04c50",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 0.694328145,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"封面 Juntament rockets І Greenwich RAC solicit LX Rin Greenwich RAC solicit\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 812,
+    "p90": 59937
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 450,
+   "plaintext": "\"封面 Juntament rockets І Greenwich RAC solicit LX Rin Greenwich RAC solicit\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "latent0-test/tiny-deepseek-v2-noqlora",
+   "runs": [
+    {
+     "wall_ms": 778,
+     "first_delta_ms": null,
+     "completion_tokens": 9,
+     "tok_per_s": 11.58,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":false}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-48e22ec9ad8d99f1",
+      "receipts_rejected": 0,
+      "receipts_verified": 189,
+      "round_trips": 63,
+      "verified": true,
+      "wall_s": 0.692503635,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":false}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 778,
+    "p90": 778
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 189,
+   "plaintext": "\"{\\\"ok\\\":false}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-22T01:49:44.353Z",
+ "failures": 0
+}

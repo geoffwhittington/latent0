@@ -1,0 +1,169 @@
+{
+ "task": "elastic-pack-135m",
+ "goal": "S8 CP4: nodes offer RAM as small slots (4 x 512 MiB), so no slot holds the whole model and every node must hold several pieces of its party. Outputs must stay identical to plaintext with 0 rejected receipts.",
+ "started": "2026-11-21T18:46:56.547Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "threads": 4,
+  "sessions": 4
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 5873,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 2.04,
+     "finish": "length",
+     "answer": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-314d6d6d329a0543",
+      "receipts_rejected": 0,
+      "receipts_verified": 2409,
+      "round_trips": 803,
+      "verified": true,
+      "wall_s": 5.584750792,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 3052,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 3.93,
+     "finish": "length",
+     "answer": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-bb8627fe6042e503",
+      "receipts_rejected": 0,
+      "receipts_verified": 2232,
+      "round_trips": 744,
+      "verified": true,
+      "wall_s": 2.778525051,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Hello, I'm a helpful AI assistant named SmolLM\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 3052,
+    "p90": 5873
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 4641,
+   "plaintext": "\"Hello, I'm a helpful AI assistant named SmolLM\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 7305,
+     "first_delta_ms": null,
+     "completion_tokens": 13,
+     "tok_per_s": 1.78,
+     "finish": "stop",
+     "answer": "\"{\\\"city\\\":\\\"Helsinki\\\",\\\"capital\\\":true}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-46beb873ee1bef65",
+      "receipts_rejected": 0,
+      "receipts_verified": 2781,
+      "round_trips": 927,
+      "verified": true,
+      "wall_s": 7.021697572,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"city\\\":\\\"Helsinki\\\",\\\"capital\\\":true}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 7305,
+    "p90": 7305
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2781,
+   "plaintext": "\"{\\\"city\\\":\\\"Helsinki\\\",\\\"capital\\\":true}\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decode-4",
+   "kind": "tests.json",
+   "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+   "runs": [
+    {
+     "wall_ms": 2043,
+     "first_delta_ms": null,
+     "completion_tokens": 4,
+     "tok_per_s": 1.96,
+     "finish": "length",
+     "answer": "\"Rain forms when warm\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-48a010dadaa6b147",
+      "receipts_rejected": 0,
+      "receipts_verified": 921,
+      "round_trips": 307,
+      "verified": true,
+      "wall_s": 1.828115027,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"Rain forms when warm\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 2043,
+    "p90": 2043
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 921,
+   "plaintext": "\"Rain forms when warm\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T18:47:19.043Z",
+ "failures": 0
+}

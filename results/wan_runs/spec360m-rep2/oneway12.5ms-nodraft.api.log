@@ -1,0 +1,7 @@
+Latent0 API listening on 127.0.0.1:18789
+local LM head: 12.74 ms/row
+latent0 verified client ready for HuggingFaceTB/SmolLM2-360M-Instruct in 28.6s on /tmp/latent0-api-client-3999552-487a0c5964044efca12132b9ee1c6ed3/client.sock
+task aa4adbfa-e50f-4355-9bf2-123f104b6695 quorum at 1795111221431 ms: 3 shares + 0 spare | worker-f913b0afed18(worker:worker-f913b0afed18) worker-2087d0af706c(worker:worker-2087d0af706c) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task aa4adbfa-e50f-4355-9bf2-123f104b6695 verified: setup 0.74s (worker load 0.13s, freivalds 0.005s) | prefill 35 tokens (0 cached) 13.88s | decode 1 tokens 0.00s | client wall 15.03s | receipts 387 rejected 0 | rounds 129 | up 46.96 MB down 194.23 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":0,"proposed":0,"width":1}
+task c89a2a73-00e9-419e-972c-238ae821ff2c quorum at 1795111237096 ms: 3 shares + 0 spare | worker-2087d0af706c(worker:worker-2087d0af706c) worker-f913b0afed18(worker:worker-f913b0afed18) worker-be5bdf75d528(worker:worker-be5bdf75d528)
+task c89a2a73-00e9-419e-972c-238ae821ff2c verified: setup 0.74s (worker load 0.13s, freivalds 0.001s) | prefill 40 tokens (24 cached) 12.31s | decode 32 tokens 155.27s | client wall 168.45s | receipts 6525 rejected 0 | rounds 2175 | up 63.60 MB down 295.91 MB | prefill "plain" draft {"accepted":0,"draft_s":0.0,"passes":31,"proposed":0,"width":1}

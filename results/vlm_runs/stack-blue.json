@@ -1,0 +1,43 @@
+{
+ "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+ "draft": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "k": 3,
+ "one_way_delay_ms_per_hop": 0.0,
+ "round_rtt_ms": 0.0,
+ "max_tokens": 8,
+ "topology": "1 host: 3 pool contributors (1 thread each), client, coordinator, API; Shamir t=2/n=3, Freivalds, receipts",
+ "summary": {
+  "base": {
+   "runs": 1,
+   "median_s_per_token": 0.215402428,
+   "mean_s_per_token": 0.215402428,
+   "median_prefill_s": 9.88486103,
+   "identical_to_base": "1/1",
+   "receipts_rejected": 0,
+   "passes": 2,
+   "tokens": 2,
+   "speedup_vs_base": 1.0
+  }
+ },
+ "runs": [
+  {
+   "config": "base",
+   "prompt": 0,
+   "repeat": 1,
+   "completion_tokens": 2,
+   "prefill_s": 9.88486103,
+   "decode_s": 0.430804856,
+   "s_per_token": 0.215402428,
+   "session_wall_s": 10.610887907,
+   "rounds": 186,
+   "passes": 2,
+   "accepted": 0,
+   "cascade_overrides": 0,
+   "receipts_verified": 558,
+   "receipts_rejected": 0,
+   "text": " Blue<end_of_utterance>",
+   "bytes_up": 66118122,
+   "bytes_down": 268051965
+  }
+ ]
+}

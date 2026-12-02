@@ -1,0 +1,80 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " The",
+      "encrypted_top1": " The",
+      "max_abs_logit_err": 0.0008816589688649401,
+      "mean_abs_logit_err": 0.00023180810574826202,
+      "position": 527,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": " quarterly",
+      "encrypted_top1": " quarterly",
+      "max_abs_logit_err": 0.0010417034541205794,
+      "mean_abs_logit_err": 0.0001982951001047358,
+      "position": 528,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": " report",
+      "encrypted_top1": " report",
+      "max_abs_logit_err": 0.0013386369646468665,
+      "mean_abs_logit_err": 0.00036078703158136843,
+      "position": 529,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report",
+  "generated": " The quarterly report",
+  "prompt": "The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected. The quarterly report shows revenue growth in the northern region, while costs in logistics and staffing rose faster than expected.",
+  "stats": {
+    "bytes_down": 1321170384,
+    "bytes_up": 830390736,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 1.5530532180000018,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 5.658013466999997,
+    "generated_tokens": 3,
+    "per_generated_token_wall_s": [
+      0.147554158,
+      0.147924533
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 70.570077799,
+    "prompt_tokens": 528,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 186,
+    "secret_sharing": {
+      "bytes_down": 1321170384,
+      "bytes_up": 830390736,
+      "client_share_s": 1.5530532180000018,
+      "late_responses_ignored": 0,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 2,
+      "party_compute_max_s": 62.08048369800001,
+      "party_compute_sum_s": 122.23119023900001,
+      "rounds": 186,
+      "simulated_latency_s": 0.0,
+      "threshold": null
+    },
+    "server_compute_s": 65.06087242699995,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "wall_s": 88.202335852,
+    "worker_compute_critical_path_s": 62.08048369800001,
+    "worker_compute_sum_s": 122.23119023900001,
+    "worker_stats": {},
+    "workers": 2
+  }
+}

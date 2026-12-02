@@ -1,0 +1,172 @@
+{
+ "task": "arch-qwen3-06b",
+ "goal": "Architecture step toward GLM 5.3: Qwen3 (explicit head_dim 128 != hidden/heads, per-head q/k RMSNorm before RoPE) on the verified tier, identical to plaintext.",
+ "started": "2026-11-21T21:46:54.731Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 4096,
+  "threads": 1,
+  "cache_mib": 8192
+ },
+ "cases": [
+  {
+   "id": "capital",
+   "kind": "chat",
+   "model": "Qwen/Qwen3-0.6B",
+   "runs": [
+    {
+     "wall_ms": 21564,
+     "first_delta_ms": null,
+     "completion_tokens": 13,
+     "tok_per_s": 0.6,
+     "finish": "stop",
+     "answer": "\"<think>\\n\\n</think>\\n\\nThe capital of France is **Paris**.\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-7ddd1334e35413ca",
+      "receipts_rejected": 0,
+      "receipts_verified": 2601,
+      "round_trips": 867,
+      "verified": true,
+      "wall_s": 21.363237424,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 11318,
+     "first_delta_ms": null,
+     "completion_tokens": 13,
+     "tok_per_s": 1.15,
+     "finish": "stop",
+     "answer": "\"<think>\\n\\n</think>\\n\\nThe capital of France is **Paris**.\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-56cd09e55882e694",
+      "receipts_rejected": 0,
+      "receipts_verified": 2436,
+      "round_trips": 812,
+      "verified": true,
+      "wall_s": 11.210815249,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"<think>\\n\\n</think>\\n\\nThe capital of France is **Paris**.\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "contains": {
+     "ok": true,
+     "detail": "paris"
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 11318,
+    "p90": 21564
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 5037,
+   "plaintext": "\"<think>\\n\\n</think>\\n\\nThe capital of France is **Paris**.\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "Qwen/Qwen3-0.6B",
+   "runs": [
+    {
+     "wall_ms": 20287,
+     "first_delta_ms": null,
+     "completion_tokens": 10,
+     "tok_per_s": 0.49,
+     "finish": "stop",
+     "answer": "\"{\\\"capital\\\":false,\\\"city\\\":\\\"Helsinki\\\"}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-338c3a72a1ad1473",
+      "receipts_rejected": 0,
+      "receipts_verified": 2079,
+      "round_trips": 693,
+      "verified": true,
+      "wall_s": 20.119676348,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"capital\\\":false,\\\"city\\\":\\\"Helsinki\\\"}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 20287,
+    "p90": 20287
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 2079,
+   "plaintext": "\"{\\\"capital\\\":false,\\\"city\\\":\\\"Helsinki\\\"}\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "decision",
+   "kind": "decision",
+   "model": "Qwen/Qwen3-0.6B",
+   "runs": [
+    {
+     "wall_ms": 23067,
+     "first_delta_ms": null,
+     "completion_tokens": 5,
+     "tok_per_s": 0.22,
+     "answer": "{\"decision\":\"east\"}",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-fd3a31d8e644b0f9",
+      "receipts_rejected": 0,
+      "receipts_verified": 1209,
+      "round_trips": 403,
+      "verified": true,
+      "wall_s": 22.781720792,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "{\"decision\":\"east\"}"
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 23067,
+    "p90": 23067
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 1209,
+   "plaintext": "{\"decision\":\"east\"}",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T21:48:26.015Z",
+ "failures": 0
+}

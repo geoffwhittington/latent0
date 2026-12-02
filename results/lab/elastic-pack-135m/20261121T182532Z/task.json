@@ -1,0 +1,15 @@
+{
+  "name": "elastic-pack-135m",
+  "goal": "S8 CP4: nodes offer RAM as small slots (4 x 512 MiB), so no slot holds the whole model and every node must hold several pieces of its party. Outputs must stay identical to plaintext with 0 rejected receipts.",
+  "models": ["HuggingFaceTB/SmolLM2-135M-Instruct"],
+  "stack": {"workers": 3, "mem_mib": 2048, "threads": 4, "sessions": 4},
+  "defaults": {"repeat": 1, "compare_plaintext": true, "max_tokens": 24},
+  "cases": [
+    {"id": "text", "kind": "chat", "prompt": "Say hi in five words.", "max_tokens": 12, "repeat": 2,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0, "deterministic": true}},
+    {"id": "object", "kind": "chat", "prompt": "Describe the city of Helsinki.", "max_tokens": 96,
+     "response_format": {"type": "json_schema", "json_schema": {"name": "city", "schema": {"type": "object", "properties": {"city": {"type": "string"}, "capital": {"type": "boolean"}}, "required": ["city", "capital"]}}},
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "decode-4", "kind": "tests.json", "test": "text-decode-4"}
+  ]
+}

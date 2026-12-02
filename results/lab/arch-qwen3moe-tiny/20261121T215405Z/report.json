@@ -1,0 +1,125 @@
+{
+ "task": "arch-qwen3moe-tiny",
+ "goal": "Architecture step toward GLM 5.3: Qwen3-MoE (softmax router with top-k renormalisation, experts in the option-B dense view, q_dim > hidden) on the verified tier, identical to plaintext. A tiny random-weight test model (answers are noise; equality with plaintext is the check).",
+ "started": "2026-11-21T21:54:09.615Z",
+ "stack": {
+  "workers": 3,
+  "mem_mib": 2048,
+  "cache_mib": 8192,
+  "threads": 1
+ },
+ "cases": [
+  {
+   "id": "text",
+   "kind": "chat",
+   "model": "trl-internal-testing/tiny-Qwen3MoeForCausalLM",
+   "runs": [
+    {
+     "wall_ms": 1559,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 7.7,
+     "finish": "length",
+     "answer": "\" החל清净_uintipay教材 Madrid清净 хозяйств清净 Madrid清净 Madrid\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-b311c66be35a7954",
+      "receipts_rejected": 0,
+      "receipts_verified": 225,
+      "round_trips": 75,
+      "verified": true,
+      "wall_s": 1.375578798,
+      "workers_paid": 3
+     }
+    },
+    {
+     "wall_ms": 1068,
+     "first_delta_ms": null,
+     "completion_tokens": 12,
+     "tok_per_s": 11.24,
+     "finish": "length",
+     "answer": "\" החל清净_uintipay教材 Madrid清净 хозяйств清净 Madrid清净 Madrid\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-0857970081215b99",
+      "receipts_rejected": 0,
+      "receipts_verified": 216,
+      "round_trips": 72,
+      "verified": true,
+      "wall_s": 0.879193096,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\" החל清净_uintipay教材 Madrid清净 хозяйств清净 Madrid清净 Madrid\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    },
+    "deterministic": {
+     "ok": true,
+     "detail": true
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 1068,
+    "p90": 1559
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 441,
+   "plaintext": "\" החל清净_uintipay教材 Madrid清净 хозяйств清净 Madrid清净 Madrid\"",
+   "identical_to_plaintext": true
+  },
+  {
+   "id": "object",
+   "kind": "chat",
+   "model": "trl-internal-testing/tiny-Qwen3MoeForCausalLM",
+   "runs": [
+    {
+     "wall_ms": 1290,
+     "first_delta_ms": null,
+     "completion_tokens": 9,
+     "tok_per_s": 6.98,
+     "finish": "stop",
+     "answer": "\"{\\\"ok\\\":false}\"",
+     "latent0": {
+      "client": "local",
+      "job_id": "job-c0fcc363a72fd591",
+      "receipts_rejected": 0,
+      "receipts_verified": 189,
+      "round_trips": 63,
+      "verified": true,
+      "wall_s": 1.054263154,
+      "workers_paid": 3
+     }
+    }
+   ],
+   "checks": {
+    "identical_to_plaintext": {
+     "ok": true,
+     "detail": "\"{\\\"ok\\\":false}\""
+    },
+    "receipts_rejected": {
+     "ok": true,
+     "detail": 0
+    }
+   },
+   "deterministic": true,
+   "wall_ms": {
+    "median": 1290,
+    "p90": 1290
+   },
+   "receipts_rejected": 0,
+   "receipts_verified": 189,
+   "plaintext": "\"{\\\"ok\\\":false}\"",
+   "identical_to_plaintext": true
+  }
+ ],
+ "finished": "2026-11-21T21:54:14.866Z",
+ "failures": 0
+}

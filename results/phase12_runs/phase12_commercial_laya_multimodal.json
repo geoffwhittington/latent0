@@ -1,0 +1,298 @@
+{
+  "laya_production_suite": {
+    "model_id": "convaiinnovations/laya",
+    "total_labeled_decisions": 8,
+    "native_accuracy_pct": 87.5,
+    "protected_2pc_head_accuracy_pct": 87.5,
+    "native_brier_score": 0.1354515457721636,
+    "protected_2pc_head_brier_score": 0.1354430454528844,
+    "native_ece": 0.17202782414907888,
+    "max_prob_diff_2pc_vs_native": 0.0010281059786547697,
+    "paraphrase_consistency_pct": 50.0,
+    "single_q_native_ms": 452.66224700000004,
+    "batched_4q_native_ms": 1442.1828150000001,
+    "batching_amortization_x": 1.2554920008528878,
+    "p50_ms_native": 374.436607,
+    "p95_ms_native": 392.945381,
+    "p99_ms_native": 392.945381,
+    "native_decisions_per_s": 2.773573473762409,
+    "protected_2pc_head_ms": 1813.049444,
+    "protected_2pc_head_rounds": 516,
+    "protected_2pc_head_wire_bytes": 1522816,
+    "ckks_n8192_0round_head_ms": 47.139459,
+    "ckks_n8192_0round_head_wire_bytes": 393260,
+    "ckks_n8192_0round_head_max_err": 0.00005835570738060847,
+    "complete_28l_modernbert_metro_island_est_ms": 254.0,
+    "complete_28l_modernbert_metro_island_decisions_per_s": 15.7,
+    "privacy_boundary_disclosure": "CRITICAL HONESTY: Scorer-only 2PC/CKKS hides decision weights/logits from untrusted workers ONLY while the trusted API runs ModernBERT-large. Full-input privacy against an untrusted encoder requires Complete Protected 28L ModernBERT inside a Metro Execution Island (~254 ms, 14.2 MB intra-island wire)."
+  },
+  "decision_economics": [
+    {
+      "daily_decisions": 1000,
+      "mode": "Latent0 Native/PrivatePool (Measured 4C CPU Baseline)",
+      "fixed_monthly_infra_usd": 45.0,
+      "marginal_cost_per_million_usd": 21.441311102430557,
+      "blended_cost_per_million_usd": 1521.4413111024305,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.009859072374688615,
+      "breakdown_notes": "Measured 2.77 dec/s/CPU-node; $88/mo all-in node cost (capex+power+margin), 60% util, 5% failover."
+    },
+    {
+      "daily_decisions": 1000,
+      "mode": "Latent0 Complete Protected 28L Metro Island (RSS3P CPU)",
+      "fixed_monthly_infra_usd": 62.99999999999999,
+      "marginal_cost_per_million_usd": 81.61698218923611,
+      "blended_cost_per_million_usd": 2181.6169821892363,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.006875634046883707,
+      "breakdown_notes": "Includes 3 independent operators (0-dealer RSS3P), metro peering, Freivalds+receipts, 5% redundancy."
+    },
+    {
+      "daily_decisions": 100000,
+      "mode": "Latent0 Native/PrivatePool (Measured 4C CPU Baseline)",
+      "fixed_monthly_infra_usd": 140.0,
+      "marginal_cost_per_million_usd": 21.441311102430557,
+      "blended_cost_per_million_usd": 68.10797776909722,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.22023851671024042,
+      "breakdown_notes": "Measured 2.77 dec/s/CPU-node; $88/mo all-in node cost (capex+power+margin), 60% util, 5% failover."
+    },
+    {
+      "daily_decisions": 100000,
+      "mode": "Latent0 Complete Protected 28L Metro Island (RSS3P CPU)",
+      "fixed_monthly_infra_usd": 196.0,
+      "marginal_cost_per_million_usd": 81.61698218923611,
+      "blended_cost_per_million_usd": 146.95031552256944,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.10207531672632726,
+      "breakdown_notes": "Includes 3 independent operators (0-dealer RSS3P), metro peering, Freivalds+receipts, 5% redundancy."
+    },
+    {
+      "daily_decisions": 1000000,
+      "mode": "Latent0 Native/PrivatePool (Measured 4C CPU Baseline)",
+      "fixed_monthly_infra_usd": 450.0,
+      "marginal_cost_per_million_usd": 21.441311102430557,
+      "blended_cost_per_million_usd": 36.44131110243056,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.4116207552971257,
+      "breakdown_notes": "Measured 2.77 dec/s/CPU-node; $88/mo all-in node cost (capex+power+margin), 60% util, 5% failover."
+    },
+    {
+      "daily_decisions": 1000000,
+      "mode": "Latent0 Complete Protected 28L Metro Island (RSS3P CPU)",
+      "fixed_monthly_infra_usd": 630.0,
+      "marginal_cost_per_million_usd": 81.61698218923611,
+      "blended_cost_per_million_usd": 102.61698218923611,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.14617463581552692,
+      "breakdown_notes": "Includes 3 independent operators (0-dealer RSS3P), metro peering, Freivalds+receipts, 5% redundancy."
+    },
+    {
+      "daily_decisions": 100000000,
+      "mode": "Latent0 Native/PrivatePool (Measured 4C CPU Baseline)",
+      "fixed_monthly_infra_usd": 4500.0,
+      "marginal_cost_per_million_usd": 21.441311102430557,
+      "blended_cost_per_million_usd": 22.941311102430557,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.653842316728393,
+      "breakdown_notes": "Measured 2.77 dec/s/CPU-node; $88/mo all-in node cost (capex+power+margin), 60% util, 5% failover."
+    },
+    {
+      "daily_decisions": 100000000,
+      "mode": "Latent0 Complete Protected 28L Metro Island (RSS3P CPU)",
+      "fixed_monthly_infra_usd": 6300.0,
+      "marginal_cost_per_million_usd": 81.61698218923611,
+      "blended_cost_per_million_usd": 83.7169821892361,
+      "commercial_api_benchmark_per_million_usd": 15.0,
+      "cost_advantage_x": 0.17917511606060524,
+      "breakdown_notes": "Includes 3 independent operators (0-dealer RSS3P), metro peering, Freivalds+receipts, 5% redundancy."
+    }
+  ],
+  "modality_capability_matrix": [
+    {
+      "modality": "Text generation (LLM)",
+      "real_checkpoint": "SmolLM2-135M/360M, Qwen2.5-0.5B/1.5B/7B",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "supported (CompactMpcV10 + RSS3P + Metro Islands)",
+      "partial_protected": "N/A (full transformer protected)",
+      "api_endpoint": "/v1/chat/completions, /v1/responses",
+      "blocking_operator_or_note": "Production-ready in Metro Islands; SwiGLU DCF/Mul dominates wire"
+    },
+    {
+      "modality": "Decision models (System One)",
+      "real_checkpoint": "convaiinnovations/laya (421M ModernBERT-large)",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "supported (Metro Island 28L + 0-round CKKS head)",
+      "partial_protected": "Scorer-head 2PC/CKKS (API runs encoder)",
+      "api_endpoint": "/v1/systemone, /typesafe/v1/models",
+      "blocking_operator_or_note": "HIGHEST commercial readiness; 0 autoregressive loop!"
+    },
+    {
+      "modality": "Embeddings",
+      "real_checkpoint": "BAAI/bge-small-en-v1.5",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "supported (2PC cos=0.9949 verified)",
+      "partial_protected": "N/A",
+      "api_endpoint": "/v1/embeddings",
+      "blocking_operator_or_note": "Single forward pass, practical over metro/LAN"
+    },
+    {
+      "modality": "Reranking",
+      "real_checkpoint": "BAAI/bge-small-en-v1.5 / Laya cross-encoder",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "supported (2PC / 0-round CKKS score head)",
+      "partial_protected": "Score-head only",
+      "api_endpoint": "/v1/rerank, /v1/systemone",
+      "blocking_operator_or_note": "Batchable across candidate documents"
+    },
+    {
+      "modality": "Image understanding (VLM)",
+      "real_checkpoint": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "partial_only (text decoder 2PC cos=0.9988; SigLIP vision tower at API/PrivatePool)",
+      "partial_protected": "Protected LLM decoder over API-encoded visual tokens",
+      "api_endpoint": "/v1/chat/completions (vision)",
+      "blocking_operator_or_note": "Full ViT patch Conv2D+GELU 2PC pending metro GPU acceleration"
+    },
+    {
+      "modality": "Image generation (Diffusion)",
+      "real_checkpoint": "stabilityai/sd-turbo (256-512px, 1-4 steps)",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict HTTP 422 refusal; ~686 MB/img Metro async target)",
+      "partial_protected": "REJECTED (CLIP-only leaks invertible embeddings)",
+      "api_endpoint": "/v1/images/generations, /v1/jobs",
+      "blocking_operator_or_note": "~18.2M spatial UNet+VAE GroupNorm/SiLU activations/image"
+    },
+    {
+      "modality": "Image editing (img2img)",
+      "real_checkpoint": "stabilityai/sd-turbo (VAE encode -> denoise -> decode)",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict HTTP 422 refusal)",
+      "partial_protected": "REJECTED",
+      "api_endpoint": "/v1/images/edits",
+      "blocking_operator_or_note": "Same spatial VAE+UNet GroupNorm/SiLU bottleneck"
+    },
+    {
+      "modality": "Speech recognition (ASR)",
+      "real_checkpoint": "openai/whisper-tiny.en",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict refusal; 4L encoder+decoder feasible next in Metro Island ~42 MB/30s)",
+      "partial_protected": "None",
+      "api_endpoint": "/v1/audio/transcriptions",
+      "blocking_operator_or_note": "Mel-spectrogram Conv1D + 1500-frame encoder attention"
+    },
+    {
+      "modality": "Text-to-speech (TTS)",
+      "real_checkpoint": "facebook/mms-tts-eng (VITS)",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict refusal)",
+      "partial_protected": "None",
+      "api_endpoint": "/v1/audio/speech",
+      "blocking_operator_or_note": "HiFi-GAN upsampling ConvTranspose1D + LeakyReLU (~1.2M audio samples/sec)"
+    },
+    {
+      "modality": "Music generation",
+      "real_checkpoint": "facebook/musicgen-small + EnCodec",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict refusal)",
+      "partial_protected": "Autoregressive LM decoder compatible with CompactMpcV10; EnCodec decoder at API",
+      "api_endpoint": "/v1/audio/music, /v1/jobs",
+      "blocking_operator_or_note": "50 Hz x 4 codebook autoregressive tokens + EnCodec Snake/Conv1D"
+    },
+    {
+      "modality": "General audio generation",
+      "real_checkpoint": "facebook/musicgen-small (acoustic continuation)",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict refusal)",
+      "partial_protected": "None",
+      "api_endpoint": "/v1/jobs (audio)",
+      "blocking_operator_or_note": "High-sample-rate neural codec synthesis"
+    },
+    {
+      "modality": "Video generation",
+      "real_checkpoint": "SD-Turbo temporal latent GIF pipeline (Phase 6)",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "unsupported (strict refusal; >8 GB wire/clip)",
+      "partial_protected": "REJECTED",
+      "api_endpoint": "/v1/videos/generations, /v1/jobs",
+      "blocking_operator_or_note": "3D spatiotemporal attention + frame-wise VAE decode"
+    },
+    {
+      "modality": "Video understanding",
+      "real_checkpoint": "SmolVLM-256M multi-frame visual tokenizer",
+      "native_local": true,
+      "private_pool": true,
+      "complete_protected_2pc_3pc": "partial_only (text decoder 2PC; frame ViT at API/PrivatePool)",
+      "partial_protected": "Protected LLM reasoning over frame embeddings",
+      "api_endpoint": "/v1/chat/completions (multi-frame)",
+      "blocking_operator_or_note": "Multi-frame ViT token count scales linearly with FPS"
+    }
+  ],
+  "autonomous_job_windows": [
+    {
+      "job_id": "win-llm-32",
+      "job_kind": "llm_32tok",
+      "steps_executed": 21,
+      "terminated_reason": "eos_private",
+      "api_round_trips": 1,
+      "coordinator_data_plane_bytes": 0,
+      "permit_verified": true
+    },
+    {
+      "job_id": "win-diff-4",
+      "job_kind": "diffusion_4step",
+      "steps_executed": 4,
+      "terminated_reason": "completed_window",
+      "api_round_trips": 1,
+      "coordinator_data_plane_bytes": 0,
+      "permit_verified": true
+    },
+    {
+      "job_id": "win-aud-1s",
+      "job_kind": "audio_1s",
+      "steps_executed": 50,
+      "terminated_reason": "completed_window",
+      "api_round_trips": 1,
+      "coordinator_data_plane_bytes": 0,
+      "permit_verified": true
+    },
+    {
+      "job_id": "win-laya-4q",
+      "job_kind": "laya_batch",
+      "steps_executed": 4,
+      "terminated_reason": "completed_window",
+      "api_round_trips": 1,
+      "coordinator_data_plane_bytes": 0,
+      "permit_verified": true
+    }
+  ],
+  "real_media_verification": {
+    "image_png_path": "results/phase12_runs/media/sd_turbo_compass_256.png",
+    "image_png_bytes": 151712,
+    "image_256_2step_ms": 14619.813151,
+    "image_pixel_stddev": 64.45533936179419,
+    "image_pk_sealed_refused": true,
+    "tts_wav_path": "results/phase12_runs/media/mms_tts_latent0.wav",
+    "tts_wav_bytes": 184364,
+    "tts_synth_ms": 7664.258518000001,
+    "tts_audio_duration_s": 5.76,
+    "tts_rtf": 1.330600437152778,
+    "tts_rms": 0.11207633765492521,
+    "asr_transcript": "Let Hensor Executes private compile models directly across independent workers.",
+    "asr_ms": 1044.243248,
+    "audio_pk_sealed_refused": true,
+    "est_protected_audio_bottleneck": "Whisper-tiny.en (4L enc+dec) is the most viable next complete-protected audio target (~42 MB/clip, ~120 rounds in Metro Island); MMS-TTS HiFi-GAN vocoder (~1.2M audio samples/sec LeakyReLU) remains GPU-island bound."
+  }
+}

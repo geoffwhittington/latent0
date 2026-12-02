@@ -1,0 +1,13 @@
+{
+  "name": "elastic-swap-05b",
+  "goal": "S8 CP5: nodes too small to hold the model in RAM (1 GiB) but with a 3 GiB disk cache. The planner places Qwen2.5-0.5B (1.67 GB kernel) in swap mode and the workers' LRU streams shards from disk every token. Outputs must be identical to plaintext; measure the cost.",
+  "models": ["Qwen/Qwen2.5-0.5B-Instruct"],
+  "stack": {"workers": 3, "mem_mib": 1024, "cache_mib": 3072, "threads": 2, "sessions": 1},
+  "defaults": {"repeat": 1, "compare_plaintext": true, "max_tokens": 16},
+  "cases": [
+    {"id": "text", "kind": "chat", "prompt": "Say hi in five words.", "max_tokens": 12, "repeat": 2,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0, "deterministic": true}},
+    {"id": "decision", "kind": "decision", "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?", "options": ["north", "east"],
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}}
+  ]
+}

@@ -1,0 +1,98 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"decode-64-a","batch_wall_s":18.46,"requests":[{"elapsed_s":18.46,"first_delta_s":4.26,"completion_tokens":64,"verified":true}]}
+{"case":"decode-64-b","batch_wall_s":18.65,"requests":[{"elapsed_s":18.65,"first_delta_s":2.24,"completion_tokens":64,"verified":true}]}
+{"case":"decode-64-c","batch_wall_s":17.25,"requests":[{"elapsed_s":17.25,"first_delta_s":2.1,"completion_tokens":64,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-20T20:58:43.970Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "decode-64-a",
+      "request_count": 1,
+      "max_tokens": 64,
+      "prompt_chars": 23,
+      "batch_wall_s": 18.46,
+      "aggregate_completion_tokens": 64,
+      "aggregate_completion_tokens_per_wall_second": 3.466,
+      "measurements": [
+        {
+          "elapsed_s": 18.46,
+          "first_delta_s": 4.26,
+          "completion_tokens": 64,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 3.466,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Rain is formed through a complex process involving the interaction of atmospheric moisture, wind, and the Earth's surface. Here's a simplified explanation of ho",
+          "output_chars": 312,
+          "output_sha256": "8e8a30decbdad8cfc68e4c7f6b2727ef711a365acf1e83c4ed11f7ea1f964240",
+          "task_id": "3946a110-7fed-44d6-aff7-312307b5f969"
+        }
+      ]
+    },
+    {
+      "name": "decode-64-b",
+      "request_count": 1,
+      "max_tokens": 64,
+      "prompt_chars": 46,
+      "batch_wall_s": 18.65,
+      "aggregate_completion_tokens": 64,
+      "aggregate_completion_tokens_per_wall_second": 3.432,
+      "measurements": [
+        {
+          "elapsed_s": 18.65,
+          "first_delta_s": 2.24,
+          "completion_tokens": 64,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 3.432,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Once upon a time, in a small village nestled between rolling hills and dense forests, lived a lighthouse keeper named Edwin. Edwin was a kind and gentle soul wh",
+          "output_chars": 323,
+          "output_sha256": "c7a9df0187b96989d29f3f4d39d9638f1f453e17eee871a30af07925d33d4eb1",
+          "task_id": "6da436a6-ad6b-4aff-8cfb-482a427f8131"
+        }
+      ]
+    },
+    {
+      "name": "decode-64-c",
+      "request_count": 1,
+      "max_tokens": 64,
+      "prompt_chars": 43,
+      "batch_wall_s": 17.25,
+      "aggregate_completion_tokens": 64,
+      "aggregate_completion_tokens_per_wall_second": 3.709,
+      "measurements": [
+        {
+          "elapsed_s": 17.25,
+          "first_delta_s": 2.1,
+          "completion_tokens": 64,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 3.709,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Here are some tips for learning a new language:\n\n1. **Start with the basics**: Begin with the basics of grammar, vocabulary, and pronunciation. This will help y",
+          "output_chars": 311,
+          "output_sha256": "15613412a0d588896a2fc5e4700dfd51f96139db74af73961787f6bc8655b989",
+          "task_id": "30487f96-2b06-474e-bf54-da575f4d91f2"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "3946a110-7fed-44d6-aff7-312307b5f969",
+    "6da436a6-ad6b-4aff-8cfb-482a427f8131",
+    "30487f96-2b06-474e-bf54-da575f4d91f2"
+  ]
+}
+Benchmark cleanup removed 3 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0-old/.latent0-workers/ab-old/logs)

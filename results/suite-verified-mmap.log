@@ -1,0 +1,25 @@
+test cdn_and_cache_integrity has been running for over 60 seconds
+test conflicting_results_and_additive_retry has been running for over 60 seconds
+test definition_of_done_cold_warm_and_malicious_weights has been running for over 60 seconds
+test freivalds_false_acceptance_trials has been running for over 60 seconds
+test malicious_workers_are_rejected_and_replaced has been running for over 60 seconds
+test manifests_are_canonical_signed_and_tamper_evident has been running for over 60 seconds
+test memory_budget_lru_is_exact has been running for over 60 seconds
+test plain_prefill_in_fused_verified_session has been running for over 60 seconds
+test cdn_and_cache_integrity ... FAILED
+test plan_plain_ops_and_pieces ... ok
+test repeated_same_piece_job_reuses_verified_resident_shards has been running for over 60 seconds
+test conflicting_results_and_additive_retry ... ok
+test share_exposure_policy has been running for over 60 seconds
+test definition_of_done_cold_warm_and_malicious_weights ... ok
+test freivalds_false_acceptance_trials ... ok
+test worker_death_and_late_results has been running for over 60 seconds
+test malicious_workers_are_rejected_and_replaced ... ok
+test manifests_are_canonical_signed_and_tamper_evident ... ok
+test memory_budget_lru_is_exact ... ok
+test plain_prefill_in_fused_verified_session ... ok
+test repeated_same_piece_job_reuses_verified_resident_shards ... ok
+test share_exposure_policy ... ok
+test worker_death_and_late_results ... ok
+thread 'cdn_and_cache_integrity' (4031696) panicked at tests/verified.rs:287:36:
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 885.05s

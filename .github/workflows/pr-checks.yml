@@ -1,0 +1,110 @@
+name: PR Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  catalog-validate:
+    name: Validate Catalog & Schemas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet jsonschema
+      - run: python3 scripts/validate-catalog.py
+
+  build-workspace:
+    name: Build & Test Workspace
+    runs-on: ubuntu-latest
+    needs: catalog-validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: workspace
+          workspaces: .
+      - run: cargo build --release --workspace
+      - run: cargo test --release -p latent0-field -p latent0-kernel -p latent0-registry -p latent0-verify -p latent0-proto -p latent0-worker
+
+  build-coordinator:
+    name: Build & Test Coordinator
+    runs-on: ubuntu-latest
+    needs: catalog-validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: coordinator
+          workspaces: services/coordinator
+      - run: cd services/coordinator && cargo build --release && cargo test --release
+
+  build-api:
+    name: Build API
+    runs-on: ubuntu-latest
+    needs: catalog-validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: api
+          workspaces: services/api
+      - run: cd services/api && cargo build --release
+
+  build-worker:
+    name: Build & Test Worker Service
+    runs-on: ubuntu-latest
+    needs: catalog-validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: worker
+          workspaces: services/worker
+      - run: cd services/worker && cargo build --release && cargo test --release
+
+  build-web:
+    name: Build Web Frontend
+    runs-on: ubuntu-latest
+    needs: catalog-validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/web/package-lock.json
+      - run: cd services/web && npm ci && npm run build
+
+  # ------------------------------------------------------------------
+  # E2E Smoke Test (commented out for now — enable when ready as PR gate)
+  # ------------------------------------------------------------------
+  # smoke-test:
+  #   name: 135M 3-Worker E2E Smoke Test
+  #   runs-on: ubuntu-latest
+  #   needs: [build-workspace, build-ckks, build-coordinator, build-api, build-worker]
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: ./latent0 fetch && ./latent0-ckks registry register && L0E_WORKERS=3 scripts/e2e-full-stack.sh

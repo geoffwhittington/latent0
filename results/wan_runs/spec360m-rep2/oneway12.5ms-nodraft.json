@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T18:00:21.085Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 15.74,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.064,
+      "measurements": [
+        {
+          "elapsed_s": 15.74,
+          "first_delta_s": 15.4,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.064,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "I",
+          "output_chars": 1,
+          "output_sha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+          "task_id": "aa4adbfa-e50f-4355-9bf2-123f104b6695"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 169.18,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 0.189,
+      "measurements": [
+        {
+          "elapsed_s": 169.18,
+          "first_delta_s": 18.45,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.189,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky is blue because of a phenomenon known as Rayleigh scattering, which occurs when sunlight enters Earth's atmosphere and encounters tiny molecules of gase",
+          "output_chars": 182,
+          "output_sha256": "dae995122f37d277bb1fe91ea718356d77723ad9bb3d308e2fb352375da66451",
+          "task_id": "c89a2a73-00e9-419e-972c-238ae821ff2c"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "aa4adbfa-e50f-4355-9bf2-123f104b6695",
+    "c89a2a73-00e9-419e-972c-238ae821ff2c"
+  ]
+}

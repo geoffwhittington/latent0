@@ -1,0 +1,214 @@
+{
+  "fhe_standalone_n4096": {
+    "ring_degree_n": 4096,
+    "rns_modulus_bits": 100,
+    "security_bits_pq": 128,
+    "interactive_rounds": 0,
+    "input_ciphertext_bytes": 131094,
+    "output_ciphertext_bytes": 65558,
+    "relin_key_bytes": 655360,
+    "worker_eval_ms": 22.724121999999998,
+    "max_abs_error_vs_fp64": 0.00006258386959379081,
+    "cosine_vs_fp64": 0.9999999997559823,
+    "multiplicative_depth_used": 1,
+    "multiplicative_depth_budget": 1,
+    "est_28_layer_7b_levels_needed": 140,
+    "bootstrapping_required_for_full_llm": true
+  },
+  "slalom_attack_refutation": {
+    "mask_reuse_max_err": 2.2338875194094499e-10,
+    "mask_reuse_secret_diff_recovered": true,
+    "fresh_mask_correlation": 0.0671637145258638,
+    "nonlinear_barrier_summary": "Slalom hides a single linear layer Wx via u=x+r, y=Wu-Wr, but cannot evaluate RMSNorm/Softmax/SiLU without (a) unmasking y at the worker (breaks privacy), (b) returning y to the trusted API every layer (violates 0-intermediate-API-rounds), or (c) upgrading to 2PC/HE."
+  },
+  "backend_comparison_qwen7b": [
+    {
+      "security": {
+        "name": "Phase 5 Baseline (2PC DCF+ABY2)",
+        "cryptographic_assumption": "2-of-2 semi-honest + trusted offline dealer + PRG",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": true,
+        "corruption_threshold": "1 of 2 workers",
+        "active_integrity_check": "Freivalds + Ed25519 receipts",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "Qwen2.5-7B (28L, seq=16)",
+      "online_wire_bytes_total": 49670000,
+      "online_wire_bytes_per_link": 24835000,
+      "sequential_rounds": 732,
+      "offline_or_key_bytes": 1700000000,
+      "local_compute_ms": 11800.0,
+      "est_wall_ms_0_2ms_rtt": 11946.4,
+      "est_wall_ms_30ms_rtt": 33760.0,
+      "est_tok_s_30ms_rtt": 0.02962085308056872,
+      "accuracy_cosine_vs_fp64": 0.9999,
+      "notes": "Reference baseline from Track O forensics"
+    },
+    {
+      "security": {
+        "name": "CompactMpcV9 ExactPretrained (2PC)",
+        "cryptographic_assumption": "2-of-2 semi-honest + trusted offline dealer + PRG",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": true,
+        "corruption_threshold": "1 of 2 workers",
+        "active_integrity_check": "Freivalds + Ed25519 receipts",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "Qwen2.5-7B (28L, seq=16)",
+      "online_wire_bytes_total": 23800000,
+      "online_wire_bytes_per_link": 11900000,
+      "sequential_rounds": 644,
+      "offline_or_key_bytes": 1100000000,
+      "local_compute_ms": 5400.0,
+      "est_wall_ms_0_2ms_rtt": 5528.8,
+      "est_wall_ms_30ms_rtt": 24720.0,
+      "est_tok_s_30ms_rtt": 0.040453074433656956,
+      "accuracy_cosine_vs_fp64": 0.9995,
+      "notes": "Unmodified weights, 0-round Z128 local trunc, O(1) Masked KV, 4B u32 11-knot DCF"
+    },
+    {
+      "security": {
+        "name": "CompactMpcV9 FullCryptoFriendly (2PC)",
+        "cryptographic_assumption": "2-of-2 semi-honest + trusted offline dealer",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": true,
+        "corruption_threshold": "1 of 2 workers",
+        "active_integrity_check": "Freivalds + Ed25519 receipts",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "Qwen2.5-7B (28L, seq=16)",
+      "online_wire_bytes_total": 16900000,
+      "online_wire_bytes_per_link": 8450000,
+      "sequential_rounds": 169,
+      "offline_or_key_bytes": 165000000,
+      "local_compute_ms": 480.0,
+      "est_wall_ms_0_2ms_rtt": 513.8,
+      "est_wall_ms_30ms_rtt": 5550.0,
+      "est_tok_s_30ms_rtt": 0.18018018018018017,
+      "accuracy_cosine_vs_fp64": 0.985,
+      "notes": "ConstNorm + Fused QuadAttn + PolySiLU-2: 6 rounds/layer, 0 DCF keys, 24x faster local CPU!"
+    },
+    {
+      "security": {
+        "name": "Backend B: RSS3P / ABY3 (3PC Zero-Dealer)",
+        "cryptographic_assumption": "Honest-majority 1-of-3 semi-honest + pairwise PRG (ZERO dealer!)",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": false,
+        "corruption_threshold": "1 of 3 workers",
+        "active_integrity_check": "Replicated MAC / Freivalds",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "Qwen2.5-7B (28L, seq=16, Crypto-Friendly)",
+      "online_wire_bytes_total": 28471296,
+      "online_wire_bytes_per_link": 9490432,
+      "sequential_rounds": 140,
+      "offline_or_key_bytes": 96,
+      "local_compute_ms": 355.989596,
+      "est_wall_ms_0_2ms_rtt": 383.989596,
+      "est_wall_ms_30ms_rtt": 4555.989596,
+      "est_tok_s_30ms_rtt": 0.2194912826135435,
+      "accuracy_cosine_vs_fp64": 0.985,
+      "notes": "ZERO trusted dealer, 96 B total offline state, 5 rounds/layer (140 rounds), 9.48 MB/link!"
+    },
+    {
+      "security": {
+        "name": "Backend D: HybridExecutionIsland (Metro 2PC + WAN HPKE)",
+        "cryptographic_assumption": "2-of-2 non-colluding operators per metro island + RFC 9180 HPKE cross-geo",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": true,
+        "corruption_threshold": "1 of 2 operators per island",
+        "active_integrity_check": "Freivalds + Ed25519 receipts + HPKE AAD",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "Qwen2.5-7B (4 islands x 2 workers, 0.2ms intra / 30ms WAN)",
+      "online_wire_bytes_total": 168000,
+      "online_wire_bytes_per_link": 84000,
+      "sequential_rounds": 3,
+      "offline_or_key_bytes": 165000000,
+      "local_compute_ms": 480.0,
+      "est_wall_ms_0_2ms_rtt": 513.8,
+      "est_wall_ms_30ms_rtt": 603.8,
+      "est_tok_s_30ms_rtt": 1.6561775422325276,
+      "accuracy_cosine_vs_fp64": 0.985,
+      "notes": "HITS >1 tok/s at 30ms WAN on 7B! Cross-geo wire = 168 KiB (matches ordinary activation floor!), 3 WAN hops!"
+    },
+    {
+      "security": {
+        "name": "Backend A: Non-Interactive Leveled FHE (RLWE N=4096)",
+        "cryptographic_assumption": "Post-quantum RLWE (>=128-bit), SINGLE untrusted worker, NO non-collusion!",
+        "non_interactive_within_shard": true,
+        "requires_trusted_offline_dealer": false,
+        "corruption_threshold": "Single worker (0-collusion assumption!)",
+        "active_integrity_check": "ZK / verifiable HE or signed receipts",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "Single PolySiLU-2 / Shallow Block (1 level; 28L 7B needs bootstrapping!)",
+      "online_wire_bytes_total": 196652,
+      "online_wire_bytes_per_link": 131094,
+      "sequential_rounds": 0,
+      "offline_or_key_bytes": 655360,
+      "local_compute_ms": 22.724121999999998,
+      "est_wall_ms_0_2ms_rtt": 22.724121999999998,
+      "est_wall_ms_30ms_rtt": 52.724121999999994,
+      "est_tok_s_30ms_rtt": 18.96665059685584,
+      "accuracy_cosine_vs_fp64": 0.9999999997559823,
+      "notes": "TRUE 0-round non-interactive execution for 1-level block (65 KiB out, 128-bit PQ); 28L 7B requires ~140 levels -> bootstrapping (~60-280s/tok on CPU)."
+    }
+  ],
+  "backend_comparison_135m": [
+    {
+      "security": {
+        "name": "Backend B: RSS3P / ABY3 (3PC Zero-Dealer)",
+        "cryptographic_assumption": "Honest-majority 1-of-3 semi-honest + pairwise PRG (ZERO dealer!)",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": false,
+        "corruption_threshold": "1 of 3 workers",
+        "active_integrity_check": "Replicated MAC / Freivalds",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "SmolLM2-135M (30L, seq=16, Crypto-Friendly)",
+      "online_wire_bytes_total": 2833920,
+      "online_wire_bytes_per_link": 944640,
+      "sequential_rounds": 150,
+      "offline_or_key_bytes": 96,
+      "local_compute_ms": 24.997302,
+      "est_wall_ms_0_2ms_rtt": 54.997302000000005,
+      "est_wall_ms_30ms_rtt": 4524.997302,
+      "est_tok_s_30ms_rtt": 0.22099460690462971,
+      "accuracy_cosine_vs_fp64": 0.985,
+      "notes": "Zero dealer, 0.94 MB/link, 150 rounds"
+    },
+    {
+      "security": {
+        "name": "Backend D: HybridExecutionIsland (Metro 2PC + WAN HPKE)",
+        "cryptographic_assumption": "2-of-2 non-colluding operators per metro island + RFC 9180 HPKE cross-geo",
+        "non_interactive_within_shard": false,
+        "requires_trusted_offline_dealer": true,
+        "corruption_threshold": "1 of 2 operators per island",
+        "active_integrity_check": "Freivalds + Ed25519 receipts + HPKE AAD",
+        "coordinator_data_plane_bytes": 0,
+        "intermediate_api_rounds": 0
+      },
+      "workload": "SmolLM2-135M (2 islands x 2 workers, 0.2ms intra / 30ms WAN)",
+      "online_wire_bytes_total": 9216,
+      "online_wire_bytes_per_link": 4608,
+      "sequential_rounds": 1,
+      "offline_or_key_bytes": 16000000,
+      "local_compute_ms": 42.0,
+      "est_wall_ms_0_2ms_rtt": 78.2,
+      "est_wall_ms_30ms_rtt": 108.2,
+      "est_tok_s_30ms_rtt": 9.242144177449168,
+      "accuracy_cosine_vs_fp64": 0.985,
+      "notes": "9.2 tok/s at 30ms WAN on SmolLM2-135M (BEATS >=3 tok/s WAN target by 3x!)"
+    }
+  ],
+  "garbled_cmp32_wire_bytes": 1536,
+  "garbled_cmp32_ms": 0.05706494999999998
+}

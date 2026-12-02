@@ -1,0 +1,42 @@
+Registered worker-c32ddddce729 with coordinator at http://127.0.0.1:18788
+{
+  "heartbeat": {
+    "cache_bytes": 0,
+    "memory_bytes": 0,
+    "state": "registered",
+    "threads_in_use": 0
+  },
+  "last_seen_unix_ms": 1795324879524,
+  "registered_at_unix_ms": 1795324879524,
+  "registration": {
+    "capabilities": [
+      "secret-sharing",
+      "verified-shards",
+      "sessions:1",
+      "version:0.2.0",
+      "protocol:latent0-ss/3",
+      "disk:206158430208",
+      "operator:op1",
+      "mem:1610612736",
+      "threads:1",
+      "verified-id:w-2f2178ceae452db4"
+    ],
+    "endpoint_url": "ws://127.0.0.1:18788/v1/workers/worker-c32ddddce729/session",
+    "max_cache_bytes": 206158430208,
+    "max_memory_bytes": 1610612736,
+    "max_threads": 1,
+    "platform": "linux-x86_64",
+    "public_key": "c32ddddce72971c361a23adf60ab1e1d3d896d119617a08a37799d26048fb84a",
+    "schedule": [],
+    "smart_mode": false,
+    "worker_id": "worker-c32ddddce729"
+  },
+  "relay_connected": false
+}
+Linked worker worker-c32ddddce729 to account 2ca1529b-f664-4db3-b907-94815e1690fc: "online"
+Worker worker-c32ddddce729 starting; Ctrl-C stops it
+connected to account API worker event stream
+[party 0] warm preload skipped: warm preload skipped: 34 shards are not in the local cache
+worker active at ws://127.0.0.1:18788/v1/workers/worker-c32ddddce729/session (in-process party host)
+shared shard store over its limit (33445759584 + 0 > 2147483648 bytes): shards in use are kept
+[party 0] w-2f2178ceae452db4 job Some([0, 28]): 548 shards (8520.6 MB), cache hits 548 misses 0, downloaded 0.0 MB, resident 1610.0 MB / budget 1.6 GB

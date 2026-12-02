@@ -1,0 +1,192 @@
+ Container latent0-postgres-1 Running 
+ Container latent0-redis-1 Running 
+workers available: 3 / 3
+
+> benchmark
+> node benchmark.mjs
+
+{"case":"short-next-token","batch_wall_s":3.47,"requests":[{"elapsed_s":3.47,"first_delta_s":2.75,"completion_tokens":1,"verified":true}]}
+{"case":"long-prefill-next-token","batch_wall_s":10.65,"requests":[{"elapsed_s":10.65,"first_delta_s":10.02,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-four-token-decode","batch_wall_s":3.29,"requests":[{"elapsed_s":3.29,"first_delta_s":1.81,"completion_tokens":4,"verified":true}]}
+{"case":"four-request-burst","batch_wall_s":4.58,"requests":[{"elapsed_s":1.79,"first_delta_s":1.47,"completion_tokens":1,"verified":true},{"elapsed_s":4.58,"first_delta_s":3.55,"completion_tokens":1,"verified":true},{"elapsed_s":2.76,"first_delta_s":2.27,"completion_tokens":1,"verified":true},{"elapsed_s":3.25,"first_delta_s":3.16,"completion_tokens":1,"verified":true}]}
+{"case":"short-prompt-32-token-decode","batch_wall_s":10.46,"requests":[{"elapsed_s":10.46,"first_delta_s":1.55,"completion_tokens":32,"verified":true}]}
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-20T20:13:43.011Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "short-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 25,
+      "batch_wall_s": 3.47,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.288,
+      "measurements": [
+        {
+          "elapsed_s": 3.47,
+          "first_delta_s": 2.75,
+          "completion_tokens": 1,
+          "prompt_tokens": 35,
+          "completion_tokens_per_end_to_end_second": 0.288,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "25e8da95-a1d6-4c25-9e9c-28b4a8407e2e"
+        }
+      ]
+    },
+    {
+      "name": "long-prefill-next-token",
+      "request_count": 1,
+      "max_tokens": 1,
+      "prompt_chars": 733,
+      "batch_wall_s": 10.65,
+      "aggregate_completion_tokens": 1,
+      "aggregate_completion_tokens_per_wall_second": 0.094,
+      "measurements": [
+        {
+          "elapsed_s": 10.65,
+          "first_delta_s": 10.02,
+          "completion_tokens": 1,
+          "prompt_tokens": 172,
+          "completion_tokens_per_end_to_end_second": 0.094,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Water",
+          "output_chars": 5,
+          "output_sha256": "7ca7dea906800f87091b819132ecf2aa2b7ea14c9841fa18b9db121d3bbe82dc",
+          "task_id": "f6e7c580-079d-4455-bda4-0c4ec8ffff47"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-four-token-decode",
+      "request_count": 1,
+      "max_tokens": 4,
+      "prompt_chars": 45,
+      "batch_wall_s": 3.29,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 1.216,
+      "measurements": [
+        {
+          "elapsed_s": 3.29,
+          "first_delta_s": 1.81,
+          "completion_tokens": 4,
+          "prompt_tokens": 39,
+          "completion_tokens_per_end_to_end_second": 1.216,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "Rain forms when warm",
+          "output_chars": 20,
+          "output_sha256": "a4045a8a0fbb6c576ff28887f8092aed1f9bbea79a758861e9eb01b3da82ed55",
+          "task_id": "02c3b464-d042-47ee-90b2-31ee33af4ebf"
+        }
+      ]
+    },
+    {
+      "name": "four-request-burst",
+      "request_count": 4,
+      "max_tokens": 1,
+      "prompt_chars": 35,
+      "batch_wall_s": 4.58,
+      "aggregate_completion_tokens": 4,
+      "aggregate_completion_tokens_per_wall_second": 0.874,
+      "measurements": [
+        {
+          "elapsed_s": 1.79,
+          "first_delta_s": 1.47,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.558,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "93c19da5-0937-468a-9ef1-d20a7bbd274d"
+        },
+        {
+          "elapsed_s": 4.58,
+          "first_delta_s": 3.55,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.219,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "5a13a4eb-d6da-44e4-87d0-326289e6bb56"
+        },
+        {
+          "elapsed_s": 2.76,
+          "first_delta_s": 2.27,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.362,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "ebf7df23-c64e-4aeb-9c91-dfcd36eaabb6"
+        },
+        {
+          "elapsed_s": 3.25,
+          "first_delta_s": 3.16,
+          "completion_tokens": 1,
+          "prompt_tokens": 37,
+          "completion_tokens_per_end_to_end_second": 0.308,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The",
+          "output_chars": 3,
+          "output_sha256": "b344d80e24a3679999fa964450b34bc24d1578a35509f934c1418b0a20d21a67",
+          "task_id": "014b365b-d92c-4f1a-95cf-9b2178283925"
+        }
+      ]
+    },
+    {
+      "name": "short-prompt-32-token-decode",
+      "request_count": 1,
+      "max_tokens": 32,
+      "prompt_chars": 45,
+      "batch_wall_s": 10.46,
+      "aggregate_completion_tokens": 32,
+      "aggregate_completion_tokens_per_wall_second": 3.061,
+      "measurements": [
+        {
+          "elapsed_s": 10.46,
+          "first_delta_s": 1.55,
+          "completion_tokens": 32,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 3.061,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, including blue light, which is scattered more than other colors by larg",
+          "output_chars": 182,
+          "output_sha256": "821edd65bcd1e225a1ea33f68de38ff4964d11b2fd82faa6118f653945e379fa",
+          "task_id": "5e604726-0890-4ff6-bffd-9aa47c51d24a"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "25e8da95-a1d6-4c25-9e9c-28b4a8407e2e",
+    "f6e7c580-079d-4455-bda4-0c4ec8ffff47",
+    "02c3b464-d042-47ee-90b2-31ee33af4ebf",
+    "93c19da5-0937-468a-9ef1-d20a7bbd274d",
+    "ebf7df23-c64e-4aeb-9c91-dfcd36eaabb6",
+    "014b365b-d92c-4f1a-95cf-9b2178283925",
+    "5a13a4eb-d6da-44e4-87d0-326289e6bb56",
+    "5e604726-0890-4ff6-bffd-9aa47c51d24a"
+  ]
+}
+Benchmark cleanup removed 8 task records and matching Redis events.
+stack stopped (logs in /home/jdt/projects/latent0/.latent0-workers/e2e-stack/logs)

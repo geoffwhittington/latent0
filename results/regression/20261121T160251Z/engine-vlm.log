@@ -1,0 +1,16 @@
+   Compiling latent0-engine v0.1.0 (/home/jdt/latent0/crates/latent0-engine)
+    Finished `release` profile [optimized] target(s) in 1.19s
+     Running tests/vlm.rs (target/release/build/latent0-engine/a10d51813d7c12e8/out/vlm-a10d51813d7c12e8)
+
+running 2 tests
+test image_tokens_and_embedding_shapes ... ok
+[party 2] loaded HuggingFaceTB/SmolVLM-256M-Instruct layers 0..30 + LM head in 4.9s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolVLM-256M-Instruct layers 0..30 + LM head in 4.9s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolVLM-256M-Instruct layers 0..30 + LM head in 5.0s, RSS 0.56 GB
+[party 0] loaded HuggingFaceTB/SmolVLM-256M-Instruct layers 0..30 + LM head in 5.0s, RSS 0.56 GB
+[party 2] loaded HuggingFaceTB/SmolVLM-256M-Instruct layers 0..30 + LM head in 5.0s, RSS 0.56 GB
+[party 1] loaded HuggingFaceTB/SmolVLM-256M-Instruct layers 0..30 + LM head in 5.0s, RSS 0.56 GB
+test private_vlm_decoder_matches_plaintext_and_sees_the_image ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.20s
+

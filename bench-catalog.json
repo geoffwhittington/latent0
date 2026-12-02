@@ -1,0 +1,732 @@
+{
+  "schema_version": 1,
+  "default_budget_usd": 5.0,
+  "max_total_budget_usd": 50.0,
+  "scenarios": [
+    {
+      "label": "bench:smollm2-135m-3w",
+      "category": "size",
+      "description": "Fast verified inference smoke benchmark on SmolLM2-135M (3 workers)",
+      "scenario_type": "correctness",
+      "model_key": "smollm2-135m",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-1t-2g",
+      "worker_count": 3,
+      "budget_usd": 0.5,
+      "max_runtime_min": 15
+    },
+    {
+      "label": "bench:qwen2.5-1.5b-3w",
+      "category": "size",
+      "description": "Dense 1.5B fused verified inference benchmark (3 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen2.5-1.5b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-long-prefill",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-2t-4g",
+      "worker_count": 3,
+      "budget_usd": 1.5,
+      "max_runtime_min": 25
+    },
+    {
+      "label": "bench:qwen2.5-7b-9w",
+      "category": "size",
+      "description": "Dense 7B unfused piece-aware verified benchmark (9 workers)",
+      "scenario_type": "three-piece",
+      "model_key": "qwen2.5-7b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "budget_usd": 5.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:qwen2.5-14b-9w",
+      "category": "size",
+      "description": "Dense 14B multi-host verified benchmark (9 workers)",
+      "scenario_type": "three-piece",
+      "model_key": "qwen2.5-14b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 9,
+      "budget_usd": 10.0,
+      "max_runtime_min": 60
+    },
+    {
+      "label": "bench:qwen2.5-32b-12w",
+      "category": "size",
+      "description": "Dense 32B multi-host verified benchmark (12 workers)",
+      "scenario_type": "three-piece",
+      "model_key": "qwen2.5-32b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 12,
+      "budget_usd": 20.0,
+      "max_runtime_min": 90
+    },
+    {
+      "label": "bench:qwen2.5-72b-18w",
+      "category": "size",
+      "description": "Dense 72B multi-host verified benchmark (18 workers)",
+      "scenario_type": "three-piece",
+      "model_key": "qwen2.5-72b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 18,
+      "budget_usd": 35.0,
+      "max_runtime_min": 120
+    },
+    {
+      "label": "bench:scaling-glm-4.5-air-18w",
+      "category": "size",
+      "description": "100B+ resource tier benchmark (GLM-4.5-Air) (18 workers)",
+      "scenario_type": "scaling",
+      "model_key": "glm-4.5-air",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 18,
+      "budget_usd": 40.0,
+      "max_runtime_min": 150
+    },
+    {
+      "label": "bench:scaling-qwen3-235b-a22b-24w",
+      "category": "size",
+      "description": "400B+ resource tier benchmark (Qwen3-235B-A22B or larger) (24 workers)",
+      "scenario_type": "scaling",
+      "model_key": "qwen3-235b-a22b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 24,
+      "budget_usd": 50.0,
+      "max_runtime_min": 180
+    },
+    {
+      "label": "bench:qwen3-8b-9w",
+      "category": "family",
+      "description": "Qwen3 family reference benchmark (9 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen3-8b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "budget_usd": 5.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:qwen3.5-9b-9w",
+      "category": "family",
+      "description": "Qwen3.5 family reference benchmark (9 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen3.5-9b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "budget_usd": 5.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:llama-3.1-8b-9w",
+      "category": "family",
+      "description": "Llama family reference benchmark (9 workers)",
+      "scenario_type": "correctness",
+      "model_key": "llama-3.1-8b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "budget_usd": 5.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:qwen3-30b-a3b-12w",
+      "category": "family",
+      "description": "Small MoE verified inference benchmark (Qwen3-30B-A3B) (12 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen3-30b-a3b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 12,
+      "budget_usd": 15.0,
+      "max_runtime_min": 60
+    },
+    {
+      "label": "bench:qwen3-235b-a22b-24w",
+      "category": "family",
+      "description": "Large MoE verified inference benchmark (Qwen3-235B-A22B) (24 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen3-235b-a22b",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 24,
+      "budget_usd": 45.0,
+      "max_runtime_min": 150
+    },
+    {
+      "label": "bench:hybrid-default-18w",
+      "category": "family",
+      "description": "Hybrid attention/SSM reference benchmark (18 workers)",
+      "scenario_type": "correctness",
+      "model_key": "hybrid-default",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 18,
+      "budget_usd": 25.0,
+      "max_runtime_min": 90
+    },
+    {
+      "label": "bench:glm-4.5-air-18w",
+      "category": "glm",
+      "description": "GLM-4.5-Air verified inference benchmark (18 workers)",
+      "scenario_type": "correctness",
+      "model_key": "glm-4.5-air",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 18,
+      "budget_usd": 30.0,
+      "max_runtime_min": 120
+    },
+    {
+      "label": "bench:glm-4.5-24w",
+      "category": "glm",
+      "description": "GLM-4.5 verified inference benchmark (24 workers)",
+      "scenario_type": "correctness",
+      "model_key": "glm-4.5",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 24,
+      "budget_usd": 45.0,
+      "max_runtime_min": 150
+    },
+    {
+      "label": "bench:glm-4.7-24w",
+      "category": "glm",
+      "description": "GLM-4.7 verified inference benchmark (24 workers)",
+      "scenario_type": "correctness",
+      "model_key": "glm-4.7",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 24,
+      "budget_usd": 45.0,
+      "max_runtime_min": 150
+    },
+    {
+      "label": "bench:glm-5-24w",
+      "category": "glm",
+      "description": "GLM-5 verified inference benchmark (24 workers)",
+      "scenario_type": "correctness",
+      "model_key": "glm-5",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 24,
+      "budget_usd": 50.0,
+      "max_runtime_min": 180
+    },
+    {
+      "label": "bench:glm-5.3-24w",
+      "category": "glm",
+      "description": "GLM-5.3 verified inference benchmark (24 workers)",
+      "scenario_type": "correctness",
+      "model_key": "glm-5.3",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 24,
+      "budget_usd": 50.0,
+      "max_runtime_min": 180
+    },
+    {
+      "label": "bench:smolvlm-256m-3w",
+      "category": "multimodal",
+      "description": "Multimodal VLM hosted-API verified benchmark (SmolVLM-256M-Instruct, vision + text, 3 workers)",
+      "scenario_type": "correctness",
+      "model_key": "smolvlm-256m",
+      "test_ids": [
+        "vision-synthetic-grid",
+        "text-short-next-token"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "verified"
+      ],
+      "worker_profile": "cpu-1t-2g",
+      "worker_count": 3,
+      "budget_usd": 0.5,
+      "max_runtime_min": 15
+    },
+    {
+      "label": "bench:qwen2.5-vl-3b-6w",
+      "category": "multimodal",
+      "description": "Small vision-language model benchmark (Qwen2.5-VL-3B) (6 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen2.5-vl-3b",
+      "test_ids": [
+        "vision-synthetic-grid",
+        "text-short-next-token"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 6,
+      "budget_usd": 4.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:qwen2.5-vl-7b-9w",
+      "category": "multimodal",
+      "description": "7B vision-language model benchmark (Qwen2.5-VL-7B) (9 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen2.5-vl-7b",
+      "test_ids": [
+        "vision-synthetic-grid",
+        "video-synthetic-motion"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "budget_usd": 8.0,
+      "max_runtime_min": 60
+    },
+    {
+      "label": "bench:qwen2.5-vl-32b-12w",
+      "category": "multimodal",
+      "description": "32B vision-language model benchmark (Qwen2.5-VL-32B) (12 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen2.5-vl-32b",
+      "test_ids": [
+        "vision-synthetic-grid"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 12,
+      "budget_usd": 20.0,
+      "max_runtime_min": 90
+    },
+    {
+      "label": "bench:qwen2.5-vl-72b-18w",
+      "category": "multimodal",
+      "description": "72B vision-language model benchmark (Qwen2.5-VL-72B) (18 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen2.5-vl-72b",
+      "test_ids": [
+        "vision-synthetic-grid"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 18,
+      "budget_usd": 35.0,
+      "max_runtime_min": 120
+    },
+    {
+      "label": "bench:vision-moe-default-12w",
+      "category": "multimodal",
+      "description": "Vision MoE benchmark (12 workers)",
+      "scenario_type": "correctness",
+      "model_key": "vision-moe-default",
+      "test_ids": [
+        "vision-synthetic-grid"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "moe",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 12,
+      "budget_usd": 15.0,
+      "max_runtime_min": 75
+    },
+    {
+      "label": "bench:glm-4.5v-18w",
+      "category": "multimodal",
+      "description": "GLM vision-language benchmark (GLM-4.5V) (18 workers)",
+      "scenario_type": "correctness",
+      "model_key": "glm-4.5v",
+      "test_ids": [
+        "vision-synthetic-grid"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 18,
+      "budget_usd": 30.0,
+      "max_runtime_min": 120
+    },
+    {
+      "label": "bench:whisper-large-v3-3w",
+      "category": "multimodal",
+      "description": "Audio speech benchmark (Whisper) (3 workers)",
+      "scenario_type": "correctness",
+      "model_key": "whisper-large-v3",
+      "test_ids": [
+        "audio-synthetic-tone"
+      ],
+      "required_capabilities": [
+        "audio",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 3,
+      "budget_usd": 3.0,
+      "max_runtime_min": 30
+    },
+    {
+      "label": "bench:qwen2.5-omni-7b-9w",
+      "category": "multimodal",
+      "description": "Omni multimodal benchmark (Qwen2.5-Omni) (9 workers)",
+      "scenario_type": "correctness",
+      "model_key": "qwen2.5-omni-7b",
+      "test_ids": [
+        "omni-synthetic-av",
+        "video-synthetic-motion"
+      ],
+      "required_capabilities": [
+        "text",
+        "vision",
+        "audio",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 9,
+      "budget_usd": 10.0,
+      "max_runtime_min": 60
+    },
+    {
+      "label": "bench:wan-qwen2.5-1.5b-3w",
+      "category": "infra",
+      "description": "Cross-region WAN RTT + speculative decoding benchmark (3 workers)",
+      "scenario_type": "cross-region",
+      "model_key": "qwen2.5-1.5b",
+      "test_ids": [
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "wan-multi-region",
+      "worker_count": 3,
+      "topology_modifier": {
+        "rtt_ms": 50
+      },
+      "budget_usd": 3.0,
+      "max_runtime_min": 30
+    },
+    {
+      "label": "bench:gpu-qwen2.5-1.5b-3w",
+      "category": "infra",
+      "description": "1-GPU-per-party WGSL/Vulkan worker benchmark (3 workers)",
+      "scenario_type": "gpu",
+      "model_key": "qwen2.5-1.5b",
+      "test_ids": [
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "gpu-vulkan",
+      "worker_count": 3,
+      "budget_usd": 6.0,
+      "max_runtime_min": 30
+    },
+    {
+      "label": "bench:recovery-smollm2-135m-4w",
+      "category": "infra",
+      "description": "Mid-inference worker kill + fresh-spare recovery (S5) (4 workers)",
+      "scenario_type": "recovery",
+      "model_key": "smollm2-135m",
+      "test_ids": [
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-2t-4g",
+      "worker_count": 4,
+      "topology_modifier": {
+        "kill_worker_after_s": 10
+      },
+      "budget_usd": 1.0,
+      "max_runtime_min": 20
+    },
+    {
+      "label": "bench:concurrency-smollm2-135m-9w",
+      "category": "infra",
+      "description": "Multi-quorum concurrent session throughput (S2) (9 workers)",
+      "scenario_type": "concurrency",
+      "model_key": "smollm2-135m",
+      "test_ids": [
+        "text-burst-4",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-2t-4g",
+      "worker_count": 9,
+      "topology_modifier": {
+        "concurrent_sessions": 4
+      },
+      "budget_usd": 2.0,
+      "max_runtime_min": 25
+    },
+    {
+      "label": "bench:cold-start-qwen2.5-7b-9w",
+      "category": "infra",
+      "description": "Cold CDN shard download + client verifier startup (9 workers)",
+      "scenario_type": "cold-start",
+      "model_key": "qwen2.5-7b",
+      "test_ids": [
+        "text-short-next-token"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "topology_modifier": {
+        "cold_cache": true
+      },
+      "budget_usd": 5.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:preprocessing-qwen2.5-7b-1w",
+      "category": "infra",
+      "description": "Model quantization, shard cutting, and BLAKE3 registration speed (1 workers)",
+      "scenario_type": "preprocessing",
+      "model_key": "qwen2.5-7b",
+      "test_ids": [
+        "text-short-next-token"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-8t-32g",
+      "worker_count": 1,
+      "budget_usd": 3.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:security-smollm2-135m-4w",
+      "category": "infra",
+      "description": "Malicious worker tamper/forgery rejection & quarantine check (4 workers)",
+      "scenario_type": "security",
+      "model_key": "smollm2-135m",
+      "test_ids": [
+        "text-short-next-token",
+        "text-decode-4"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-1t-2g",
+      "worker_count": 4,
+      "topology_modifier": {
+        "malicious_party": 1
+      },
+      "budget_usd": 1.0,
+      "max_runtime_min": 20
+    },
+    {
+      "label": "bench:scaling-qwen2.5-7b-9w",
+      "category": "infra",
+      "description": "Piece-aware memory/node scaling sweep (9 workers)",
+      "scenario_type": "scaling",
+      "model_key": "qwen2.5-7b",
+      "test_ids": [
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "low-mem-piece",
+      "worker_count": 9,
+      "budget_usd": 6.0,
+      "max_runtime_min": 45
+    },
+    {
+      "label": "bench:cost-qwen2.5-7b-9w",
+      "category": "infra",
+      "description": "Cost-per-million-tokens efficiency benchmark (9 workers)",
+      "scenario_type": "cost",
+      "model_key": "qwen2.5-7b",
+      "test_ids": [
+        "text-long-prefill",
+        "text-decode-32"
+      ],
+      "required_capabilities": [
+        "text",
+        "verified"
+      ],
+      "worker_profile": "cpu-4t-8g",
+      "worker_count": 9,
+      "budget_usd": 5.0,
+      "max_runtime_min": 45
+    }
+  ]
+}

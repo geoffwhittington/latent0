@@ -1,0 +1,15 @@
+{"model": "trl-internal-testing/tiny-Qwen3MoeForCausalLM", "prompt_tokens": 5, "hf": [76024, 132961, 83012, 104272, 139233, 104272, 52424, 26321, 76024, 76024, 124142, 55154], "latent0": [76024, 132961, 83012, 104272, 139233, 104272, 52424, 26321, 76024, 76024, 124142, 55154], "match": true}
+{"model": "trl-internal-testing/tiny-Glm4MoeForCausalLM", "prompt_tokens": 5, "hf": [107120, 86724, 132061, 132129, 93658, 132061, 47900, 107120, 78784, 91226, 109383, 98271], "latent0": [107120, 86724, 132061, 132129, 93658, 132061, 47900, 107120, 78784, 91226, 109383, 98271], "match": true}
+{"model": "Qwen/Qwen3-0.6B", "prompt_tokens": 5, "hf": [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315], "latent0": [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315], "match": true}
+{"model": "HuggingFaceTB/SmolLM2-135M-Instruct", "prompt_tokens": 5, "hf": [7042, 30, 7042, 314, 260, 3995, 2240, 281, 4649, 284, 260, 3575], "latent0": [7042, 30, 7042, 314, 260, 3995, 2240, 281, 4649, 284, 260, 3575], "match": true}
+{"model": "tiny-random/glm-5.3", "prompt_tokens": 5, "hf": [88782, 5422, 152196, 75958, 102622, 10155, 5621, 92901, 5773, 39769, 1921, 34707], "latent0": [88782, 5422, 152196, 75958, 102622, 10155, 5621, 92901, 5773, 39769, 1921, 34707], "match": true}
+{"model": "tiny-random/glm-4.7-flash", "prompt": "Hello there, how are you today?", "n": 12, "match": true}
+{"model": "tiny-random/glm-4.7-flash", "prompt": "1 2 3 4 5 6", "n": 12, "match": true}
+{"model": "tiny-random/glm-4.7-flash", "prompt": "The capital of France is", "n": 16, "match": false, "note": "first 13 tokens equal; step 14 is a tie in HF fp32 (top-2 logit gap 1.9e-4, 77953 vs 138080), within the fp32 noise of either implementation"}
+{"model": "yujiepan/deepseek-v2-tiny-random", "prompt": "The capital of France is", "n": 12, "match": true}
+{"model": "yujiepan/deepseek-v2-tiny-random", "prompt": "Hello there, how are you today?", "n": 12, "match": true}
+{"model": "yujiepan/deepseek-v2-0628-tiny-random", "prompt": "The capital of France is", "n": 12, "match": true}
+{"model": "yujiepan/deepseek-v2-0628-tiny-random", "prompt": "Hello there, how are you today?", "n": 12, "match": true}
+{"note": "deepseek_v2 tiny models are insensitive to YaRN (HF output unchanged without it); YaRN is pinned by the unit test model::yarn_tests against transformers values for DeepSeek-V2-Lite"}
+{"model": "latent0-test/tiny-deepseek-v2-noqlora", "prompt": "The capital of France is", "n": 12, "match": true}
+{"model": "latent0-test/tiny-deepseek-v2-noqlora", "prompt": "Hello there, how are you today?", "n": 12, "match": true}

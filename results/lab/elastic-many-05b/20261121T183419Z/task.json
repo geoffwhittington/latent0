@@ -1,0 +1,20 @@
+{
+  "name": "elastic-many-05b",
+  "goal": "S8 CP7: a model none of the nodes can hold, run by 12 small uneven nodes (768 MiB-2.3 GiB RAM, 1-3 slots) in 3 operators: each party spreads the model over several of its nodes. Outputs identical to plaintext, 0 rejected receipts.",
+  "models": ["Qwen/Qwen2.5-0.5B-Instruct"],
+  "stack": {"workers": 12, "operators": 3, "cache_mib": 3072,
+            "mem_mib_list":  [1536, 768, 2304, 768, 1536, 768, 768, 768, 768, 768, 768, 768],
+            "sessions_list": [2,    1,   3,    1,   2,    1,   1,   1,   1,   1,   1,   1],
+            "threads_list":  [2,    1,   3,    1,   2,    1,   1,   1,   1,   1,   1,   1]},
+  "defaults": {"repeat": 1, "compare_plaintext": true, "max_tokens": 16},
+  "cases": [
+    {"id": "text", "kind": "chat", "prompt": "Say hi in five words.", "max_tokens": 12, "repeat": 2,
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0, "deterministic": true}},
+    {"id": "object", "kind": "chat", "prompt": "Describe the city of Helsinki.", "max_tokens": 64,
+     "response_format": {"type": "json_schema", "json_schema": {"name": "city", "schema": {"type": "object", "properties": {"city": {"type": "string"}, "capital": {"type": "boolean"}}, "required": ["city", "capital"]}}},
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "decision", "kind": "decision", "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?", "options": ["north", "east"],
+     "expect": {"identical_to_plaintext": true, "receipts_rejected": 0}},
+    {"id": "decode-4", "kind": "tests.json", "test": "text-decode-4"}
+  ]
+}

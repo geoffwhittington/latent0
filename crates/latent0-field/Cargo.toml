@@ -1,0 +1,14 @@
+[package]
+name = "latent0-field"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 finite-field arithmetic, sharing, and compact wire encodings"
+
+[dependencies]
+anyhow = "1"
+rand = "0.10.4"
+rand_chacha = "0.10.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }

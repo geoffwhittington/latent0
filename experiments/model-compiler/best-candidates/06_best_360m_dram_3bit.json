@@ -1,0 +1,15 @@
+{
+  "compile_s": 551.756981414,
+  "decode_1t_tps": 48.89509489999011,
+  "decode_4t_tps": 100.523149567896,
+  "eff_bpw": 3.6353274236727806,
+  "eff_dram_bw_gbs": 16.527742828986636,
+  "heldout_ppl": 14.235556117569343,
+  "mode": "b3_bal_gptq_tiedqr",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "prefill_4t_tps": 107.740465286058,
+  "sample": " Photosynthesis is a process that occurs in plants, where sunlight is converted into energy. This energy is used to produce",
+  "ttft_4t_ms": 83.534074,
+  "weight_bytes": 164417280,
+  "weight_mib": 156.800537109375
+}

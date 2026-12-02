@@ -1,0 +1,215 @@
+name: Build Release Bundle (main)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  validate:
+    name: Validate Catalogs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet jsonschema && python3 scripts/validate-catalog.py
+
+  build-cli:
+    name: Build unified latent0 binary (with embedded frontend)
+    runs-on: ubuntu-24.04
+    needs: [validate, build-web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: stage-web
+          path: services/web
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: release-cli
+          workspaces: .
+      - run: cargo build --release --package latent0-cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-latent0
+          path: target/release/latent0
+          overwrite: true
+          retention-days: 1
+
+  build-coordinator:
+    name: Build latent0-coordinator
+    runs-on: ubuntu-24.04
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: release-coordinator
+          workspaces: services/coordinator
+      - run: cd services/coordinator && cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-coordinator
+          path: services/coordinator/target/release/latent0-coordinator
+          overwrite: true
+          retention-days: 1
+
+  build-api:
+    name: Build latent0-api
+    runs-on: ubuntu-24.04
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: release-api
+          workspaces: services/api
+      - run: cd services/api && cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-api
+          path: services/api/target/release/latent0-api
+          overwrite: true
+          retention-days: 1
+
+  build-worker:
+    name: Build latent0-worker
+    runs-on: ubuntu-24.04
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: release-worker
+          workspaces: services/worker
+      - run: cd services/worker && cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-worker
+          path: services/worker/target/release/latent0-worker
+          overwrite: true
+          retention-days: 1
+
+  build-web:
+    name: Build Web Bundle
+    runs-on: ubuntu-24.04
+    needs: validate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/web/package-lock.json
+      - run: cd services/web && npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-web
+          path: |
+            services/web/build
+            services/web/index.js
+            services/web/package.json
+            services/web/package-lock.json
+          overwrite: true
+          retention-days: 1
+
+  package-release:
+    name: Package Single Release Artifact
+    runs-on: ubuntu-24.04
+    needs: [build-cli, build-coordinator, build-api, build-worker, build-web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: staged
+
+      - name: Assemble release tarball
+        run: |
+          DIST="latent0-${GITHUB_SHA::12}"
+          mkdir -p "$DIST/bin" "$DIST/web"
+          cp staged/stage-latent0/latent0 "$DIST/bin/"
+          cp staged/stage-coordinator/latent0-coordinator "$DIST/bin/"
+          cp staged/stage-api/latent0-api "$DIST/bin/"
+          cp staged/stage-worker/latent0-worker "$DIST/bin/"
+          chmod +x "$DIST/bin/"*
+          cp -r staged/stage-web/* "$DIST/web/"
+          cp -r services/api/migrations "$DIST/"
+          cp models.json tests.json bench-catalog.json docker-compose.yml "$DIST/"
+          cp -r schemas deploy "$DIST/"
+      - name: Sign each binary and write <binary>.signature.txt
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          DIST="latent0-${GITHUB_SHA::12}"
+          KEY_TMP="$(mktemp)"
+          PUB_TMP="$(mktemp)"
+          trap 'rm -f "$KEY_TMP" "$PUB_TMP"' EXIT
+
+          if [ -n "$RELEASE_SIGNING_KEY" ]; then
+            printf '%s\n' "$RELEASE_SIGNING_KEY" > "$KEY_TMP"
+            KEY_TYPE="release"
+          else
+            openssl genpkey -algorithm ed25519 -out "$KEY_TMP"
+            KEY_TYPE="ephemeral"
+          fi
+          openssl pkey -in "$KEY_TMP" -pubout -out "$PUB_TMP" 2>/dev/null
+          PUB_B64="$(grep -v '^-----' "$PUB_TMP" | tr -d '\n')"
+
+          for bin in "$DIST/bin/"*; do
+            [ -f "$bin" ] || continue
+            name="$(basename "$bin")"
+            sha="$(sha256sum "$bin" | awk '{print $1}')"
+            sig="$(openssl pkeyutl -sign -inkey "$KEY_TMP" -rawin -in "$bin" | base64 -w0)"
+            printf 'file=%s\nsha256=%s\nalgorithm=ed25519\nkey_type=%s\npubkey=%s\nsignature=%s\ncommit=%s\n' \
+              "$name" "$sha" "$KEY_TYPE" "$PUB_B64" "$sig" "$GITHUB_SHA" > "${bin}.signature.txt"
+          done
+
+          tar -czf "${DIST}.tar.gz" "$DIST"
+          tar_sha="$(sha256sum "${DIST}.tar.gz" | awk '{print $1}')"
+          tar_sig="$(openssl pkeyutl -sign -inkey "$KEY_TMP" -rawin -in "${DIST}.tar.gz" | base64 -w0)"
+          printf 'file=%s\nsha256=%s\nalgorithm=ed25519\nkey_type=%s\npubkey=%s\nsignature=%s\ncommit=%s\n' \
+            "${DIST}.tar.gz" "$tar_sha" "$KEY_TYPE" "$PUB_B64" "$tar_sig" "$GITHUB_SHA" > "${DIST}.tar.gz.signature.txt"
+
+      - name: Delete previous release & staging artifacts to keep only one copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/artifacts" --paginate \
+            --jq '.artifacts[] | select((.name | startswith("latent0-release-")) or (.name | startswith("stage-"))) | .id' | \
+            while read -r id; do
+              gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/${id}" || true
+            done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latent0-release-latest
+          path: |
+            latent0-*.tar.gz
+            latent0-*.tar.gz.signature.txt
+          overwrite: true
+          retention-days: 7

@@ -1,0 +1,28 @@
+verifier kernel metadata: 248.0s (read+verify 107.1s, norms/scales 7.8s, assemble 133.1s), resident false
+verifier set pool: 2 unused set(s) on disk
+local LM head: not possible (untied or bf16 table)
+latent0 verified client ready for Qwen/Qwen2.5-7B-Instruct in 249.6s on /tmp/claude-1000/l0-start-324258.sock
+Command terminated by signal 15
+	Command being timed: "./latent0-ckks serve-client --socket /tmp/claude-1000/l0-start-324258.sock"
+	User time (seconds): 225.48
+	System time (seconds): 30.51
+	Percent of CPU this job got: 101%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:12.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5072116
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14
+	Minor (reclaiming a frame) page faults: 11638610
+	Voluntary context switches: 4762
+	Involuntary context switches: 10018
+	Swaps: 0
+	File system inputs: 27336800
+	File system outputs: 83384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

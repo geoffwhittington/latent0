@@ -1,0 +1,51 @@
+{
+  "name": "elastic-32b",
+  "goal": "Scale test: Qwen2.5-32B (unfused kernel ~64 GB) on the same 12 nodes with 1.5 GiB RAM each (3 operators x 4): ~6 GiB RAM per share for a 64 GB model, spread over nodes and swapped from the shared disk store. Slow is fine; it must run, verified, with correct answers.",
+  "models": [
+    "Qwen/Qwen2.5-32B-Instruct"
+  ],
+  "stack": {
+    "workers": 12,
+    "operators": 3,
+    "mem_mib": 1536,
+    "cache_mib": 196608,
+    "shared_cache": true,
+    "threads": 1,
+    "sessions": 1
+  },
+  "defaults": {
+    "repeat": 1,
+    "compare_plaintext": false,
+    "max_tokens": 8
+  },
+  "cases": [
+    {
+      "id": "capital",
+      "kind": "chat",
+      "prompt": "What is the capital of Finland? Answer with one word.",
+      "max_tokens": 4,
+      "expect": {
+        "receipts_rejected": 0,
+        "contains": "helsinki"
+      }
+    },
+    {
+      "id": "decision",
+      "kind": "decision",
+      "input": "A robot faces a wall to its north and an open corridor to its east. Where should it move?",
+      "options": [
+        "north",
+        "east"
+      ],
+      "expect": {
+        "receipts_rejected": 0,
+        "decision": "east"
+      }
+    }
+  ],
+  "env": {
+    "LATENT0_SS_UNFUSED": "1",
+    "LATENT0_FV_POOL_DISK": "0",
+    "LATENT0_ALLOWED_STATUSES": "stable,beta,alpha"
+  }
+}

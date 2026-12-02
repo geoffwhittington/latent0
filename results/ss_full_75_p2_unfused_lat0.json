@@ -1,0 +1,61 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": "<|im_end|>",
+      "encrypted_top1": "<|im_end|>",
+      "max_abs_logit_err": 0.003858295738154993,
+      "mean_abs_logit_err": 0.0006165930585561689,
+      "position": 74,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose.<|im_end|>",
+  "generated": "<|im_end|>",
+  "prompt": "The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose. The quarterly report shows revenue growth in the northern region, while costs rose.",
+  "stats": {
+    "bytes_down": 767558408,
+    "bytes_up": 206458858,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.58385433,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 0.479597918,
+    "generated_tokens": 1,
+    "per_generated_token_wall_s": [],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 35.111935064,
+    "prompt_tokens": 75,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 97,
+    "secret_sharing": {
+      "bytes_down": 767558408,
+      "bytes_up": 206458858,
+      "cheaters_identified": [],
+      "client_share_s": 0.58385433,
+      "late_responses_ignored": 0,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 2,
+      "party_compute_max_s": 33.339885772,
+      "party_compute_sum_s": 63.719372243999985,
+      "rounds": 97,
+      "rounds_recovered": 0,
+      "simulated_latency_s": 0.0,
+      "threshold": null
+    },
+    "server_compute_s": 34.629630436000014,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "wall_s": 97.61719792,
+    "worker_compute_critical_path_s": 33.339885772,
+    "worker_compute_sum_s": 63.719372243999985,
+    "worker_stats": {},
+    "workers": 2
+  }
+}

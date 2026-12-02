@@ -1,0 +1,119 @@
+{
+  "phase": "Phase 19 — Adaptive Distributed Network & Enterprise Federated Pools",
+  "fhe_single_remote_worker_decision": {
+    "chosen_mode": "single_worker_fhe",
+    "assigned_workers": [
+      "w-remote-ap-fhe"
+    ],
+    "assigned_operators": [
+      "op-tokyo"
+    ],
+    "assigned_regions": [
+      "ap-northeast"
+    ],
+    "required_metro_colocation": false,
+    "required_operator_pair": false,
+    "warm_cache_hits": 1,
+    "est_rtt_ms": 85.0,
+    "coordinator_data_plane_bytes": 0,
+    "rationale": "Single-worker placement (SingleWorkerFhe) on w-remote-ap-fhe (region=ap-northeast, gpu=true): zero MPC pair & zero metro island required."
+  },
+  "mpc_distinct_operator_decision": {
+    "chosen_mode": "pk_sealed_mpc2_p",
+    "assigned_workers": [
+      "w-fra-opB",
+      "w-fra-opA"
+    ],
+    "assigned_operators": [
+      "op-beta",
+      "op-alpha"
+    ],
+    "assigned_regions": [
+      "eu-west",
+      "eu-west"
+    ],
+    "required_metro_colocation": true,
+    "required_operator_pair": true,
+    "warm_cache_hits": 2,
+    "est_rtt_ms": 2.2,
+    "coordinator_data_plane_bytes": 0,
+    "rationale": "2PC metro placement across distinct operators (op-beta @ fra + op-alpha @ fra)."
+  },
+  "mpc_same_operator_rejected": true,
+  "multi_worker_pipeline": {
+    "stages": 3,
+    "workers_in_pipeline": [
+      "worker-1-entry",
+      "worker-2-middle (failover -> worker-2b-standby)",
+      "worker-3-terminal"
+    ],
+    "coordinator_data_plane_bytes": 0,
+    "intermediate_plaintext_reconstructions": 0,
+    "total_p2p_tcp_bytes": 1876429,
+    "end_to_end_pipeline_ms": 15.851291999999999,
+    "output_max_abs_err": 1.7715722222533259e-9,
+    "worker2_crash_failover_succeeded": true,
+    "post_failover_output_max_abs_err": 1.7715722222533259e-9
+  },
+  "network_crossover_curve": [
+    {
+      "profile": "Local loopback (0.1 ms)",
+      "rtt_ms": 0.1,
+      "loss_or_jitter_pct": 0.0,
+      "single_worker_fhe_tcp_ms": 0.995542,
+      "single_worker_fhe_total_est_gpu_ms": 180.995542,
+      "compact_mpc_v10_tcp_rounds_ms": 11.235,
+      "compact_mpc_v10_total_ms": 35.235,
+      "faster_backend": "compact_mpc_v10"
+    },
+    {
+      "profile": "LAN datacenter (0.5 ms)",
+      "rtt_ms": 0.5,
+      "loss_or_jitter_pct": 0.0,
+      "single_worker_fhe_tcp_ms": 1.395542,
+      "single_worker_fhe_total_est_gpu_ms": 181.395542,
+      "compact_mpc_v10_tcp_rounds_ms": 30.435,
+      "compact_mpc_v10_total_ms": 54.435,
+      "faster_backend": "compact_mpc_v10"
+    },
+    {
+      "profile": "Metro island (2.0 ms)",
+      "rtt_ms": 2.0,
+      "loss_or_jitter_pct": 0.05,
+      "single_worker_fhe_tcp_ms": 2.901542,
+      "single_worker_fhe_total_est_gpu_ms": 182.901542,
+      "compact_mpc_v10_tcp_rounds_ms": 102.723,
+      "compact_mpc_v10_total_ms": 126.723,
+      "faster_backend": "compact_mpc_v10"
+    },
+    {
+      "profile": "EU WAN (25.0 ms)",
+      "rtt_ms": 25.0,
+      "loss_or_jitter_pct": 0.2,
+      "single_worker_fhe_tcp_ms": 26.195542,
+      "single_worker_fhe_total_est_gpu_ms": 206.195542,
+      "compact_mpc_v10_tcp_rounds_ms": 1220.835,
+      "compact_mpc_v10_total_ms": 1244.835,
+      "faster_backend": "single_worker_fhe"
+    },
+    {
+      "profile": "Intercontinental WAN (90.0 ms)",
+      "rtt_ms": 90.0,
+      "loss_or_jitter_pct": 0.5,
+      "single_worker_fhe_tcp_ms": 93.59554200000001,
+      "single_worker_fhe_total_est_gpu_ms": 273.595542,
+      "compact_mpc_v10_tcp_rounds_ms": 4456.035,
+      "compact_mpc_v10_total_ms": 4480.035,
+      "faster_backend": "single_worker_fhe"
+    }
+  ],
+  "enterprise_pool_security": {
+    "authorized_private_dispatch_ok": true,
+    "cross_org_breach_denied": true,
+    "wrong_region_denied": true,
+    "revoked_worker_denied": true,
+    "credit_exhaustion_denied": true,
+    "audit_chain_entries": 6,
+    "audit_chain_tamper_free": true
+  }
+}

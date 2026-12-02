@@ -1,0 +1,65 @@
+name: Sync GitHub Benchmark Labels
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "models.json"
+      - "bench-catalog.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: sync-labels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-labels:
+    name: Upsert bench:* labels from models.json & bench-catalog.json
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upsert labels (never deletes historical labels)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+
+          with open("models.json", "r", encoding="utf-8") as f:
+              models = json.load(f)["models"]
+          with open("bench-catalog.json", "r", encoding="utf-8") as f:
+              scenarios = json.load(f)["scenarios"]
+
+          desired = {}
+          for s in scenarios:
+              color = {
+                  "size": "0e8a16",
+                  "family": "1d76db",
+                  "glm": "5319e7",
+                  "multimodal": "fbca04",
+                  "infra": "d93f0b",
+              }.get(s["category"], "bfdadc")
+              desired[s["label"]] = (color, s["description"][:100])
+
+          for m in models:
+              est = m.get("scheduler_estimates") or {}
+              pieces = int(est.get("recommended_pieces") or 1)
+              parties = int(est.get("recommended_parties") or 3)
+              w = max(3, pieces * parties)
+              lbl = f"bench:{m['key']}-{w}w"
+              if lbl not in desired and len(lbl) <= 50:
+                  desc = f"[{m['status']}] {m['friendly_name']} ({w} workers)"
+                  desired[lbl] = ("c2e0c6", desc[:100])
+
+          for name, (color, desc) in sorted(desired.items()):
+              subprocess.run(
+                  ["gh", "label", "create", name, "--color", color, "--description", desc, "--force"],
+                  check=True,
+              )
+          print(f"Synced {len(desired)} bench:* labels.")
+          PY

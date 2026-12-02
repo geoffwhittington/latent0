@@ -1,0 +1,20 @@
+[package]
+name = "latent0-worker"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Latent0 worker cache and verified job execution primitives"
+
+[dependencies]
+anyhow = "1"
+ed25519-dalek = "2.2"
+latent0-field = { path = "../latent0-field" }
+latent0-kernel = { path = "../latent0-kernel" }
+latent0-registry = { path = "../latent0-registry" }
+latent0-verify = { path = "../latent0-verify" }
+memmap2 = "0.9"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+ureq = "2"

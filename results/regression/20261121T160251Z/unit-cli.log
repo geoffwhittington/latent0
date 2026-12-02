@@ -1,0 +1,35 @@
+    Finished `release` profile [optimized] target(s) in 0.18s
+     Running unittests src/lib.rs (target/release/build/latent0-cli/334f38a920c6f6f7/out/latent0_cli-334f38a920c6f6f7)
+
+running 7 tests
+test tests::coordinator_url_requires_tls_off_loopback ... ok
+test tests::local_openai_endpoint_accepts_only_one_of_the_account_api_tokens ... ok
+test tests::parses_weekday_ranges_and_schedule_windows ... ok
+test tests::relay_session_endpoint_follows_http_scheme_and_worker_identity ... ok
+test tests::private_task_ciphertext_is_authenticated_and_bound_to_task_identity ... ok
+test tests::schedule_gate_respects_weekday_time_and_pause ... ok
+test tests::worker_defaults_to_one_thread_and_requires_cpu_and_memory_headroom ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/latent0-cli/01d76aea823aea08/out/latent0-01d76aea823aea08)
+
+running 9 tests
+test service_tests::global_flag_values_are_not_commands ... ok
+test agent::tests::paths_stay_inside ... ok
+test service_tests::one_product_version ... ok
+test tests::durations_parse ... ok
+test service_tests::terminal_and_guide_agree ... ok
+test agent::tests::writes_never_follow_symlinks_or_touch_state ... ok
+test service_tests::unit_quotes_arguments_and_holds_no_secret ... ok
+test agent::tests::scripted_agent_fixes_a_file_with_permission ... ok
+test agent::tests::commands_time_out_and_report_exit_codes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+   Doc-tests latent0_cli
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

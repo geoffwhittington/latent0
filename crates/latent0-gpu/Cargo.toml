@@ -1,0 +1,16 @@
+[package]
+name = "latent0-gpu"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Phase 14 Native GPU & Cryptographic Hardware Acceleration (Vulkan/WebGPU WGSL live compute, CUDA/ROCm/Metal kernel emission, GPU-resident protected execution, consumer-VRAM compiler planner)"
+
+[dependencies]
+anyhow = "1"
+latent0-field = { path = "../latent0-field" }
+latent0-kernel = { path = "../latent0-kernel" }
+wgpu = { version = "30", default-features = false, features = ["std", "parking_lot", "wgsl", "vulkan", "metal", "dx12"] }
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"

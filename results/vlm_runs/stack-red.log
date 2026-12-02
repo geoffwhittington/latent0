@@ -1,0 +1,18 @@
+ Container latent0-redis-1 Running 
+ Container latent0-postgres-1 Running 
+contributors online: 3/3 (RAM available 28303 MiB)
+base p0 r1: 2 tokens, decode 0.424 s, passes 2
+{
+ "base": {
+  "runs": 1,
+  "median_s_per_token": 0.2119910465,
+  "mean_s_per_token": 0.2119910465,
+  "median_prefill_s": 9.76563516,
+  "identical_to_base": "1/1",
+  "receipts_rejected": 0,
+  "passes": 2,
+  "tokens": 2,
+  "speedup_vs_base": 1.0
+ }
+}
+wrote /home/jdt/projects/latent0/results/vlm_runs/stack-red.json

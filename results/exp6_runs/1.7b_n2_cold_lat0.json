@@ -1,0 +1,321 @@
+{
+  "comparisons": [
+    {
+      "baseline_top1": " Helsinki",
+      "encrypted_top1": " Helsinki",
+      "max_abs_logit_err": 0.005660616159730125,
+      "mean_abs_logit_err": 0.0009976166681646321,
+      "position": 4,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": ".",
+      "encrypted_top1": ".",
+      "max_abs_logit_err": 0.0058286776911700144,
+      "mean_abs_logit_err": 0.001066372855267154,
+      "position": 5,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    },
+    {
+      "baseline_top1": "<|im_end|>",
+      "encrypted_top1": "<|im_end|>",
+      "max_abs_logit_err": 0.003991674362623598,
+      "mean_abs_logit_err": 0.0005509871562768646,
+      "position": 6,
+      "top10_overlap": 1.0,
+      "top1_match": true
+    }
+  ],
+  "full_text": "The capital of Finland is Helsinki.<|im_end|>",
+  "generated": " Helsinki.<|im_end|>",
+  "prompt": "The capital of Finland is",
+  "stats": {
+    "bytes_down": 61213290,
+    "bytes_up": 18721928,
+    "ciphertext_additions": 0,
+    "client_crypto_s": 0.5240038420000004,
+    "client_keygen_s": 0.0,
+    "client_plain_s": 1.612739889999999,
+    "generated_tokens": 3,
+    "per_generated_token_wall_s": [
+      80.492730846,
+      1.025626876
+    ],
+    "plaintext_ct_products": 0,
+    "prefill_wall_s": 2.184166761,
+    "prompt_tokens": 5,
+    "rotation_key_bytes": 0,
+    "rotation_keys": 0,
+    "rotations": 0,
+    "round_trips": 291,
+    "secret_sharing": {
+      "bad_frames": 0,
+      "bytes_down": 61213290,
+      "bytes_down_wire": 61228102,
+      "bytes_up": 18721928,
+      "cheaters_identified": [],
+      "client_share_s": 0.5240038420000004,
+      "compact_bits_sum": 15400,
+      "compact_rounds": 290,
+      "escalations": 1,
+      "freivalds_check_s": 0.1022098210000001,
+      "freivalds_setup_s": 93.799056342,
+      "late_responses_ignored": 1,
+      "links_encrypted": true,
+      "load_wall_s": 105.405597585,
+      "loads": 1,
+      "mac": false,
+      "mac_failures": 0,
+      "parties": 2,
+      "party_compute_max_s": 3.3278179539999977,
+      "party_compute_sum_s": 5.9752378020000005,
+      "rounds": 291,
+      "rounds_recovered": 0,
+      "shard_ranges": [
+        [
+          0,
+          25
+        ]
+      ],
+      "shards": 1,
+      "simulated_latency_s": 0.0,
+      "threshold": 1,
+      "verified": {
+        "cdn": "file:///home/jdt/projects/latent0/.latent0-registry/cdn",
+        "cheaters": [],
+        "checkpoint_bytes": 221826,
+        "checkpoint_ledger": "/home/jdt/projects/latent0/.latent0-ledger/bench17/checkpoints-job-1b2c02724e807393.jsonl",
+        "checkpoints": 291,
+        "execution_plan_digest": "sha256:29472444ff8ca1105dfa14a78fe160f89d04c579f0085f13ddaeaed1a5fa0ec4",
+        "exposure_refusals": [],
+        "failed_attempts": 0,
+        "job_id": "job-1b2c02724e807393",
+        "load_receipts_verified": 3,
+        "manifest_bytes": 89140,
+        "model_digest": "sha256:c90598f9731e8b760cc088bf7b01248f6495e8b30d8ebb1630e03fe72ede48f2",
+        "per_party_checks": 2,
+        "ready": [
+          [
+            0,
+            {
+              "disk_cache_bytes": 3425304576,
+              "fetch": {
+                "bytes_downloaded": 3425304576,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 42.470447629,
+                "hits": 0,
+                "misses": 76,
+                "retries": 0,
+                "verify_s": 16.640245259
+              },
+              "job_s": 103.809985914,
+              "manifest_verify_s": 0.019390832,
+              "piece_bytes": 3425304576,
+              "piece_shards": 76,
+              "resident": {
+                "budget_bytes": 16817908531,
+                "evictions": 0,
+                "load_s": 60.093671583,
+                "loads": 76,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 3425304576,
+                "preloaded_shards": 76,
+                "resident_bytes": 3425304576
+              },
+              "worker_id": "w-2b7a006f5f65f4b3"
+            }
+          ],
+          [
+            1,
+            {
+              "disk_cache_bytes": 3425304576,
+              "fetch": {
+                "bytes_downloaded": 3425304576,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 42.40497287100001,
+                "hits": 0,
+                "misses": 76,
+                "retries": 0,
+                "verify_s": 16.938260552999996
+              },
+              "job_s": 105.128638765,
+              "manifest_verify_s": 0.01939093,
+              "piece_bytes": 3425304576,
+              "piece_shards": 76,
+              "resident": {
+                "budget_bytes": 16814439219,
+                "evictions": 0,
+                "load_s": 61.413468251,
+                "loads": 76,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 3425304576,
+                "preloaded_shards": 76,
+                "resident_bytes": 3425304576
+              },
+              "worker_id": "w-2d1d40eeafae097c"
+            }
+          ],
+          [
+            0,
+            {
+              "disk_cache_bytes": 3425304576,
+              "fetch": {
+                "bytes_downloaded": 3425304576,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 54.01282039300001,
+                "hits": 0,
+                "misses": 76,
+                "retries": 0,
+                "verify_s": 14.454431142000004
+              },
+              "job_s": 76.044945254,
+              "manifest_verify_s": 0.007163645,
+              "piece_bytes": 3425304576,
+              "piece_shards": 76,
+              "resident": {
+                "budget_bytes": 11831420518,
+                "evictions": 0,
+                "load_s": 17.761792466,
+                "loads": 76,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 3425304576,
+                "preloaded_shards": 76,
+                "resident_bytes": 3425304576
+              },
+              "worker_id": "w-c6a560e44558a551"
+            }
+          ]
+        ],
+        "receipt_reject_reasons": [],
+        "receipt_verify_s": 0.05165585200000001,
+        "receipts_rejected": 0,
+        "receipts_verified": 583,
+        "replacements": [
+          {
+            "new_worker": "w-c6a560e44558a551",
+            "old_worker": "w-2b7a006f5f65f4b3",
+            "piece": 0,
+            "ready": {
+              "disk_cache_bytes": 3425304576,
+              "fetch": {
+                "bytes_downloaded": 3425304576,
+                "bytes_resumed": 0,
+                "corrupt_detected": 0,
+                "evicted": 0,
+                "fetch_s": 54.01282039300001,
+                "hits": 0,
+                "misses": 76,
+                "retries": 0,
+                "verify_s": 14.454431142000004
+              },
+              "job_s": 76.044945254,
+              "manifest_verify_s": 0.007163645,
+              "piece_bytes": 3425304576,
+              "piece_shards": 76,
+              "resident": {
+                "budget_bytes": 11831420518,
+                "evictions": 0,
+                "load_s": 17.761792466,
+                "loads": 76,
+                "on_demand_loads": 0,
+                "peak_resident_bytes": 3425304576,
+                "preloaded_shards": 76,
+                "resident_bytes": 3425304576
+              },
+              "worker_id": "w-c6a560e44558a551"
+            },
+            "reason": "unresponsive: missed the lease deadline 1x",
+            "refused_candidates": [],
+            "secs": 76.074750655,
+            "slot": 0
+          }
+        ],
+        "resident": [
+          [
+            76,
+            0,
+            3425304576
+          ],
+          [
+            76,
+            0,
+            3425304576
+          ]
+        ],
+        "retried_rounds": 0,
+        "stale_rejected": 1,
+        "worker_sign_s": 0.04626073999999995,
+        "workers": [
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "3934cc4c451cda41eb622d7492dc8ea9",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 16817908531,
+            "operator": "op-0",
+            "ram_available_bytes": 24023789568,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-2b7a006f5f65f4b3",
+            "worker_key": "b01ecbefc61dd68338607e12ae13dcb79773d9b6794b0a15af5a208be33dfa0f"
+          },
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "ef9b0c898372af20994c6adceffdeb6c",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 16814439219,
+            "operator": "op-1",
+            "ram_available_bytes": 24020029440,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-2d1d40eeafae097c",
+            "worker_key": "12070037dd699287811bef115d44c5c191540f8c186a01c76a92240e4c67ac9f"
+          },
+          {
+            "cached_bytes": 0,
+            "cached_shards": 0,
+            "challenge": "c10f89bd14404ea72ebd9f9276b7fac4",
+            "cpus": 8,
+            "gpu": "none",
+            "memory_budget_bytes": 11831420518,
+            "operator": "op-r1",
+            "ram_available_bytes": 16905916416,
+            "ram_bytes": 32811622400,
+            "schema": "latent0.hello.v1",
+            "worker_id": "w-c6a560e44558a551",
+            "worker_key": "4c6a4a21e4f149096563d46b8f70e951cf7e2c42a773b2a7f27c7a366057a2c9"
+          }
+        ]
+      },
+      "worker_rss_bytes": [
+        3449016320,
+        3449118720
+      ]
+    },
+    "server_compute_s": 82.08371732600001,
+    "server_ready": {
+      "encode_s": 0.0,
+      "key_prepare_s": 0.0,
+      "matrices": 0,
+      "rss_bytes": 0
+    },
+    "shard_ranges": [],
+    "shard_rss_bytes": [],
+    "wall_s": 701.582389957,
+    "worker_compute_critical_path_s": 3.3278179539999977,
+    "worker_compute_sum_s": 5.9752378020000005,
+    "worker_stats": {},
+    "workers": 2
+  }
+}

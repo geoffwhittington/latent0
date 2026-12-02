@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_started_at": "2026-11-19T18:54:36.296Z",
+  "api_url": "http://127.0.0.1:18789",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "worker_count": 3,
+  "cases": [
+    {
+      "name": "burst-6x16",
+      "request_count": 6,
+      "max_tokens": 16,
+      "prompt_chars": 45,
+      "batch_wall_s": 227.34,
+      "aggregate_completion_tokens": 80,
+      "aggregate_completion_tokens_per_wall_second": 0.352,
+      "measurements": [
+        {
+          "elapsed_s": 75.66,
+          "first_delta_s": 18.5,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.211,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "2eb3d03d-f788-4491-865d-6b65881cf200"
+        },
+        {
+          "elapsed_s": 176.7,
+          "first_delta_s": 119.71,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.091,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "712e4416-248e-4346-9517-840a4496ae91"
+        },
+        {
+          "elapsed_s": 227.34,
+          "first_delta_s": 170.49,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.07,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "602d7b4d-1d37-4443-9e17-634ab3e4a387"
+        },
+        {
+          "elapsed_s": 94.79,
+          "error": "verified inference failed",
+          "task_id": null,
+          "verified": false
+        },
+        {
+          "elapsed_s": 161.68,
+          "first_delta_s": 104.18,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.099,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "177bfe22-492a-4aff-b444-751477943a6c"
+        },
+        {
+          "elapsed_s": 111.22,
+          "first_delta_s": 52.12,
+          "completion_tokens": 16,
+          "prompt_tokens": 40,
+          "completion_tokens_per_end_to_end_second": 0.144,
+          "verified": true,
+          "finish_reason": "length",
+          "output_preview": "The sky appears blue because the Earth's atmosphere scatters sunlight in all directions,",
+          "output_chars": 88,
+          "output_sha256": "a7e9004308c84d5e68f1ebc15c1d0c776323298a14789b924453c45df3f98fe9",
+          "task_id": "8ef07e00-b957-44d3-9ca2-bc44494cdd54"
+        }
+      ]
+    }
+  ],
+  "task_ids": [
+    "2eb3d03d-f788-4491-865d-6b65881cf200",
+    "8ef07e00-b957-44d3-9ca2-bc44494cdd54",
+    "6bbd9329-7363-4198-96a0-4ba1abd6466b",
+    "177bfe22-492a-4aff-b444-751477943a6c",
+    "712e4416-248e-4346-9517-840a4496ae91",
+    "602d7b4d-1d37-4443-9e17-634ab3e4a387"
+  ]
+}

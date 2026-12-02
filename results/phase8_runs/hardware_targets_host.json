@@ -1,0 +1,47 @@
+{
+  "host_os": "linux",
+  "host_arch": "x86_64",
+  "cpu_count": 8,
+  "active_verified_target": "x86_64-linux-avx2",
+  "detected_features": {
+    "avx2": true,
+    "avx512": false,
+    "aes_ni": true,
+    "arm_neon": false,
+    "nvidia_cuda": false,
+    "apple_metal": false,
+    "amd_rocm": false
+  },
+  "target_matrix": [
+    {
+      "target_id": "x86_64-linux-avx2",
+      "status": "verified_on_host",
+      "backend": "cpu_simd"
+    },
+    {
+      "target_id": "x86_64-linux-avx512",
+      "status": "not_measured_on_this_host",
+      "backend": "cpu_simd"
+    },
+    {
+      "target_id": "aarch64-linux-neon",
+      "status": "not_measured_on_this_host",
+      "backend": "cpu_simd"
+    },
+    {
+      "target_id": "apple-metal",
+      "status": "not_measured_on_this_host",
+      "backend": "metal"
+    },
+    {
+      "target_id": "nvidia-cuda",
+      "status": "not_measured_on_this_host",
+      "backend": "cuda"
+    },
+    {
+      "target_id": "amd-rocm",
+      "status": "not_measured_on_this_host",
+      "backend": "rocm"
+    }
+  ]
+}
