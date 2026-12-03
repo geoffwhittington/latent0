@@ -1,0 +1,53 @@
+name: Windows worker
+
+# Cross-platform test build: the worker service and the CLI compiled for Windows,
+# so a Windows box can join a quorum whose coordinator and other workers are Linux.
+# Nothing is published; these are artifacts for a mixed-OS test, not a release.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "test/windows-*"
+
+jobs:
+  build-windows:
+    name: Build worker + CLI (windows-x64)
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          prefix-key: windows-worker
+          workspaces: |
+            services/worker
+            .
+
+      # The worker service is its own workspace (services/worker/Cargo.toml
+      # declares [workspace]), so it builds separately from the root CLI.
+      - name: Build latent0-worker
+        run: cargo build --release --manifest-path services/worker/Cargo.toml
+
+      - name: Build latent0 CLI
+        run: cargo build --release --bin latent0
+
+      - name: Stage artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item services/worker/target/release/latent0-worker.exe dist/
+          Copy-Item target/release/latent0.exe dist/
+          # the models manifest the worker reads next to the binary
+          if (Test-Path models.json) { Copy-Item models.json dist/ }
+          Compress-Archive -Path dist/* -DestinationPath Latent0-Windows-x64-worker.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latent0-windows-x64-worker
+          path: Latent0-Windows-x64-worker.zip
+          retention-days: 7
