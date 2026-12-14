@@ -38,6 +38,8 @@ Thank you for helping build private, verifiable distributed AI inference.
 - Keep `USERGUIDE.md` identical to `latent0 guide` output (enforced by unit tests).
 - Never commit private keys (`.latent0/`), API tokens, `.latent0` payloads, or `target/`.
 - Never describe `crates/latent0-research` transforms as cryptographically secure; report all security and accuracy benchmarks honestly.
+- Every code change must start from a tracked task or ticket. Reference the ticket in the pull request title or body, and keep the link to that task in the code review thread so the change can be traced from task to code and back.
+- Do not merge a pull request until it has the required peer review approvals and any required code-owner review.
 
 ## Licensing
 
